@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>アイスランド装備ノート｜さやか・あさひ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3F5;        /* 氷河の朝 */
+  --paper:#FFFFFF;
+  --ink:#1E2A32;       /* 玄武岩 */
+  --sub:#5A6B75;
+  --line:#C9D6DC;
+  --ice:#7FB3C8;       /* 氷の青 */
+  --aurora:#2E9C78;    /* 買った印 */
+  --wool:#E7DFD2;      /* 羊毛 */
+  --warn:#B4532A;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A20;--paper:#1B252C;--ink:#E6EEF1;--sub:#9DB0BA;--line:#2E3C45;
+    --ice:#8CC3D8;--aurora:#4CC79C;--wool:#2A2620;--warn:#E08A5E;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A20;--paper:#1B252C;--ink:#E6EEF1;--sub:#9DB0BA;--line:#2E3C45;
+  --ice:#8CC3D8;--aurora:#4CC79C;--wool:#2A2620;--warn:#E08A5E;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+
+/* 上のナビ */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .in{max-width:720px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;color:var(--sub)}
+nav a:hover,nav a:focus-visible{background:var(--bg);color:var(--ink)}
+
+header{padding:36px 0 8px}
+h1{font-size:30px;line-height:1.25;font-weight:900;margin:0 0 6px;letter-spacing:.02em}
+.lead{color:var(--sub);margin:0;font-size:15px}
+
+/* レシート：ここだけ主役 */
+.receipts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 8px}
+.receipt{background:var(--paper);padding:18px 16px 22px;position:relative;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x;
+          mask:radial-gradient(circle 7px at 50% 100%,#0000 98%,#000) 0 0/18px 100% repeat-x}
+.receipt .who{font-size:14px;font-weight:700;color:var(--sub)}
+.receipt .total{font-size:34px;font-weight:900;line-height:1.1;margin:6px 0 2px;font-feature-settings:"tnum"}
+.receipt .total small{font-size:15px;font-weight:700;margin-left:2px}
+.receipt .cap{font-size:13px;color:var(--sub)}
+.receipt hr{border:0;border-top:2px dotted var(--line);margin:12px 0}
+.receipt .row{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.receipt .row b{font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--sub);margin:8px 0 0}
+
+section{margin-top:44px}
+h2{font-size:21px;font-weight:900;margin:0 0 4px}
+h2+p{margin:0 0 14px;color:var(--sub);font-size:14px}
+h3{font-size:16px;font-weight:700;margin:22px 0 8px}
+
+/* 品物リスト */
+.list{background:var(--paper);border-radius:14px;overflow:hidden}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:14px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item input{appearance:none;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--line);border-radius:6px;cursor:pointer;display:grid;place-items:center;background:var(--paper)}
+.item input:checked{background:var(--aurora);border-color:var(--aurora)}
+.item input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item input:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.item .name{font-weight:700;line-height:1.45}
+.item .meta{font-size:13px;color:var(--sub);margin-top:2px}
+.item .memo{font-size:13px;margin-top:6px;padding:6px 10px;background:var(--bg);border-radius:8px}
+.item .price{font-weight:900;white-space:nowrap;font-feature-settings:"tnum";text-align:right}
+.item .price small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
+.item.done .name{color:var(--sub)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;vertical-align:2px}
+.t-buy{background:var(--aurora);color:#fff}
+.t-think{background:var(--wool);color:var(--ink)}
+.t-todo{border:1.5px solid var(--ice);color:var(--ink)}
+.t-due{background:var(--warn);color:#fff}
+
+/* 持ってるものチップ */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+
+/* 共有表 */
+.share{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;font-size:15px}
+.share td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.share tr:first-child td{border-top:0}
+.share td:last-child{font-weight:700;white-space:nowrap;text-align:right}
+
+/* 重ね着 */
+.layers{display:grid;gap:12px}
+.scene{background:var(--paper);border-radius:14px;padding:16px}
+.scene .when{font-weight:900;font-size:17px}
+.scene .days{font-size:13px;color:var(--sub);margin-bottom:10px}
+.stack{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.stack li{display:grid;grid-template-columns:70px 1fr;gap:10px;font-size:14px;align-items:baseline}
+.stack li span:first-child{font-size:12px;color:var(--sub)}
+.stack li.out span:last-child{font-weight:700}
+.both{font-size:13px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--sub)}
+
+footer{margin-top:48px;font-size:12px;color:var(--sub)}
+@media (max-width:420px){
+  .receipt .total{font-size:28px}
+  h1{font-size:26px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .item input{transition:background .15s}
+}
+</style>
+</head>
+<body>
+<nav aria-label="ページ内の移動"><div class="in">
+  <a href="#asahi">あさひ</a><a href="#sayaka">さやか</a><a href="#gaps">足りないもの</a><a href="#share">2人で分担</a><a href="#layers">日ごとの着方</a>
+</div></nav>
+
+<div class="wrap">
+<header>
+  <h1>アイスランド装備ノート</h1>
+  <p class="lead">さやかとあさひの、買ったもの・買うもの・分担するもの。チェックを入れると合計が変わります（チェックはそれぞれのスマホに保存）。</p>
+</header>
+
+<div class="receipts" aria-label="2人の合計">
+  <div class="receipt">
+    <div class="who">あさひ</div>
+    <div class="total"><span id="tot-asahi">0</span><small>円</small></div>
+    <div class="cap">買ったものの合計</div>
+    <hr>
+    <div class="row"><span>検討中</span><b id="think-asahi">0円</b></div>
+  </div>
+  <div class="receipt">
+    <div class="who">さやか</div>
+    <div class="total"><span id="tot-sayaka">0</span><small>円</small></div>
+    <div class="cap">買ったものの合計</div>
+    <hr>
+    <div class="row"><span>これから（目安）</span><b>約4.8〜6.4万円</b></div>
+  </div>
+</div>
+<p class="note">さやかの「これから」は、コート（3.5万〜5万円）＋ジオライン＋チェーンスパイクの目安です。防水の上下は、手持ちのワークマンのレインウェアを使うので入れていません。</p>
+
+<section id="asahi">
+  <h2>あさひ</h2>
+  <p>上の外側（防水ジャケット）はもう完成。弱いのは下半身の防水です。</p>
+  <div class="list" data-who="asahi">
+    <label class="item">
+      <input type="checkbox" data-price="5800" data-key="a-jacket" data-default="1">
+      <div>
+        <div class="name">エックスシェルター断熱α防水防寒ジャケット（白）</div>
+        <div class="meta">ワークマン ／ 氷河・滝・洞窟、街歩きも</div>
+        <div class="memo">防水＋中わた入りで、これ1枚で上の外側がほぼ完成。値段を考えるとかなりお得。</div>
+      </div>
+      <div class="price">5,800円</div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-price="2500" data-key="a-quilt" data-default="1">
+      <div>
+        <div class="name">高撥水キルトウォームストレートパンツ</div>
+        <div class="meta">ワークマン ／ 街歩き・オーロラ待ち</div>
+        <div class="memo">中わた入りで暖かい。撥水だけど防水ではない。</div>
+      </div>
+      <div class="price">2,500円</div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-price="3500" data-key="a-racal" data-default="1">
+      <div>
+        <div class="name">RACAL イヤーフラップニット ワッチキャップ</div>
+        <div class="meta">メルカリ（中古） ／ 毎日</div>
+        <div class="memo">耳まで覆えるウールのニット帽。新品より安く買えた。</div>
+      </div>
+      <div class="price">3,500円</div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-price="4580" data-key="a-kayiyasu" data-think="1">
+      <div>
+        <div class="name"><span class="tag t-think">検討中</span>Kayiyasu トレッキングパンツ（裏起毛・撥水・防風）</div>
+        <div class="meta">Amazon ／ 歩く日向け</div>
+        <div class="memo">キルトパンツと役割が少しかぶる。どちらも防水ではないので、代わりに下の「防水パンツ」を足すほうがアイスランドでは役立ちそう。</div>
+      </div>
+      <div class="price">4,580円</div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-key="a-rainpants">
+      <div>
+        <div class="name"><span class="tag t-todo">おすすめ</span>キルトパンツの上からはける防水パンツ</div>
+        <div class="meta">ワークマンなど ／ 滝のしぶき・みぞれの日</div>
+        <div class="memo">寒くて濡れる日は「キルトパンツ＋防水パンツ」、晴れた街歩きはキルトパンツだけ。</div>
+      </div>
+      <div class="price">数千円<small>目安</small></div>
+    </label>
+  </div>
+</section>
+
+<section id="sayaka">
+  <h2>さやか</h2>
+  <p>靴と小物はほぼそろっている。決めるのはコートと、自然の日の外側。</p>
+
+  <h3>決めること</h3>
+  <div class="list" data-who="sayaka">
+    <label class="item">
+      <input type="checkbox" data-price="35000" data-key="s-snidel">
+      <div>
+        <div class="name"><span class="tag t-due">11/16 23:59まで10%オフ</span>SNIDEL ウエストマークミドルフレンチダウン</div>
+        <div class="meta">街歩き（DAY1・4）・最終日 ／ ダック80%</div>
+        <div class="memo">すそがふんわり。FRAY I.Dより約1.5万円安い。サイズは1がおすすめ（165cm）。</div>
+      </div>
+      <div class="price">35,000円<small>10%オフ後</small></div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-price="50490" data-key="s-fray">
+      <div>
+        <div class="name"><span class="tag t-due">11/16 23:59まで10%オフ</span>FRAY I.D 2wayファーフードロングダウン</div>
+        <div class="meta">街歩き（DAY1・4）・最終日 ／ ダウン90%・700FP・撥水</div>
+        <div class="memo">見た目はSNIDELとほぼ同じ。差額で暖かさと撥水が手に入る。日本で長く着るならこちら。</div>
+      </div>
+      <div class="price">約50,490円<small>10%オフ後</small></div>
+    </label>
+  </div>
+
+  <h3>これから買う</h3>
+  <div class="list" data-who="sayaka">
+    <label class="item">
+      <input type="checkbox" data-key="s-shell">
+      <div>
+        <div class="name"><span class="tag t-think">あれば</span>防水の上着（シェル）を買い替える</div>
+        <div class="meta">手持ちのワークマンのレインウェアで代用できる</div>
+        <div class="memo">手持ちのイナレムは、登山用のシェルと並ぶくらいの性能。旅行のために買う必要はなし。</div>
+      </div>
+      <div class="price">1〜2万円台<small>目安</small></div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-key="s-geoline">
+      <div>
+        <div class="name">モンベル ジオライン（中厚手）上下</div>
+        <div class="meta">肌着 ／ 汗をかく自然の日</div>
+        <div class="memo">ヒートテックの代わりに素肌の上に着る。汗をかいても冷えにくい。</div>
+      </div>
+      <div class="price">約1万円<small>目安</small></div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-key="s-spike">
+      <div>
+        <div class="name">チェーンスパイク</div>
+        <div class="meta">登山靴とMOZに使えるサイズ</div>
+      </div>
+      <div class="price">数千円<small>目安</small></div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-key="s-socks">
+      <div>
+        <div class="name">ウールの厚手靴下 2〜3足</div>
+        <div class="meta">モンベル アルパインソックスなど</div>
+      </div>
+      <div class="price">1足1〜2千円<small>目安</small></div>
+    </label>
+    <label class="item">
+      <input type="checkbox" data-key="s-option">
+      <div>
+        <div class="name"><span class="tag t-think">あれば</span>タートルのヒートテック・白いニット・裏起毛タイツ</div>
+        <div class="meta">街歩きの日のインナー</div>
+      </div>
+      <div class="price">—</div>
+    </label>
+  </div>
+
+  <h3>もう持っているもの</h3>
+  <div class="chips">
+    <span>MOZ スノーブーツ（白・防水）</span><span>登山靴</span><span>卑弥呼 レースアップブーツ（撥水）</span>
+    <span>ユニクロ インナーダウン</span><span>フリース</span><span>ヒートテック×2</span>
+    <span>発熱ソックス（ネオプレン）</span><span>スープジャー</span><span>保温の水筒</span>
+    <span>ヘッドライト</span><span>モバイルバッテリー</span><span>酔い止め</span><span>サングラス</span><span>カイロ</span><span>水着</span><span>ファーのマフラー</span><span>ワークマン イナレムレインスーツ上下（耐水圧２万mm）</span>
+  </div>
+</section>
+
+<section id="gaps">
+  <h2>足りないもの・買い足したいもの</h2>
+  <p>「持っていない」 と分かっているものと、持っているか確認したいもの。</p>
+
+  <h3>さやか</h3>
+  <div class="list">
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>手袋（ミトン＋スマホ対応の薄手）</div><div class="meta">毎日</div><div class="memo">写真を撮るときはミトンだけ外す。羊毛のミトンを現地で買うのもあり。</div></div><div class="price">数千円<small>目安</small></div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>耳まで暖かい帽子</div><div class="meta">毎日</div><div class="memo">耳当て付きのニット帽か、フライトキャップ。白かブルーで。</div></div><div class="price">3千〜8千円<small>目安</small></div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-think">あると安心</span>薄手のネックウォーマー（自然の日用）</div><div class="meta">街歩きは手持ちのファーのマフラーでOK</div><div class="memo">ファーはみぞれで濡れると重くなる。氷河や滝の日は、防水の上着の中に収まるフリースのネックウォーマーが楽。</div></div><div class="price">数千円<small>目安</small></div></div>
+  </div>
+
+  <h3>あさひ（持っているか確認）</h3>
+  <div class="list">
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>足首まである防水の靴</div><div class="meta">洞窟ツアー・氷河・滝</div><div class="memo">洞窟ツアーは足首まで支える靴が必要なことが多い。なければツアー会社でレンタルできるか確認。</div></div><div class="price">—</div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>防水パンツ</div><div class="meta">キルトパンツの上に</div></div><div class="price">数千円<small>目安</small></div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>肌着（ヒートテックやジオライン）・フリース</div><div class="meta">ジャケットの中に着るもの</div></div><div class="price">—</div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-due">必須</span>手袋・ネックウォーマー</div><div class="meta">毎日</div></div><div class="price">—</div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-think">あると安心</span>チェーンスパイク・ウールの厚手靴下</div><div class="meta">凍った遊歩道、オーロラ待ち</div></div><div class="price">—</div></div>
+    <div class="item"><span></span><div><div class="name"><span class="tag t-think">あると安心</span>水着・酔い止め</div><div class="meta">プールとヴィラの温泉／ヘイマエイ島のフェリー</div></div><div class="price">—</div></div>
+  </div>
+</section>
+
+<section id="share">
+  <h2>2人で分担</h2>
+  <p>同じものを2つ持っていかないように。</p>
+  <table class="share">
+    <tr><td>シャンプー・リンス</td><td>あさひ</td></tr>
+    <tr><td>ヘアアイロン（海外の電圧230Vに対応しているもの）</td><td>さやか</td></tr>
+    <tr><td>ヘアマスク（ヘアパック）</td><td>さやか</td></tr>
+    <tr><td>顔の保湿クリーム</td><td>さやか</td></tr>
+    <tr><td>メイク落とし</td><td>2人で共有</td></tr>
+    <tr><td>シートマスク30枚入り</td><td>2人で共有</td></tr>
+    <tr><td>乳液・日焼け止め</td><td>各自</td></tr>
+  </table>
+  <p class="note">宿（Sif）にあるので持っていかなくていいもの：ドライヤー、洗濯の洗剤、タオル。</p>
+</section>
+
+<section id="layers">
+  <h2>日ごとの着方</h2>
+  <p>全部を毎日重ねると暑くて汗をかく。場面で変える。</p>
+  <div class="layers">
+    <div class="scene">
+      <div class="when">街歩き</div>
+      <div class="days">DAY1・DAY4・最終日</div>
+      <ul class="stack">
+        <li><span>肌着</span><span>ヒートテック（タートル）</span></li>
+        <li><span>真ん中</span><span>ニットかフリース</span></li>
+        <li class="out"><span>外</span><span>ダウンコート（さやか）</span></li>
+        <li><span>下</span><span>裏起毛タイツ・レギンス＋パンツ</span></li>
+        <li><span>足</span><span>MOZ＋ウール靴下</span></li>
+      </ul>
+    </div>
+    <div class="scene">
+      <div class="when">氷河・滝・洞窟・ゴールデンサークル</div>
+      <div class="days">DAY2・DAY3・DAY5</div>
+      <ul class="stack">
+        <li><span>肌着</span><span>ジオライン（汗が乾く）</span></li>
+        <li><span>真ん中</span><span>フリース＋インナーダウン</span></li>
+        <li class="out"><span>外</span><span>防水の上着（さやかはワークマンのレインウェア）</span></li>
+        <li><span>下</span><span>レギンス＋パンツ＋防水パンツ</span></li>
+        <li><span>足</span><span>登山靴＋チェーンスパイク</span></li>
+      </ul>
+      <div class="both">あさひは、外＝ワークマンの防水ジャケット、下＝キルトパンツ＋防水パンツ。</div>
+    </div>
+    <div class="scene">
+      <div class="when">オーロラ待ち</div>
+      <div class="days">多くても2回（1回はヴィラの温泉から）</div>
+      <ul class="stack">
+        <li><span>肌着</span><span>ヒートテック2枚</span></li>
+        <li><span>真ん中</span><span>フリース（寒ければインナーダウンも）</span></li>
+        <li class="out"><span>外</span><span>ダウンコート／防水ジャケット</span></li>
+        <li><span>足</span><span>MOZ＋薄いウール靴下＋発熱ソックス＋つま先カイロ</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>値段は2026年11月中旬に見た時点のもの。「目安」はお店で確認してね。</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='iceland-gear-v1';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  var boxes=document.querySelectorAll('.item input[type=checkbox]');
+  boxes.forEach(function(b){
+    var k=b.dataset.key;
+    if(k in state){b.checked=!!state[k];}else{b.checked=b.dataset.default==='1';}
+    sync(b);
+    b.addEventListener('change',function(){
+      state[k]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+      sync(b);total();
+    });
+  });
+  function sync(b){b.closest('.item').classList.toggle('done',b.checked);}
+  function yen(n){return n.toLocaleString('ja-JP');}
+  function total(){
+    ['asahi','sayaka'].forEach(function(w){
+      var sum=0,think=0;
+      document.querySelectorAll('.list[data-who="'+w+'"] input').forEach(function(b){
+        var p=parseInt(b.dataset.price||'0',10);
+        if(b.checked)sum+=p;else if(b.dataset.think==='1')think+=p;
+      });
+      document.getElementById('tot-'+w).textContent=yen(sum);
+      var t=document.getElementById('think-'+w);
+      if(t)t.textContent=yen(think)+'円';
+    });
+  }
+  total();
+})();
+</script>
+</body>
+</html>

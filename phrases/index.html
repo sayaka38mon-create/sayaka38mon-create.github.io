@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>お願い・質問フレーズ帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f0; --card:#ffffff; --ink:#1e3d34; --mute:#5d7469; --line:#cfdcd4;
+  --c1:#2f7d5b; --c2:#c4572e; --c3:#4a63b0; --c4:#a0742a; --c5:#8a4f99;
+  --star:#e2a42b; --ok:#2f7d5b;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#122019; --card:#1b2c24; --ink:#e4efe8; --mute:#9db3a7; --line:#2f4639;
+  --c1:#66c29a; --c2:#ec8a63; --c3:#8ea4ec; --c4:#d8ae5f; --c5:#c592d3; --star:#f0c05a; --ok:#66c29a; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#122019; --card:#1b2c24; --ink:#e4efe8; --mute:#9db3a7; --line:#2f4639;
+  --c1:#66c29a; --c2:#ec8a63; --c3:#8ea4ec; --c4:#d8ae5f; --c5:#c592d3; --star:#f0c05a; --ok:#66c29a; color-scheme:dark;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:26px 16px 70px}
+h1{font-size:clamp(1.6rem,6vw,2.2rem);font-weight:900;margin:0 0 6px;line-height:1.3}
+.lead{color:var(--mute);margin:0 0 18px;font-size:.95rem}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0 8px}
+.search{width:100%;font:inherit;font-size:1rem;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.search:focus{outline:none;border-color:var(--c1)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:inherit;font-weight:700;font-size:.88rem;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.tabs button:focus-visible,.copy:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+section{margin-top:22px}
+section h2{font-size:1.05rem;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+section h2::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+section p.sub{margin:0 0 10px;color:var(--mute);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:6px 12px 12px 6px;padding:12px 14px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.en{font-family:"DM Sans",system-ui,sans-serif;font-weight:700;font-size:1.08rem;line-height:1.4}
+.ja{font-size:.88rem;color:var(--mute)}
+.ex{grid-column:1/-1;font-family:"DM Sans",system-ui,sans-serif;font-size:.9rem;margin-top:4px;padding-top:6px;border-top:1px dashed var(--line)}
+.ex b{font-family:"Zen Maru Gothic",sans-serif;font-size:.75rem;color:var(--mute);margin-right:6px}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.stars{color:var(--star);font-size:.8rem;letter-spacing:1px;white-space:nowrap}
+.stars span{color:var(--line)}
+.copy{font:inherit;font-size:.75rem;font-weight:700;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:3px 9px;cursor:pointer}
+.copy.done{border-color:var(--ok);color:var(--ok)}
+.tip{grid-column:1/-1;font-size:.8rem;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:8px;padding:5px 9px;margin-top:6px}
+.legend{font-size:.8rem;color:var(--mute);margin-top:4px}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>お願い・質問フレーズ帳</h1>
+  <p class="lead">英語でお願いしたり、質問したりするときの言い方をまとめました。★が多いほど丁寧です。「コピー」で文がそのままコピーできます。</p>
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="日本語でも英語でも検索（例：確認、Could）" aria-label="フレーズを検索">
+    <div class="tabs" id="tabs" role="group" aria-label="カテゴリ"></div>
+  </div>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>見つかりませんでした</p>
+  <p class="legend">★＝友だち・チャット　★★＝先生・同僚　★★★＝目上の人　★★★★＝メール・初めての相手</p>
+</div>
+<script>
+const CATS=[
+ {id:"ask",name:"お願いする",c:"--c1",sub:"何かをしてもらいたいとき"},
+ {id:"q",name:"質問する",c:"--c3",sub:"分からないこと・知りたいことを聞くとき"},
+ {id:"ai",name:"AIに頼む",c:"--c5",sub:"Claudeなどに作業をお願いするとき"},
+ {id:"fix",name:"確認・言い直し",c:"--c2",sub:"聞き返す、訂正する、やり直してもらう"},
+ {id:"reply",name:"返事する",c:"--c4",sub:"お願いや質問に答えるとき"}
+];
+const P=[
+ ["ask","Can you ~?","〜してくれる？",1,"Can you check this for me?",""],
+ ["ask","Any chance you could ~?","もしかして〜できたりする？",1,"Any chance you could help me today?",""],
+ ["ask","Would you ~?","〜してくれますか？",2,"Would you look at my email?",""],
+ ["ask","Do you mind ~ing?","〜してもらってもいい？",2,"Do you mind checking my English?","「いいよ」と答えるときは No, not at all."],
+ ["ask","Could you ~?","〜していただけますか？",3,"Could you send me the details?",""],
+ ["ask","Would you mind ~ing?","〜していただいてもよろしいですか？",3,"Would you mind waiting a moment?","mind＝気にする。答えの No が「いいですよ」"],
+ ["ask","Do you think you could ~?","〜していただくことはできそうですか？",3,"Do you think you could write the email for me?",""],
+ ["ask","I was wondering if you could ~.","〜していただけないかと思いまして",4,"I was wondering if you could forward my email.","メールで大活躍"],
+ ["ask","I'd appreciate it if you could ~.","〜していただけると助かります",4,"I'd appreciate it if you could reply by Friday.",""],
+ ["ask","Would it be possible to ~?","〜することは可能でしょうか？",4,"Would it be possible to change the date?",""],
+ ["q","Do you know ~?","〜って知ってる？",1,"Do you know when the course starts?","文の途中は「主語→動詞」の順（when the course starts）"],
+ ["q","Any idea ~?","〜って分かる？",1,"Any idea how much it costs?",""],
+ ["q","What's the best way to ~?","〜するいちばんいい方法は？",2,"What's the best way to study for IELTS?",""],
+ ["q","Can I ask ~?","〜について聞いてもいい？",2,"Can I ask about the schedule?",""],
+ ["q","What do you think about ~?","〜についてどう思う？",2,"What do you think about my plan?","How do you think? はNG"],
+ ["q","I'd like to know ~.","〜を知りたいです",3,"I'd like to know the total cost.",""],
+ ["q","Is it possible to ~?","〜することはできますか？",3,"Is it possible to submit the score later?",""],
+ ["q","Could you tell me ~?","〜を教えていただけますか？",3,"Could you tell me when the next course starts?",""],
+ ["ai","Can you look up ~?","〜を調べて",1,"Can you look up the details?","look for は「探し物」。調べるなら look up"],
+ ["ai","Can you put ~ together?","〜をまとめて",1,"Can you put the information together on one page?",""],
+ ["ai","Can you draft ~?","〜の下書きを作って",1,"Can you draft a reply to this email?",""],
+ ["ai","Can you compare A with B?","AとBを比べて",1,"Can you compare GABA with NOVA?",""],
+ ["ai","Can you explain ~ in simple terms?","〜をかんたんに説明して",1,"Can you explain IELTS in simple terms?",""],
+ ["ai","Can you sum it up in a nutshell?","ひとことでまとめて",1,"Can you sum it up in a nutshell?",""],
+ ["ai","Can you put this into slides?","これをスライドにして",1,"Can you put this into slides?","パワポにまとめる"],
+ ["ai","Can you make it more casual?","もっとくだけた感じにして",1,"Can you make it more casual and sound like me?",""],
+ ["ai","Can you give me a few options?","いくつか案を出して",1,"Can you give me two or three options?",""],
+ ["ai","Can you correct my English?","英語を直して",1,"Can you correct my English and make it sound natural?","collect（集める）と間違えやすい"],
+ ["ai","What would you recommend?","おすすめは？",1,"Between these two, what would you recommend?",""],
+ ["fix","Sorry, I meant ~.","すみません、〜のつもりでした",1,"Sorry, I meant January, not July.",""],
+ ["fix","Let me correct one thing.","ひとつ訂正させて",2,"Let me correct one thing: it's 8,000 yen.",""],
+ ["fix","Could you say that again?","もう一度言ってもらえますか？",3,"Sorry, could you say that again?",""],
+ ["fix","So you mean ~?","つまり〜ってこと？",1,"So you mean the deadline is in December?",""],
+ ["fix","Let me put it another way.","言い方を変えるね",2,"Let me put it another way.",""],
+ ["fix","Does that sound natural?","それって自然に聞こえる？",1,"I wrote this. Does that sound natural?",""],
+ ["fix","How do I say ~ in English?","〜って英語で何て言う？",1,"How do I say パワポにまとめる in English?",""],
+ ["reply","Sounds good!","いいね！",1,"Two o'clock? Sounds good!",""],
+ ["reply","That makes sense.","なるほど、納得",1,"Oh, that makes sense.",""],
+ ["reply","No, not at all.","全然いいですよ（Do you mind〜? への返事）",2,"— Do you mind waiting? — No, not at all.",""],
+ ["reply","Sure, no problem.","もちろん、大丈夫",1,"Sure, no problem.",""],
+ ["reply","Let me sleep on it.","ちょっと考えさせて",2,"That's a big decision. Let me sleep on it.",""],
+ ["reply","Thanks, that helps a lot!","ありがとう、すごく助かる！",1,"Thanks, that helps a lot!",""]
+];
+let cat="all", q="";
+const tabs=document.getElementById('tabs'), list=document.getElementById('list');
+const esc=s=>s.replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+tabs.innerHTML=`<button type="button" data-c="all" aria-pressed="true">すべて</button>`+CATS.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="false">${c.name}</button>`).join('');
+function stars(n){return '★'.repeat(n)+'<span>'+'★'.repeat(4-n)+'</span>'}
+function render(){
+  const ql=q.trim().toLowerCase(); let count=0;
+  list.innerHTML=CATS.filter(c=>cat==='all'||c.id===cat).map(c=>{
+    const items=P.filter(p=>p[0]===c.id&&(!ql||(p[1]+p[2]+p[4]+p[5]).toLowerCase().includes(ql)));
+    if(!items.length) return '';
+    count+=items.length;
+    return `<section style="--c:var(${c.c})"><h2>${c.name}</h2><p class="sub">${c.sub}</p>${items.map(p=>`<div class="card"><div><div class="en">${esc(p[1])}</div><div class="ja">${esc(p[2])}</div></div><div class="meta"><div class="stars" aria-label="丁寧さ${p[3]}">${stars(p[3])}</div><button type="button" class="copy" data-t="${esc(p[4])}">コピー</button></div><div class="ex"><b>例</b>${esc(p[4])}</div>${p[5]?`<div class="tip">💡 ${esc(p[5])}</div>`:''}</div>`).join('')}</section>`;
+  }).join('');
+  document.getElementById('empty').hidden=count>0;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
+list.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const t=b.dataset.t;
+  try{await navigator.clipboard.writeText(t)}catch(err){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
+  b.textContent='コピー済み ✔';b.classList.add('done');setTimeout(()=>{b.textContent='コピー';b.classList.remove('done')},1500)});
+render();
+</script>
+</body>
+</html>

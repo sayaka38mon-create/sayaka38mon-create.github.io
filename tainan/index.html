@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台南まちづくり帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf8f2; --card:#ffffff; --ink:#2b2531; --mute:#6b6274; --line:#3a3340; --soft:#fde9e6;
+  --sky1:#9fd6e2; --sky2:#fde4d6; --road:#55606b; --walk:#dfe8e3; --dirt:#e9b872;
+  --brick:#c9472f; --ochre:#efbe45; --cream:#fffaf0; --teal:#4f9e96; --red:#e0574a;
+  --leaf:#3f9a6f; --leaf2:#9fdcb7; --roof:#2f7f73; --win:#3d7fa6; --wood:#8b5e8f; --glow:#fff2a8;
+  --pink:#f4b3ac; --mint:#a9dccf; --shadow:#3a334055; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141a24; --card:#1d2533; --ink:#f4ede4; --mute:#b9b2c4; --line:#cfc6d8; --soft:#2f2a3a;
+  --sky1:#1b2b4a; --sky2:#4a2f4f; --road:#0d1118; --walk:#3a4552; --dirt:#8a5f33;
+  --brick:#d0533a; --ochre:#f0c351; --cream:#efe6d8; --teal:#4fb3a6; --red:#e8655a;
+  --leaf:#3c8a64; --leaf2:#7fc89f; --roof:#2f8f80; --win:#ffd36b; --wood:#9b72a0; --glow:#ffe18a;
+  --pink:#c97f7a; --mint:#5fa595; --shadow:#00000088; color-scheme:dark;}}
+:root[data-theme="dark"]{--bg:#141a24; --card:#1d2533; --ink:#f4ede4; --mute:#b9b2c4; --line:#cfc6d8; --soft:#2f2a3a;
+  --sky1:#1b2b4a; --sky2:#4a2f4f; --road:#0d1118; --walk:#3a4552; --dirt:#8a5f33; --brick:#d0533a; --ochre:#f0c351; --cream:#efe6d8; --teal:#4fb3a6; --red:#e8655a;
+  --leaf:#3c8a64; --leaf2:#7fc89f; --roof:#2f8f80; --win:#ffd36b; --wood:#9b72a0; --glow:#ffe18a; --pink:#c97f7a; --mint:#5fa595; --shadow:#00000088; color-scheme:dark;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);font-weight:900;margin:0;line-height:1.25}
+.lead{color:var(--mute);margin:6px 0 18px;font-size:.93rem}
+.goal{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ochre);border-radius:6px 14px 14px 6px;padding:12px 16px;margin-bottom:14px}
+.goal .gt{font-weight:900;font-size:1.02rem}
+.goal .gs{font-size:.85rem;color:var(--mute)}
+.goal .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.goal .cd{flex:none;text-align:right;font-size:.78rem;color:var(--mute);line-height:1.3}
+.goal .cd b{display:block;font-size:1.5rem;color:var(--ink);font-weight:900}
+.meter{margin-top:10px;font-size:.85rem}
+.meter .row{display:flex;justify-content:space-between;gap:8px}
+.track{position:relative;height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:3px}
+.track i{display:block;height:100%;background:var(--ochre);border-radius:5px}
+.track.red i{background:var(--red)}
+.track .mark{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.35}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:0 8px;margin-left:6px;background:var(--line);color:var(--mute)}
+.badge.ok{background:var(--ochre);color:#3a2a20}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:1.5rem;font-weight:900;line-height:1.2}
+.stat span{font-size:.78rem;color:var(--mute)}
+.city{background:linear-gradient(var(--sky1),var(--sky2));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.block{position:relative}
+.block svg{display:block;width:100%;height:auto}
+.blockname{position:absolute;left:10px;top:8px;font-size:.75rem;font-weight:700;background:var(--card);color:var(--ink);padding:1px 9px;border-radius:999px;opacity:.9}
+.next{font-size:.85rem;color:var(--mute);padding:8px 14px 12px;background:var(--card);border-top:1px solid var(--line)}
+.steps{display:flex;gap:4px;margin-top:6px}
+.steps span{flex:1;font-size:.7rem;text-align:center;border-radius:6px;padding:2px 0;background:var(--line);color:var(--mute)}
+.steps span.on{background:var(--ochre);color:#3a2a20;font-weight:700}
+.steps span.now{outline:2px solid var(--ochre);color:var(--ink);font-weight:700}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ochre)}
+h2{font-size:1.1rem;margin:26px 0 8px}
+.weeks{display:flex;flex-wrap:wrap;gap:8px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem}
+.wk .dots{letter-spacing:2px;color:var(--brick);font-weight:900}
+.wk.done{border-color:var(--ochre)}
+.wk small{color:var(--mute)}
+.phrases{display:grid;gap:8px}
+.ph{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:6px 12px 12px 6px;padding:10px 14px}
+.ph .tw{font-family:"Noto Sans TC",sans-serif;font-size:1.25rem;font-weight:700}
+.ph .sub{font-size:.85rem;color:var(--mute)}
+.ph .ja{font-size:.95rem}
+.log{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card)}
+.log th,.log td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.empty{color:var(--mute);font-size:.9rem;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:14px}
+.note{font-size:.8rem;color:var(--mute);margin-top:22px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--mute);margin-top:8px}
+/* svg classes */
+.ground{fill:var(--road)} .walk{fill:var(--walk)} .dirt{fill:var(--dirt)}
+.brick{fill:var(--brick)} .ochre{fill:var(--ochre)} .cream{fill:var(--cream)} .teal{fill:var(--teal)} .red{fill:var(--red)}
+.roof{fill:var(--roof)} .win{fill:var(--win)} .wood{fill:var(--wood)} .leaf{fill:var(--leaf)} .leaf2{fill:var(--leaf2)} .glow{fill:var(--glow)}
+.line{stroke:var(--ink);stroke-width:1.2;fill:none;opacity:.35}
+.scaf{stroke:var(--mute);stroke-width:1.5;fill:none;stroke-dasharray:4 3}
+.sign{font-size:11px;fill:#2b2531;font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+
+/* tainan: 廟の朱・花磚のパステル・鉄窓のミント */
+h1{color:var(--brick);text-shadow:2px 2px 0 var(--pink);letter-spacing:.02em}
+.goal,.stat,.city,.wk,.ph,.tablebox,.empty{border:1.5px solid var(--line)!important;box-shadow:3px 3px 0 var(--shadow)}
+.goal{border-left:6px solid var(--brick)!important}
+.ph{border-left:6px solid var(--brick)!important}
+.stat:nth-child(1){background:#fbe3a6;color:#2b2531}.stat:nth-child(1) span{color:#5b4a2a}
+.stat:nth-child(2){background:#f8cfc8;color:#2b2531}.stat:nth-child(2) span{color:#6b3a33}
+.stat:nth-child(3){background:#cbe9e1;color:#2b2531}.stat:nth-child(3) span{color:#2f5a52}
+.stat:nth-child(4){background:#d9e6f2;color:#2b2531}.stat:nth-child(4) span{color:#34506b}
+.track,.bar{border:1.5px solid var(--line);height:11px;background:var(--card)}
+.track i,.bar i{border-radius:0}
+.track.red i{background:var(--brick)}
+.steps span{border:1px solid var(--line);background:var(--card)}
+.steps span.on{background:var(--ochre);color:#2b2531}
+.steps span.now{outline:none;background:var(--brick);color:#fff}
+.badge{border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.badge.ok{background:var(--ochre);color:#2b2531}
+.blockname{border:1.5px solid var(--line);background:var(--mint);color:#2b2531;opacity:1}
+.next{border-top:1.5px solid var(--line)}
+.wk .dots{color:var(--brick)}
+.wk.done{background:var(--soft)}
+.log th{background:var(--mint);color:#2b2531}
+.log th,.log td{border-bottom:1px solid var(--line)}
+.block svg g rect,.block svg g circle,.block svg g path:not(.line):not(.scaf){stroke:#2b2531;stroke-width:1.3;stroke-linejoin:round;stroke-opacity:.75}
+.line{opacity:.55!important;stroke:#2b2531}
+.scaf{stroke:var(--brick);stroke-width:1.6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat{filter:saturate(.9) brightness(.92)}}
+
+/* infographic */
+.hero{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-bottom:14px}
+@media (max-width:560px){.hero{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:14px;box-shadow:3px 3px 0 var(--shadow);padding:12px 14px}
+.kicker{font-size:.78rem;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.big{font-size:2.6rem;font-weight:900;line-height:1.05}
+.big small{font-size:1rem;font-weight:700;margin-left:2px}
+.status{display:inline-block;font-weight:900;font-size:.85rem;border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+.status.ok{background:var(--ochre)} .status.best{background:var(--brick);color:#fff} .status.todo{background:var(--card)}
+.scale{position:relative;margin-top:10px}
+.scale .track{height:14px}
+.scale .ticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:2px}
+.scale .ticks span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.epgrid{display:grid;grid-template-columns:auto repeat(5,1fr);gap:5px;align-items:center;margin-top:8px}
+.epgrid .lab{font-size:.75rem;color:var(--mute);font-weight:700;padding-right:4px}
+.epgrid .day{font-size:.72rem;color:var(--mute);text-align:center}
+.cell{height:28px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900}
+.cell.l1{background:var(--mint)} .cell.l2{background:var(--brick);color:#fff}
+.epnote{font-size:.78rem;color:var(--mute);margin-top:6px}
+.road{margin-top:4px}
+.road svg{display:block;width:100%;height:auto;overflow:visible}
+.road text{font-family:"Zen Maru Gothic",sans-serif;font-size:12px;fill:var(--ink)}
+.road .m{fill:var(--mute);font-size:11px}
+.rewards{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.reward{flex:1 1 150px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.reward b{display:block;font-size:.95rem}
+.reward span{font-size:.78rem;color:var(--mute)}
+.reward.done{background:var(--soft)}
+.proj{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:12px;font-size:.85rem}
+.proj .track{height:12px;margin:0}
+.proj .track.mint i{background:var(--mint)}
+.weekgrid{display:flex;flex-wrap:wrap;gap:10px}
+.wcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);padding:8px 10px;min-width:170px}
+.wcard .wt{font-weight:900;font-size:.9rem;display:flex;justify-content:space-between;gap:8px}
+.wcard .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:6px}
+.wcard .mini i{height:12px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+.wcard .mini i.l1{background:var(--mint)} .wcard .mini i.l2{background:var(--brick)}
+.key{display:flex;gap:12px;font-size:.75rem;color:var(--mute);margin:4px 0 10px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border:1px solid var(--line);border-radius:3px;vertical-align:-2px;margin-right:4px}
+details.logd summary{cursor:pointer;font-weight:700;font-size:1.1rem;margin:26px 0 8px}
+
+/* bottom navigation */
+.wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.top .lead{margin-bottom:10px}
+.view{display:none;animation:fade .18s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vt{font-size:1.15rem;margin:14px 0 10px}
+.jump{display:inline-block;margin-top:4px;font-weight:700;font-size:.9rem;color:var(--brick);text-decoration:none;border-bottom:1.5px solid currentColor}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;gap:2px;
+  background:var(--card);border-top:1.5px solid var(--line);box-shadow:0 -3px 0 var(--shadow);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav a{flex:1;max-width:120px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:12px;
+  text-decoration:none;color:var(--mute);font-size:.72rem;font-weight:700;border:1.5px solid transparent}
+.bnav a .ic{font-size:1.25rem;line-height:1.2;filter:grayscale(.6);opacity:.75}
+.bnav a.on{color:var(--ink);background:var(--soft);border-color:var(--line)}
+.bnav a.on .ic{filter:none;opacity:1}
+.bnav a:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.road text{font-size:14px}.road .m{font-size:13px}
+@media (max-width:560px){.road text{font-size:24px}.road .m{font-size:21px}h1{font-size:1.5rem}}
+
+/* ===== mobile-first layout ===== */
+body{font-size:16px;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;padding:0 14px calc(100px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:0;z-index:9;background:var(--bg);padding:calc(10px + env(safe-area-inset-top,0px)) 0 8px;margin-bottom:4px;border-bottom:1.5px solid var(--line)}
+:root{padding-top:0}
+h1{font-size:1.3rem!important;text-shadow:1.5px 1.5px 0 var(--pink)}
+.vt{font-size:1.1rem;margin:14px 0 10px}
+.lead{font-size:.85rem;margin:10px 0 4px}
+.hero{grid-template-columns:1fr;gap:12px}
+.stats{grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:12px}
+.big{font-size:3rem}
+.cell{height:36px;border-radius:8px}
+.epgrid{gap:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.steps span{font-size:.75rem;padding:4px 0}
+.next{font-size:.88rem;line-height:1.6}
+.next b{display:block}
+.legend{font-size:.8rem}
+.rewards .reward{flex:1 1 140px}
+.proj{grid-template-columns:1fr auto;gap:2px 10px}
+.proj>span{grid-column:1/-1;margin-top:8px;font-size:.85rem}
+.weekgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.wcard{min-width:0}
+.log{font-size:.9rem}
+.log th,.log td{padding:10px 8px}
+.bnav a{min-height:54px;justify-content:center;font-size:.72rem}
+.bnav a .ic{font-size:1.35rem}
+.jump{padding:8px 0}
+@media (min-width:720px){
+  .wrap{padding-left:20px;padding-right:20px}
+  h1{font-size:1.7rem!important}
+  .hero{grid-template-columns:1fr 1.25fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(6,1fr)}
+  .proj{grid-template-columns:auto 1fr auto;gap:6px 10px}
+  .proj>span{grid-column:auto;margin-top:0}
+  .weekgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .next b{display:inline}
+}
+
+/* phrase scenes */
+.sjump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sjump a{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:700;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px}
+.sjump a b{font-size:.75rem;color:var(--mute);font-weight:700}
+.scene{margin:18px 0 8px;display:flex;align-items:baseline;gap:8px;font-size:1rem;scroll-margin-top:64px}
+.scene small{font-size:.78rem;color:var(--mute);font-weight:700}
+.scene:first-child{margin-top:4px}
+.ph .tag{display:inline-block;font-size:.68rem;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:1px}
+/* phrases: tones + speech */
+.ptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.78rem;font-weight:700}
+.tkey span{display:inline-flex;align-items:center;gap:3px}
+.tkey svg{width:24px;height:18px}
+.tkey path,.tone path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.t1{color:#d0453a}.t2{color:#d98a1f}.t3{color:#2f8f6f}.t4{color:#3567b5}.t0{color:var(--mute)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .t1{color:#ff7a6b}:root:not([data-theme="light"]) .t2{color:#f3b24a}:root:not([data-theme="light"]) .t3{color:#5fd0a6}:root:not([data-theme="light"]) .t4{color:#7fa8ff}}
+.tkey path,.tone path{stroke:currentColor}
+.slow{font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:6px 12px;min-height:38px}
+.slow[aria-pressed="true"]{background:var(--ochre);color:#2b2531}
+.phint{font-size:.8rem;color:var(--mute);margin:2px 0 10px}
+.phint.warn{color:var(--brick)}
+.ph{cursor:pointer;position:relative;padding:12px 14px 12px 16px;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.ph:active{transform:translate(1px,1px)}
+.ph.playing{background:var(--soft)}
+.ph .play{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--ochre);color:#2b2531;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.ph.playing .play{background:var(--brick);color:#fff}
+.syls{display:flex;flex-wrap:wrap;gap:2px 4px;padding-right:44px}
+.syl{display:flex;flex-direction:column;align-items:center;min-width:34px}
+.syl .hz{font-family:"Noto Sans TC",sans-serif;font-size:1.6rem;font-weight:700;line-height:1.25;color:var(--ink)}
+.syl .pyn{font-size:.82rem;font-weight:700;line-height:1.2}
+.tone{display:block;width:28px;height:18px;margin-top:1px}
+.tone .dot{fill:currentColor;stroke:none}
+.syl .chg{font-size:.6rem;color:var(--mute);line-height:1}
+.ph .sub{margin-top:6px}
+.syl{border-radius:8px;transition:background-color .15s}
+.syl.cur{background:var(--glow)}
+.syl.cur .hz{color:var(--brick)}
+
+/* ===== cute bottom nav: 騎楼のアーケード × 花磚タイル ===== */
+:root{--n1:#f6d27a;--n2:#f6b9b1;--n3:#ef7d6b;--n4:#a9dccf;--n5:#cdbdf0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--n1:#d9b14f;--n2:#c98880;--n3:#d0604f;--n4:#5fa595;--n5:#8d7bb8}}
+:root[data-theme="dark"]{--n1:#d9b14f;--n2:#c98880;--n3:#d0604f;--n4:#5fa595;--n5:#8d7bb8}
+.wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+.bnav{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  width:min(520px,calc(100% - 20px));padding:8px 6px 7px;gap:0;border:1.5px solid var(--line);border-radius:26px;
+  box-shadow:3px 4px 0 var(--shadow);
+  background-color:var(--card);
+  background-image:
+    radial-gradient(circle at 0 0,var(--pink) 0 3px,transparent 3.5px),
+    radial-gradient(circle at 100% 0,var(--mint) 0 3px,transparent 3.5px),
+    radial-gradient(circle at 0 100%,var(--mint) 0 3px,transparent 3.5px),
+    radial-gradient(circle at 100% 100%,var(--pink) 0 3px,transparent 3.5px),
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--ochre) 45%,transparent) 0 1.6px,transparent 2px);
+  background-size:18px 18px}
+.bnav::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(var(--card) 0 0);opacity:.78;z-index:-1}
+.bnav{isolation:isolate}
+.bnav a{position:relative;flex:1;max-width:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;
+  padding:0 2px;border:0;background:none!important;border-radius:14px;color:var(--mute);text-decoration:none;font-size:.7rem;font-weight:700;letter-spacing:.02em}
+.bnav a .ic{filter:none;opacity:1}
+.bnav .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid transparent;
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),background-color .2s,box-shadow .2s;filter:none;opacity:1}
+.bnav svg{width:25px;height:25px;overflow:visible}
+.bnav svg path,.bnav svg rect,.bnav svg ellipse,.bnav svg circle{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bnav svg .f{fill:color-mix(in srgb,var(--c) 55%,transparent);stroke:var(--ink)}
+.bnav svg .f2{fill:var(--c)}
+.bnav svg .o{fill:var(--ink);stroke:none}
+.bnav svg .stamp{fill:#d0453a;stroke:var(--ink)}
+.bnav svg .tick{stroke:#fff;stroke-width:1.5}
+.bnav svg .zi{font:700 8.5px "Noto Sans TC",sans-serif;fill:var(--ink)}
+.bnav a .lb{line-height:1.2}
+.bnav a.on{color:var(--ink)}
+.bnav a.on .ic{background:var(--c);border-color:var(--line);transform:translateY(-12px) rotate(-4deg);box-shadow:2px 3px 0 var(--shadow)}
+.bnav a.on svg .f{fill:var(--card)}
+.bnav a.on svg .f2{fill:var(--card)}
+.bnav a.on .lb{margin-top:-10px}
+.bnav a.on::after{content:"";position:absolute;bottom:-4px;width:18px;height:4px;border-radius:4px;background:var(--brick)}
+.bnav a:active .ic{transform:translateY(-12px) scale(.92)}
+.bnav a:not(.on):active .ic{transform:scale(.9)}
+.bnav a:focus-visible{outline:2px solid var(--brick);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.bnav .ic{transition:none}}
+.vctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;font-weight:700;color:var(--mute)}
+.vsel{font:inherit;font-size:.82rem;max-width:210px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 8px;min-height:38px}
+/* 3 tabs */
+.bnav{width:min(380px,calc(100% - 24px))}
+.bnav a{font-size:.74rem}
+.bnav a,.bnav a:focus{outline:none!important;-webkit-tap-highlight-color:transparent}
+.bnav a:focus-visible .ic{box-shadow:0 0 0 3px var(--brick)}
+.legend{margin-bottom:4px}
+/* day log */
+.dlist{display:grid;gap:10px}
+.dcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);padding:10px 12px}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.dhead b{font-size:1rem}.dhead small{font-size:.78rem;color:var(--mute);font-weight:700}
+.dhead span{font-weight:900;font-size:.95rem;font-variant-numeric:tabular-nums}
+.drow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dlap{font-size:.72rem;font-weight:900;border:1.5px solid var(--line);border-radius:999px;padding:0 8px;line-height:1.6}
+.dlap.l1{background:var(--mint);color:#2b2531}.dlap.l2{background:var(--brick);color:#fff}
+.dchips{display:flex;gap:4px}
+.dchip{font-style:normal;font-size:.72rem;font-weight:700;width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--mute);background:var(--card);opacity:.5}
+.dchip.l1{background:var(--mint);color:#2b2531;opacity:1}.dchip.l2{background:var(--brick);color:#fff;opacity:1}
+.dwk{font-size:.75rem;color:var(--mute)}
+.more{margin-top:10px}
+/* ===== review pass: color only where it means something ===== */
+.stat,.stat:nth-child(n){background:var(--card)!important;color:var(--ink)!important;filter:none!important}
+.stat:nth-child(n) span{color:var(--mute)!important}
+.stats{grid-template-columns:repeat(3,1fr)!important}
+.ph{border-left:1.5px solid var(--line)!important}
+.ph .play{background:var(--card);color:var(--ink)}
+.ph.playing .play{background:var(--brick);color:#fff}
+.next .nrow{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:var(--ink)}
+.next .nmin{color:var(--mute)}.next .nmin b{color:var(--ink)}
+.next .nnote{font-size:.75rem;color:var(--mute);margin-top:6px}
+.steps span.now{background:var(--card);color:var(--ink);outline:2px solid var(--ochre);outline-offset:-2px}
+.epnote b{color:var(--ink)}
+.vt{margin-top:24px}.view>.vt:first-child{margin-top:14px}
+.jhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.jsub{font-size:.8rem;color:var(--mute);text-align:right}
+.goals{display:grid;gap:10px;margin-top:6px;border-top:1px solid color-mix(in srgb,var(--line) 25%,transparent);padding-top:12px}
+.grow{display:grid;grid-template-columns:7.5em 1fr auto;align-items:center;gap:10px;font-size:.88rem}
+.grow>span:first-child{font-weight:700}
+.grow .gnote{color:var(--mute);font-size:.8rem}
+.grow b{font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}.grow b small{font-size:.72rem;color:var(--mute);margin-left:1px}
+.grow .track{height:10px;margin:0}
+.grow .track i{background:var(--ochre)}
+@media (max-width:420px){.grow{grid-template-columns:1fr auto}.grow>span:first-child{grid-column:1/-1;margin-bottom:-6px}}
+.road .m{font-size:12px}
+@media (max-width:560px){.road .m{font-size:20px}}
+.next .nrow b{display:inline}
+.syl .kn{font-size:.66rem;color:var(--mute);line-height:1.1;margin-top:1px;white-space:nowrap}
+.pyguide{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;margin:0 0 12px;font-size:.85rem}
+.pyguide summary{cursor:pointer;font-weight:700;padding:4px 0}
+.pyguide dl{margin:6px 0 4px;display:grid;gap:6px}
+.pyguide dl div{display:grid;grid-template-columns:6.5em 1fr;gap:8px}
+.pyguide dt{font-weight:900;font-family:ui-monospace,Menlo,monospace}
+.pyguide dd{margin:0}.pyguide small{color:var(--mute)}
+.pyguide p{margin:6px 0 4px;font-size:.78rem;color:var(--mute)}
+/* 4 tabs + yomi */
+.bnav{width:min(460px,calc(100% - 20px))}
+.bnav svg .zi2{font:700 11px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+.tolink{display:inline-block;font-size:.85rem;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--ochre);margin:0 0 12px}
+.ysec{font-size:1rem;margin:22px 0 8px}
+.ylist{display:grid;gap:8px}
+.yrow{background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);padding:10px 12px;display:grid;grid-template-columns:8.5em 1fr;gap:4px 12px;align-items:start}
+.yk{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.yk .tone{width:26px;height:16px;align-self:center}
+.yk b{font-size:.95rem}
+.ylt{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem!important}
+.ykn{font-size:1.05rem;font-weight:900}
+.yrow.t1 .yk b{color:#d0453a}.yrow.t2 .yk b{color:#d98a1f}.yrow.t3 .yk b{color:#2f8f6f}.yrow.t4 .yk b{color:#3567b5}.yrow.t0 .yk b{color:var(--mute)}
+.ytip{font-size:.85rem;color:var(--mute);align-self:center}
+.ychips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.ychip{font:inherit;display:inline-flex;align-items:baseline;gap:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:3px 10px;cursor:pointer}
+.ychip b{font-family:"Noto Sans TC",sans-serif;font-size:1.2rem}
+.ychip small{font-size:.75rem;color:var(--mute)}
+.ychip em{font-style:normal;font-weight:700;color:var(--ink)}
+.ychip.mine{border-style:solid;box-shadow:inset 0 -3px 0 var(--mint)}
+.ychip.playing{background:var(--brick);color:#fff}.ychip.playing small,.ychip.playing em{color:#fff}
+@media (max-width:420px){.yrow{grid-template-columns:1fr}.ytip{align-self:start}}
+@media (min-width:720px){.yrow{grid-template-columns:12em 1fr}.ychips{grid-column:2}}
+.yp{font-weight:700}
+.yp.t1{color:#d0453a}.yp.t2{color:#d98a1f}.yp.t3{color:#2f8f6f}.yp.t4{color:#3567b5}.yp.t0{color:var(--mute)}
+.ychip.playing .yp{color:#fff}
+.sbox{font:inherit;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:6px 12px;cursor:pointer}
+.sbox .sl{display:flex;align-items:flex-end;gap:4px}
+.sbox .sl small{writing-mode:horizontal-tb;font-size:.62rem;color:var(--mute);margin-right:4px;align-self:center;width:2.2em;line-height:1.2;white-space:nowrap}
+.sarr{font-weight:900;color:var(--mute)}
+.ys{display:flex;flex-direction:column;align-items:center;min-width:30px;border-radius:8px;padding:2px 2px 0}
+.ys b{font-family:"Noto Sans TC",sans-serif;font-size:1.25rem;color:var(--ink);line-height:1.2}
+.ys i{font-style:normal;font-size:.78rem;font-weight:700;line-height:1.2}
+.ys .tone{width:24px;height:14px}
+.ys.t1{color:#d0453a}.ys.t2{color:#d98a1f}.ys.t3{color:#2f8f6f}.ys.t4{color:#3567b5}.ys.t0{color:var(--mute)}
+.ys.hi{background:var(--glow);outline:1.5px dashed var(--line)}
+.sbox.playing{border-color:var(--brick);box-shadow:0 0 0 2px var(--brick)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .yp.t1,:root:not([data-theme="light"]) .ys.t1{color:#ff7a6b}:root:not([data-theme="light"]) .yp.t2,:root:not([data-theme="light"]) .ys.t2{color:#f3b24a}:root:not([data-theme="light"]) .yp.t3,:root:not([data-theme="light"]) .ys.t3{color:#5fd0a6}:root:not([data-theme="light"]) .yp.t4,:root:not([data-theme="light"]) .ys.t4{color:#7fa8ff}:root:not([data-theme="light"]) .ys.hi b{color:#2b2531}}
+.tone .gd,.tkey .gd,.tone path.gd,.tkey path.gd{stroke:currentColor;stroke-width:1;opacity:.22;stroke-linecap:butt}
+.tone .dash,.tkey .dash,.tone path.dash,.tkey path.dash{stroke-dasharray:2.4 2.6;stroke-width:2.2}
+.ystaff{background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);padding:10px 12px;margin-bottom:8px}
+.staffrow{display:grid;grid-template-columns:auto repeat(5,1fr);gap:4px;align-items:start}
+.saxis{display:flex;flex-direction:column;justify-content:space-between;height:calc(100% - 40px);font-size:.7rem;color:var(--mute);font-weight:700;padding:6px 2px 0 0;min-height:60px}
+.sp{margin:0;text-align:center}
+.sp svg{width:100%;max-width:90px;height:auto;display:block;margin:0 auto}
+.sp .sg{stroke:var(--line);stroke-width:.6;opacity:.25}.sp .sg.edge{opacity:.45}
+.sp .sc{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sp .sc.dash{stroke-dasharray:4 5;stroke-width:3.5}
+.sp figcaption{display:flex;flex-direction:column;line-height:1.25;font-size:.78rem}
+.sp figcaption b{font-size:.85rem}.sp figcaption small{font-size:.62rem;color:var(--mute)}.sp figcaption i{font-style:normal;font-size:.7rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.sp.t1{color:#d0453a}.sp.t2{color:#d98a1f}.sp.t3{color:#2f8f6f}.sp.t4{color:#3567b5}
+.snote{font-size:.75rem;color:var(--mute);margin:8px 0 0}
+.y3card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;box-shadow:3px 3px 0 var(--shadow);padding:6px 12px 10px}
+.y3row{display:grid;grid-template-columns:1fr auto 1.15fr;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.y3row:last-of-type{border-bottom:0}
+.y3q b{display:block;font-size:.92rem}.y3q small{font-size:.72rem;color:var(--mute)}
+.y3arr{font-weight:900;color:var(--mute)}
+.y3a{display:flex;align-items:center;gap:8px}
+.y3a b{display:block;font-size:.95rem}.y3a small{font-size:.72rem;color:var(--mute)}
+.y3a .c3{color:#2f8f6f}.y3a .c2{color:#d98a1f}
+.tone.big{width:44px;height:32px;flex:none}.tone.big path{stroke-width:2.6}.tone.big path.gd{stroke-width:.5;opacity:.35}.tone.big path.dash{stroke-width:2.2}
+.tone.big.t3{color:#2f8f6f}.tone.big.t2{color:#d98a1f}
+.y3tip{grid-column:1/-1;font-size:.82rem;color:var(--mute);margin-top:2px}
+.y3row .ychips{grid-column:1/-1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .y3a .c3,:root:not([data-theme="light"]) .tone.big.t3{color:#5fd0a6}:root:not([data-theme="light"]) .y3a .c2,:root:not([data-theme="light"]) .tone.big.t2{color:#f3b24a}}
+.vctl{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 10px;gap:4px 10px;margin-top:6px}
+.vctl .vsel{min-height:34px;border-radius:8px}
+.vctl .slow{border:0;background:none!important;color:var(--ink);padding:4px 2px;min-height:34px;display:inline-flex;align-items:center;gap:6px;font-size:.82rem;border-radius:8px}
+.vctl .slow::before{content:"";flex:none;width:32px;height:18px;border-radius:9px;border:1.5px solid var(--line);
+  background:radial-gradient(circle at 8px 50%,var(--card) 0 5.5px,var(--line) 6px 6.5px,transparent 7px),color-mix(in srgb,var(--line) 12%,var(--card));transition:background .15s}
+.vctl .slow[aria-pressed="true"]::before{background:radial-gradient(circle at 21px 50%,#fff 0 5.5px,var(--line) 6px 6.5px,transparent 7px),var(--ochre)}
+.vctl .slow:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+.sjump{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:6px 0 14px}
+.sjump a{display:flex;flex-direction:column;align-items:flex-start;gap:0;border-radius:12px;padding:8px 10px 7px;box-shadow:3px 3px 0 var(--shadow);border:1.5px solid var(--line);background:var(--card);line-height:1.3}
+.sjump a:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.sjump .si{font-size:1.3rem;line-height:1.2}
+.sjump .sn{font-size:.82rem;font-weight:900;color:var(--ink)}
+.sjump a b{font-size:.72rem;color:var(--mute);font-weight:700}
+.iso{position:relative;background:linear-gradient(#cfe7ec,#f6efe2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso{background:linear-gradient(#22324a,#3a3346)}}
+.iso svg{display:block;width:100%;height:auto;max-height:520px}
+.iso polygon{stroke:#2b2531;stroke-width:.8;stroke-linejoin:round;stroke-opacity:.55}
+.iso polygon.lot{stroke-opacity:.18}
+.iso polygon.lockd{stroke-dasharray:4 4;stroke-opacity:.35}
+.iso .isolab{font:700 13px "Zen Maru Gothic",sans-serif;fill:#8a8178}.iso .isolab.sub{font-size:11px;font-weight:500}
+.iso .wire{fill:none;stroke:#2b2531;stroke-width:1;opacity:.7}
+.iso .stake{stroke:#7a5180;stroke-width:2;stroke-linecap:round}
+.iso .mast{stroke:#e0a92e;stroke-width:4}.iso .jib{stroke:#e0a92e;stroke-width:3}
+.iso .beam{fill:none;stroke:#8a8f98;stroke-width:2;stroke-linejoin:round}.iso .beam.back{opacity:.45}
+.iso .scaf2{fill:none;stroke:#c9472f;stroke-width:1.2;stroke-dasharray:3 2;opacity:.8}
+.iso .blockname{position:absolute;left:10px;top:8px}
+.syls.chunked{gap:8px 14px;align-items:flex-start}
+.chunk{display:flex;flex-direction:column;align-items:stretch}
+.chunk .cs{display:flex;gap:2px 4px;justify-content:center}
+.chunk .cb{height:6px;border:1.5px solid color-mix(in srgb,var(--line) 45%,transparent);border-top:0;border-radius:0 0 5px 5px;margin:3px 4px 0}
+.chunk .cg{font-size:.7rem;font-weight:700;color:var(--ink);text-align:center;line-height:1.3;margin-top:2px;max-width:12em}
+.ph .pdiv{border-top:1px dashed color-mix(in srgb,var(--line) 25%,transparent);margin:10px 0 6px}
+.ph .ja{font-size:1rem;font-weight:700;line-height:1.5}
+.ph .memo{display:inline-block;font-size:.76rem;color:var(--mute);background:color-mix(in srgb,var(--ochre) 14%,var(--card));border-radius:8px;padding:2px 9px;margin-top:6px;line-height:1.5}
+.ph .simp{font-size:.75rem;color:var(--mute);margin-top:4px}
+.chunk .cg{font-weight:500!important;color:var(--mute)!important;font-size:.68rem!important}
+.syl .hz.lat{font-family:"Zen Maru Gothic",sans-serif;font-size:1.25rem;line-height:1.6}
+.chunk.cur .cs{background:var(--glow);border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><h1>台南まちづくり帳</h1></header>
+
+  <section class="view" data-view="home" aria-label="ホーム">
+    <h2 class="vt">今週</h2>
+    <div class="hero">
+      <div class="panel" id="weekPanel"></div>
+      <div class="panel" id="epPanel"></div>
+    </div>
+    <h2 class="vt">まち</h2>
+    <div class="city" id="city"></div>
+  </section>
+
+  <section class="view" data-view="phrases" aria-label="フレーズ">
+    <h2 class="vt">覚えたフレーズ</h2>
+    <div class="ptools">
+      <div class="tkey" aria-label="声調の色と形">
+        <span class="t1"><svg viewBox="0 0 28 20"><path class="gd" d="M1 3H27M1 17H27"/><path d="M3 3 H25"/></svg>1声 高いまま</span>
+        <span class="t2"><svg viewBox="0 0 28 20"><path class="gd" d="M1 3H27M1 17H27"/><path d="M3 10 L25 3"/></svg>2声 上がる</span>
+        <span class="t3"><svg viewBox="0 0 28 20"><path class="gd" d="M1 3H27M1 17H27"/><path d="M3 13.5 Q8 17 14 17"/><path class="dash" d="M14 17 Q21 17 25 6.5"/></svg>3声 いちばん低く</span>
+        <span class="t4"><svg viewBox="0 0 28 20"><path class="gd" d="M1 3H27M1 17H27"/><path d="M3 3 L25 17"/></svg>4声 下がる</span>
+        <span class="t0"><svg viewBox="0 0 28 20"><circle cx="14" cy="10" r="3" fill="currentColor"/></svg>軽声 軽く短く</span>
+      </div>
+      <div class="vctl"><label for="voiceSel">声</label><select id="voiceSel" class="vsel"><option value="">自動で選ぶ</option></select>
+      <button type="button" class="slow" id="slowBtn" aria-pressed="false" title="少しゆっくり、意味のまとまりごとに区切って読みます">ゆっくり</button>
+      <button type="button" class="slow" id="kanaBtn" aria-pressed="true" title="ピンインの下にカタカナの目安を出します">カナ</button>
+      <button type="button" class="slow" id="chunkBtn" aria-pressed="true" title="意味のまとまりごとに区切って、下に意味を出します">まとまり</button>
+      <button type="button" class="slow" id="simpBtn" aria-pressed="false" title="簡体字も表示します（中検・ラジオのテキスト用）">簡体字</button>
+      <button type="button" class="slow" id="charBtn" aria-pressed="false" title="1文字ずつ区切って読みます（声調の変化はつかず、辞書どおりの音）">1字ずつ</button></div>
+    </div>
+    <p class="phint">カードをタップすると読み上げます。声調の線の上下の薄い線は「いちばん高い／低い」の目安です。</p>
+    <a class="tolink" href="#yomi">読み方がわからない字は「読み方」タブへ →</a>
+    <p class="phint warn ttsmsg" id="ttsMsg" hidden></p>
+    <p class="phint" id="ttsDiag"></p>
+    <nav class="sjump" id="sjump" aria-label="シーンへ移動"></nav>
+    <div class="phrases" id="phraseList"></div>
+  </section>
+
+  <section class="view" data-view="yomi" aria-label="読み方">
+    <h2 class="vt">読み方のコツ</h2>
+    <p class="phint warn ttsmsg" hidden></p>
+    <p class="phint">字をタップすると音が出ます。下線つきの字は、覚えたフレーズに出てくる字です。カタカナはあくまで目安なので、最後は耳で確かめてね。</p>
+    <h3 class="ysec">声調（音の高さ）</h3>
+    <div class="ystaff" id="yStaff"></div>
+    <div class="ylist" id="yTones"></div>
+    <h3 class="ysec">3声は、場所で形が変わる</h3>
+    <div class="ylist" id="y3"></div>
+    <h3 class="ysec">「一」と「不」も、うしろで形が変わる</h3>
+    <div class="ylist" id="ySandhi"></div>
+    <h3 class="ysec">はじめの音（子音）</h3>
+    <div class="ylist" id="yCons"></div>
+    <h3 class="ysec">うしろの音（母音）</h3>
+    <div class="ylist" id="yVow"></div>
+  </section>
+
+  <section class="view" data-view="review" aria-label="ふり返り">
+    <h2 class="vt">これまで</h2>
+    <div class="stats" id="stats"></div>
+    <h2 class="vt">旅行までの道のり</h2>
+    <div class="panel" id="journey"></div>
+    <h2 class="vt">聞いた日の記録</h2>
+    <div id="logbox"></div>
+  </section>
+  <p class="note" id="status">読み込み中…</p>
+</div>
+
+<nav class="bnav" aria-label="ページ切り替え">
+  <a href="#home" data-to="home" style="--c:var(--n2)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="f" d="M4.5 20V9.5h15V20"/><path d="M4.5 20V9.5h15V20"/><path class="f2" d="M3 9.5h18L19.2 6H4.8z"/><path d="M3 9.5h18L19.2 6H4.8z"/>
+    <path d="M7 20v-3.6a2 2 0 0 1 4 0V20M13 20v-3.6a2 2 0 0 1 4 0V20M2.5 20h19"/><circle class="o" cx="12" cy="12" r="1"/></svg></span><span class="lb">ホーム</span></a>
+  <a href="#phrases" data-to="phrases" style="--c:var(--n4)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="f" d="M4.5 4.5h15a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-7.2L8 20.6V17H4.5a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z"/>
+    <text x="12" y="14.6" text-anchor="middle" class="zi">你</text></svg></span><span class="lb">フレーズ</span></a>
+  <a href="#yomi" data-to="yomi" style="--c:var(--n1)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4" class="f"/><path d="M8 7.2h8"/>
+    <text x="12" y="17.6" text-anchor="middle" class="zi2">a</text></svg></span><span class="lb">読み方</span></a>
+  <a href="#review" data-to="review" style="--c:var(--n5)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="4.5" y="3" width="14" height="18" rx="2.2" class="f"/><path d="M4.5 3v18M8.5 7.5h6.5M8.5 10.5h6.5M8.5 13.5h3.5"/>
+    <circle cx="16.4" cy="17.2" r="3.4" class="stamp"/><path d="M15.1 17.2l1 1 1.7-1.9" class="tick"/></svg></span><span class="lb">ふり返り</span></a>
+</nav>
+<script>
+(function(){
+  var SNAP={"sessions": [{"id": "2026-11-02-l1", "data": {"date": "2026-11-15", "listen": 1, "minutes": 15, "phrases": [], "title": "11月2日放送分", "week": "11/2週"}}, {"id": "2026-11-02-l2", "data": {"date": "2026-11-15", "listen": 2, "minutes": 15, "phrases": [], "title": "11月2日放送分", "week": "11/2週"}}, {"id": "2026-11-03-l1", "data": {"date": "2026-11-15", "listen": 1, "minutes": 15, "phrases": [], "title": "11月3日放送分", "week": "11/2週"}}, {"id": "2026-11-03-l2", "data": {"date": "2026-11-15", "listen": 2, "minutes": 15, "phrases": [], "title": "11月3日放送分", "week": "11/2週"}}, {"id": "2026-11-04-l1", "data": {"date": "2026-11-15", "listen": 1, "minutes": 15, "phrases": [], "title": "11月4日放送分", "week": "11/2週"}}, {"id": "2026-11-04-l2", "data": {"date": "2026-11-15", "listen": 2, "minutes": 15, "phrases": [], "title": "11月4日放送分", "week": "11/2週"}}, {"id": "2026-11-05-l1", "data": {"date": "2026-11-15", "listen": 1, "minutes": 15, "phrases": [], "title": "11月5日放送分", "week": "11/2週"}}, {"id": "2026-11-05-l2", "data": {"date": "2026-11-15", "listen": 2, "minutes": 15, "phrases": [], "title": "11月5日放送分", "week": "11/2週"}}, {"id": "2026-11-06-l1", "data": {"date": "2026-11-15", "listen": 1, "minutes": 15, "phrases": [], "title": "11月6日放送分", "week": "11/2週"}}, {"id": "2026-11-06-l2", "data": {"date": "2026-11-15", "listen": 2, "minutes": 15, "phrases": [], "title": "11月6日放送分", "week": "11/2週"}}, {"id": "2026-11-09-l1", "data": {"date": "2026-11-17", "listen": 1, "minutes": 15, "phrases": [], "title": "11月9日放送分", "week": "11/9週"}}, {"id": "2026-11-09-l2", "data": {"date": "2026-11-19", "listen": 2, "minutes": 15, "phrases": [], "title": "11月9日放送分", "week": "11/9週"}}, {"id": "2026-11-10-l1", "data": {"date": "2026-11-17", "listen": 1, "minutes": 15, "phrases": [], "title": "11月10日放送分", "week": "11/9週"}}, {"id": "2026-11-10-l2", "data": {"date": "2026-11-19", "listen": 2, "minutes": 15, "phrases": [], "title": "11月10日放送分", "week": "11/9週"}}, {"id": "2026-11-11-l1", "data": {"date": "2026-11-17", "listen": 1, "minutes": 15, "phrases": [], "title": "11月11日放送分", "week": "11/9週"}}, {"id": "2026-11-11-l2", "data": {"date": "2026-11-19", "listen": 2, "minutes": 15, "phrases": [], "title": "11月11日放送分", "week": "11/9週"}}, {"id": "2026-11-12-l1", "data": {"date": "2026-11-17", "listen": 1, "minutes": 15, "phrases": [], "title": "11月12日放送分", "week": "11/9週"}}, {"id": "2026-11-12-l2", "data": {"date": "2026-11-19", "listen": 2, "minutes": 15, "phrases": [], "title": "11月12日放送分", "week": "11/9週"}}, {"id": "2026-11-13-l1", "data": {"date": "2026-11-17", "listen": 1, "minutes": 15, "phrases": [], "title": "11月13日放送分", "week": "11/9週"}}, {"id": "2026-11-13-l2", "data": {"date": "2026-11-19", "listen": 2, "minutes": 15, "phrases": [{"chunks": [{"ja": "あなた", "n": 1}, {"ja": "かわいい", "n": 3}], "ja": "あなた、かわいいね。", "kana": "ニー ヘン クァ アイ", "memo": "很は「とても」の意味だけど、ここでは軽く添えるだけ。3声が3つ続くので、你と很は2声っぽくなる", "py": "Nǐ hěn kě'ài.", "scene": "talk", "tw": "你很可愛。", "zh": "你很可爱。"}, {"chunks": [{"ja": "あなたの", "n": 2}, {"ja": "日本語", "n": 2}, {"ja": "本当に上手", "n": 2}], "ja": "あなたの日本語、本当に上手ですね。", "kana": "ニー ダ ルー ウェン ジェン ハオ", "memo": "台湾では「日語」より「日文」をよく使う", "py": "Nǐ de Rìwén zhēn hǎo.", "scene": "talk", "tw": "你的日文真好。", "zh": "你的日文真好。"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "〜という名前", "n": 1}, {"ja": "藤本清楓", "n": 4}], "ja": "わたしは藤本清楓です。", "kana": "ウォ ジャオ トン ベン チン フォン", "memo": "初対面ではフルネームで名乗るのが基本", "py": "Wǒ jiào Téngběn Qīngfēng.", "scene": "intro", "tw": "我叫藤本清楓。", "zh": "我叫藤本清枫。"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "ほしい", "n": 1}, {"ja": "ホットコーヒー", "n": 3}], "ja": "ホットコーヒーをください。", "kana": "ウォ ヤオ ルァ カー フェイ", "memo": "「熱咖啡吧」なら「ホットコーヒーにしようかな」", "py": "Wǒ yào rè kāfēi.", "scene": "food", "tw": "我要熱咖啡。", "zh": "我要热咖啡。"}, {"chunks": [{"ja": "あなた", "n": 1}, {"ja": "食べる", "n": 1}, {"ja": "ケーキ", "n": 2}, {"ja": "〜か？", "n": 1}], "ja": "ケーキ食べる？", "kana": "ニー チー ダン ガオ マ", "memo": "吃（chī）は舌を巻くので「チュー」っぽく聞こえる", "py": "Nǐ chī dàngāo ma?", "scene": "food", "tw": "你吃蛋糕嗎？", "zh": "你吃蛋糕吗？"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "お腹すいてない", "n": 2}, {"ja": "食べない", "n": 2}], "ja": "お腹すいてないので、食べないです。", "kana": "ウォ ブー グァ ブー チー", "memo": "ケーキなどを断るとき。餓は「グァ」っぽく聞こえることも", "py": "Wǒ bú è, bù chī.", "scene": "food", "tw": "我不餓，不吃。", "zh": "我不饿，不吃。"}, {"chunks": [{"ja": "わたしたち", "n": 2}, {"ja": "行く", "n": 1}, {"ja": "カフェ", "n": 3}, {"ja": "〜しよう", "n": 1}], "ja": "カフェ行こうよ。", "kana": "ウォ メン チュィ カー フェイ ティン バ", "py": "Wǒmen qù kāfēitīng ba.", "scene": "food", "tw": "我們去咖啡廳吧。", "zh": "我们去咖啡厅吧。"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "今日", "n": 2}, {"ja": "忙しい", "n": 2}], "ja": "今日は忙しいです。", "kana": "ウォ ジン ティエン ヘン マン", "memo": "很を「有點」に変えると「ちょっと忙しい」", "py": "Wǒ jīntiān hěn máng.", "scene": "talk", "tw": "我今天很忙。", "zh": "我今天很忙。"}], "title": "11月13日放送分", "week": "11/9週"}}], "extras": [{"id": "basics", "data": {"order": 5, "phrases": [{"chunks": [{"ja": "これ", "n": 1}, {"ja": "〜です", "n": 1}, {"ja": "お茶", "n": 1}], "ja": "これはお茶です。", "kana": "ジョァ シー チャー", "memo": "「這是＋〇〇」で「これは〇〇です」。〇〇を入れ替えるだけで使える", "py": "Zhè shì chá.", "scene": "food", "tw": "這是茶。", "zh": "这是茶。"}, {"chunks": [{"ja": "これ", "n": 1}, {"ja": "〜です", "n": 1}, {"ja": "何", "n": 2}], "ja": "これは何ですか？", "kana": "ジョァ シー シェン マ", "memo": "お店や屋台で、指さして使える。台湾では「這」を zhèi（ジェイ）と言う人も多い", "py": "Zhè shì shénme?", "scene": "help", "tw": "這是什麼？", "zh": "这是什么？"}], "title": "基本の形（Claudeが追加）"}}, {"id": "chat", "data": {"order": 3, "phrases": [{"chunks": [{"ja": "がんばって", "n": 2}], "ja": "がんばって！", "kana": "ジャー ヨウ", "memo": "文字どおりは「油を加える」。試験前・応援・忙しい人へ、何にでも使える", "py": "Jiāyóu!", "scene": "talk", "tw": "加油！", "zh": "加油！"}, {"chunks": [{"ja": "ありがとう", "n": 2}, {"ja": "あなたも", "n": 2}, {"ja": "がんばって", "n": 2}], "ja": "ありがとう！あなたもがんばってね！", "kana": "シエ シエ ニー イエ ジャー ヨウ", "memo": "加油と言われたときの返し。也は「〜も」。你と也は3声が続くので、你が2声っぽくなる", "py": "Xièxie! Nǐ yě jiāyóu!", "scene": "talk", "tw": "謝謝！你也加油！", "zh": "谢谢！你也加油！"}, {"chunks": [{"ja": "とても", "n": 1}, {"ja": "暑い", "n": 1}], "ja": "暑い！", "kana": "ハオ ルァ", "memo": "熱（rè）は、sh の舌の形のまま声をのせる音。寒いときは「好冷 hǎo lěng」", "py": "Hǎo rè!", "scene": "talk", "tw": "好熱！", "zh": "好热！"}], "title": "おしゃべり（Claudeが追加）"}}, {"id": "drinks", "data": {"order": 4, "phrases": [{"chunks": [{"ja": "水", "n": 1}, {"ja": "〜と", "n": 1}, {"ja": "お茶", "n": 1}], "ja": "水とお茶。", "kana": "シュイ ホァ チャー", "memo": "和は「AとB」の「と」。台湾では hàn（ハン）と読む人も多い", "py": "Shuǐ hé chá.", "scene": "food", "tw": "水和茶。", "zh": "水和茶。"}, {"chunks": [{"ja": "水", "n": 1}], "ja": "水", "kana": "シュイ", "memo": "ui はあいだに軽く「エ」が入るので、「シュエイ」っぽく聞こえる", "py": "shuǐ", "scene": "food", "tw": "水", "zh": "水"}, {"chunks": [{"ja": "お茶", "n": 1}], "ja": "お茶", "kana": "チャー", "memo": "台湾なら「烏龍茶 wūlóngchá」「珍珠奶茶 zhēnzhū nǎichá（タピオカミルクティー）」も", "py": "chá", "scene": "food", "tw": "茶", "zh": "茶"}, {"chunks": [{"ja": "コーヒー", "n": 2}], "ja": "コーヒー", "kana": "カー フェイ", "memo": "ホットは「熱咖啡」、アイスは「冰咖啡 bīng kāfēi」", "py": "kāfēi", "scene": "food", "tw": "咖啡", "zh": "咖啡"}, {"chunks": [{"ja": "スープ", "n": 1}], "ja": "スープ", "kana": "タン", "memo": "ang のンは口の奥で響かせる（「あんがい」のン）。台湾の食堂では「貢丸湯（肉団子のスープ）」など「〜湯」がよく出てくる", "py": "tāng", "scene": "food", "tw": "湯", "zh": "汤"}, {"chunks": [{"ja": "サラダ", "n": 2}], "ja": "サラダ", "kana": "シャー ラー", "memo": "英語の salad の音をうつした言葉。字には意味がなく、音だけを借りている", "py": "shālā", "scene": "food", "tw": "沙拉", "zh": "沙拉"}, {"chunks": [{"ja": "りんご", "n": 2}], "ja": "りんご", "kana": "ピン グオ", "memo": "果（guǒ）は「果物＝くだもの」の果。iPhone の Apple も中国語ではこの「蘋果」", "py": "píngguǒ", "scene": "food", "tw": "蘋果", "zh": "苹果"}], "title": "飲みもの・食べもの（Claudeが追加）"}}, {"id": "greetings", "data": {"order": 1, "phrases": [{"chunks": [{"ja": "あなた", "n": 1}, {"ja": "よい", "n": 1}], "ja": "こんにちは。", "kana": "ニー ハオ", "memo": "你は2声っぽく（3声が2つ続くため）", "py": "Nǐ hǎo.", "scene": "greet", "tw": "你好。", "zh": "你好。"}, {"chunks": [{"ja": "みなさん", "n": 2}, {"ja": "よい", "n": 1}], "ja": "みなさん、こんにちは。", "kana": "ダー ジャー ハオ", "py": "Dàjiā hǎo.", "scene": "greet", "tw": "大家好。", "zh": "大家好。"}, {"chunks": [{"ja": "おはよう", "n": 2}], "ja": "おはよう。", "kana": "ザオ アン", "memo": "台湾でよく使う", "py": "Zǎo'ān.", "scene": "greet", "tw": "早安。", "zh": "早安。"}, {"chunks": [{"ja": "ありがとう", "n": 2}], "ja": "ありがとう。", "kana": "シエ シエ", "py": "Xièxie.", "scene": "greet", "tw": "謝謝。", "zh": "谢谢。"}, {"chunks": [{"ja": "すみません（決まり文句）", "n": 4}], "ja": "すみません。", "kana": "ブー ハオ イー スー", "memo": "軽く謝る・声をかける・お礼にも。台湾でいちばん出番が多い", "py": "Bù hǎoyìsi.", "scene": "greet", "tw": "不好意思。", "zh": "不好意思。"}, {"chunks": [{"ja": "ごめんなさい", "n": 3}], "ja": "ごめんなさい。", "kana": "ドゥイ ブ チー", "memo": "ちゃんと謝るとき。軽くなら「不好意思」", "py": "Duìbuqǐ.", "scene": "greet", "tw": "對不起。", "zh": "对不起。"}, {"chunks": [{"ja": "ない", "n": 1}, {"ja": "関係", "n": 2}], "ja": "大丈夫ですよ。", "kana": "メイ グワン シー", "memo": "謝られたときの返し", "py": "Méi guānxi.", "scene": "greet", "tw": "沒關係。", "zh": "没关系。"}, {"chunks": [{"ja": "また", "n": 1}, {"ja": "会う", "n": 1}], "ja": "さようなら。", "kana": "ザイ ジエン", "memo": "台湾では「掰掰 bāibāi」もよく使う", "py": "Zàijiàn.", "scene": "greet", "tw": "再見。", "zh": "再见。"}], "title": "あいさつ（Claudeが追加）"}}, {"id": "intro", "data": {"order": 2, "phrases": [{"chunks": [{"ja": "わたし", "n": 1}, {"ja": "〜です", "n": 1}, {"ja": "日本人", "n": 3}], "ja": "日本人です。", "kana": "ウォ シー ルー ベン レン", "py": "Wǒ shì Rìběnrén.", "scene": "intro", "tw": "我是日本人。", "zh": "我是日本人。"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "話せる", "n": 2}, {"ja": "ほんの少し", "n": 3}, {"ja": "中国語", "n": 2}], "ja": "中国語は少しだけ話せます。", "kana": "ウォ ホイ シュオ イー ディエン ディエン ジョン ウェン", "memo": "「一點點」は台湾っぽいやわらかい言い方。一はうしろが3声なので yì", "py": "Wǒ huì shuō yìdiǎndiǎn Zhōngwén.", "scene": "intro", "tw": "我會說一點點中文。", "zh": "我会说一点点中文。"}, {"chunks": [{"ja": "どうか", "n": 1}, {"ja": "たくさん", "n": 1}, {"ja": "教えてください", "n": 2}], "ja": "よろしくお願いします。", "kana": "チン ドゥオ ジー ジャオ", "memo": "自己紹介の締めの決まり文句。先生や研究室へのあいさつにも", "py": "Qǐng duō zhǐjiào.", "scene": "intro", "tw": "請多指教。", "zh": "请多指教。"}, {"chunks": [{"ja": "わたしを呼んで", "n": 2}, {"ja": "さやか", "n": 1}, {"ja": "〜でいい", "n": 2}], "ja": "「さやか」って呼んでね。", "kana": "ジャオ ウォ サヤカ ジウ ハオ", "memo": "フルネームで名乗ったあとに添えると、相手が呼び方に迷わない", "py": "Jiào wǒ Sayaka jiù hǎo.", "scene": "intro", "tw": "叫我Sayaka就好。", "zh": "叫我Sayaka就好。"}, {"chunks": [{"ja": "どうか", "n": 1}, {"ja": "ゆっくり話す", "n": 2}, {"ja": "少し", "n": 2}], "ja": "ゆっくり話してください。", "kana": "チン シュオ マン イー ディエン", "memo": "一はうしろが3声なので yì", "py": "Qǐng shuō màn yìdiǎn.", "scene": "help", "tw": "請說慢一點。", "zh": "请说慢一点。"}, {"chunks": [{"ja": "どうか", "n": 1}, {"ja": "もう一度言う", "n": 2}, {"ja": "1回", "n": 2}], "ja": "もう一回言ってください。", "kana": "チン ザイ シュオ イー ツー", "memo": "一はうしろが4声なので yí", "py": "Qǐng zài shuō yí cì.", "scene": "help", "tw": "請再說一次。", "zh": "请再说一次。"}, {"chunks": [{"ja": "わたし", "n": 1}, {"ja": "聞いてもわからない", "n": 3}], "ja": "聞き取れません。", "kana": "ウォ ティン ブー ドン", "memo": "聞いてもわからないとき。読んでわからないときは「看不懂」", "py": "Wǒ tīng bù dǒng.", "scene": "help", "tw": "我聽不懂。", "zh": "我听不懂。"}], "title": "自己紹介・困ったとき（Claudeが追加）"}}]};
+  function docObj(id,d){return {id:id,exists:!!d,data:function(){return d?JSON.parse(JSON.stringify(d)):undefined}};}
+  function ro(){return Promise.reject({code:"read-only"});}
+  function coll(name){
+    var rows=(SNAP[name]||[]);
+    var snap={docs:rows.map(function(r){return docObj(r.id,r.data)}),empty:rows.length===0,size:rows.length,metadata:{fromCache:false}};
+    var q={
+      onSnapshot:function(cb){setTimeout(function(){cb(snap)},0);return function(){};},
+      get:function(){return Promise.resolve(snap);},
+      where:function(){return q;},orderBy:function(){return q;},limit:function(){return q;},
+      doc:function(id){return doc(name+"/"+id);},
+      add:ro
+    };
+    return q;
+  }
+  function doc(path){
+    var i=path.lastIndexOf("/"),c=path.slice(0,i),id=path.slice(i+1);
+    var r=(SNAP[c]||[]).filter(function(x){return x.id===id})[0];
+    var s=docObj(id,r&&r.data);s.metadata={fromCache:false};
+    return {id:id,
+      onSnapshot:function(cb){setTimeout(function(){cb(s)},0);return function(){};},
+      get:function(){return Promise.resolve(s);},
+      set:ro,update:ro,delete:ro};
+  }
+  var DB={collection:coll,doc:doc};
+  window.claude={use:function(n){return Promise.resolve(n==="db"?DB:null);}};
+})();
+</script><script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+let sessions=[], extras=[], LOG_ALL=false;
+const SCENES=[{k:'greet',ic:'👋',name:'あいさつ'},{k:'intro',ic:'🙋',name:'自己紹介'},{k:'help',ic:'🤔',name:'困ったとき'},{k:'food',ic:'☕',name:'カフェ・ごはん'},{k:'talk',ic:'💬',name:'おしゃべり'},{k:'other',ic:'📌',name:'その他'}];
+
+/* ---------- goals ---------- */
+const GOAL={tripDate:'2027-10-01',tripLabel:'2027年10〜11月（仮）台湾の下見旅行',weekMin:75,weekIdeal:150,phrases:50};
+const EXAMS=[{date:'2027-06-27',name:'中検 準4級',short:'まずは確実に1勝'},{date:'2027-11-14',name:'TOCFL 入門級',short:'台湾で・おまけ'}];
+const STEP=15, STAGES=5;
+const WIDE=window.matchMedia('(min-width:720px)');
+
+/* ---------- buildings (100 x 150 lot, baseline y=150) ---------- */
+function shophouse(x,v){const c=v%2?'ochre':'cream';return `<g transform="translate(${x},0)">
+ <rect x="8" y="58" width="84" height="92" class="${c}"/><rect x="8" y="50" width="84" height="10" class="brick"/>
+ <rect x="20" y="70" width="16" height="20" class="win"/><rect x="42" y="70" width="16" height="20" class="win"/><rect x="64" y="70" width="16" height="20" class="win"/>
+ <path d="M12 150 V118 Q24 102 36 118 V150 M40 150 V118 Q52 102 64 118 V150 M68 150 V118 Q80 102 92 118 V150" class="line" style="opacity:.6"/>
+ <rect x="8" y="100" width="84" height="5" class="brick"/>
+ <circle cx="50" cy="112" r="5" class="red"/></g>`}
+function cafe(x){return `<g transform="translate(${x},0)">
+ <rect x="14" y="78" width="72" height="72" class="cream"/><path d="M8 80 L50 56 L92 80 Z" class="roof"/>
+ <rect x="26" y="96" width="22" height="22" class="win"/><rect x="56" y="104" width="18" height="46" class="wood"/>
+ <rect x="20" y="138" width="10" height="12" class="leaf"/><circle cx="25" cy="134" r="7" class="leaf2"/>
+ <rect x="76" y="138" width="10" height="12" class="leaf"/><circle cx="81" cy="133" r="8" class="leaf2"/></g>`}
+function park(x){return `<g transform="translate(${x},0)">
+ <rect x="4" y="144" width="92" height="6" class="leaf2" opacity=".7"/>
+ <rect x="44" y="96" width="12" height="54" class="wood"/><path d="M50 150 C40 140 36 120 44 110 M50 150 C62 140 66 124 58 112 M34 100 V140 M68 98 V136" class="line" style="opacity:.5"/>
+ <circle cx="50" cy="78" r="32" class="leaf"/><circle cx="28" cy="92" r="19" class="leaf2"/><circle cx="72" cy="90" r="21" class="leaf2"/>
+ <rect x="14" y="136" width="22" height="4" class="wood"/><rect x="16" y="140" width="3" height="8" class="wood"/><rect x="31" y="140" width="3" height="8" class="wood"/></g>`}
+function stall(x){return `<g transform="translate(${x},0)">
+ <rect x="18" y="110" width="64" height="40" class="wood"/><rect x="14" y="98" width="72" height="12" class="red"/>
+ <path d="M14 98 H86" class="line"/><rect x="24" y="86" width="4" height="12" class="wood"/><rect x="72" y="86" width="4" height="12" class="wood"/>
+ <rect x="20" y="78" width="60" height="9" class="ochre"/><circle cx="34" cy="122" r="5" class="glow"/><circle cx="66" cy="122" r="5" class="glow"/></g>`}
+function market(x){return `<g transform="translate(${x},0)">
+ <path d="M4 70 Q50 60 96 70" class="line" style="opacity:.6"/>
+ <circle cx="20" cy="70" r="5" class="red"/><circle cx="50" cy="64" r="5" class="red"/><circle cx="80" cy="70" r="5" class="red"/>
+ <rect x="6" y="114" width="40" height="36" class="wood"/><rect x="4" y="104" width="44" height="10" class="ochre"/>
+ <rect x="54" y="114" width="40" height="36" class="wood"/><rect x="52" y="104" width="44" height="10" class="red"/>
+ <circle cx="18" cy="126" r="4" class="glow"/><circle cx="34" cy="126" r="4" class="glow"/><circle cx="66" cy="126" r="4" class="glow"/><circle cx="82" cy="126" r="4" class="glow"/></g>`}
+function house(x){return `<g transform="translate(${x},0)">
+ <rect x="16" y="88" width="68" height="62" class="brick"/><path d="M10 90 L50 66 L90 90 Z" class="roof"/>
+ <rect x="28" y="104" width="14" height="16" class="win"/><rect x="58" y="104" width="14" height="16" class="win"/><rect x="44" y="124" width="12" height="26" class="wood"/></g>`}
+function temple(x){return `<g transform="translate(${x},0)">
+ <rect x="12" y="96" width="76" height="54" class="red"/><path d="M2 98 Q50 70 98 98 L92 104 Q50 82 8 104 Z" class="roof"/>
+ <path d="M2 98 Q-2 90 6 92 M98 98 Q102 90 94 92" class="line" style="opacity:.7"/>
+ <rect x="40" y="112" width="20" height="38" class="wood"/><rect x="18" y="108" width="6" height="42" class="ochre"/><rect x="76" y="108" width="6" height="42" class="ochre"/>
+ <circle cx="30" cy="104" r="5" class="glow"/><circle cx="70" cy="104" r="5" class="glow"/></g>`}
+function dept(x){let w='';for(let f=0;f<5;f++)for(let i=0;i<4;i++)w+=`<rect x="${18+i*17}" y="${32+f*20}" width="10" height="12" class="win"/>`;
+ return `<g transform="translate(${x},0)"><rect x="10" y="24" width="80" height="126" class="cream"/><rect x="10" y="18" width="80" height="8" class="ochre"/>
+ <rect x="40" y="8" width="20" height="12" class="brick"/>${w}<rect x="40" y="132" width="20" height="18" class="wood"/></g>`}
+function tower(x){return `<g transform="translate(${x},0)">
+ <rect x="18" y="98" width="64" height="52" class="red"/><path d="M8 100 Q50 80 92 100 L86 106 Q50 88 14 106 Z" class="roof"/>
+ <rect x="28" y="66" width="44" height="32" class="red"/><path d="M16 68 Q50 46 84 68 L78 74 Q50 56 22 74 Z" class="roof"/>
+ <rect x="42" y="116" width="16" height="34" class="wood"/><rect x="40" y="76" width="20" height="14" class="win"/></g>`}
+function emptyLot(x){return `<g transform="translate(${x},0)">
+ <rect x="8" y="140" width="84" height="10" class="dirt"/>
+ <rect x="22" y="112" width="3" height="28" class="wood"/><rect x="12" y="100" width="40" height="16" class="cream"/>
+ <text x="32" y="112" text-anchor="middle" class="sign">空き地</text>
+ <path d="M60 140 l6 -8 l6 8 M74 140 l4 -6 l4 6" class="line" style="opacity:.5"/></g>`}
+function scaffoldOver(x){return `<g transform="translate(${x},0)" opacity=".85"><path d="M10 150 V40 M90 150 V40 M10 40 H90 M10 75 H90 M10 110 H90 M10 40 L90 110 M90 40 L10 110" class="scaf"/></g>`}
+
+const FINAL=[{f:shophouse,n:'店屋（騎楼）'},{f:cafe,n:'老屋カフェ'},{f:park,n:'ガジュマル広場'},{f:market,n:'夜市'},{f:shophouse,n:'店屋（騎楼）'},{f:cafe,n:'老屋カフェ'}];
+function finalAt(i){if(i===7)return{f:dept,n:'林百貨'};if(i===11)return{f:tower,n:'赤崁楼'};if(i%4===3)return{f:temple,n:'廟'};return FINAL[i%6]}
+const STAGE_NAMES=['空き地','基礎','骨組み','壁','仕上げ'];
+function stageSvg(x,i,s){
+  if(s===0)return emptyLot(x);
+  if(s===1)return stall(x);
+  if(s===2)return house(x);
+  if(s===3)return shophouse(x,i);
+  return finalAt(i).f(x,i)+scaffoldOver(x);
+}
+
+/* ---------- dates (JST) ---------- */
+function todayJST(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
+function addDays(ymd,n){const d=new Date(ymd+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function mondayOf(ymd){const d=new Date(ymd+'T00:00:00Z');const wd=(d.getUTCDay()+6)%7;return addDays(ymd,-wd)}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5)}
+
+/* ---------- isometric town (斜め上から見た街区マップ) ---------- */
+const TW=64, TH=32, DSZ=4, DGAP=5;           // tile size, lots per district side, district pitch (4 lots + road)
+const ISO_PAL={
+  cream:['#fffaf0','#e2d0b0','#f3e6cf'], ochre:['#f6d27a','#d9a52e','#efbe45'], brick:['#e0694f','#a83a26','#c9472f'],
+  red:['#ea7a68','#bf4336','#e0574a'], teal:['#5fb0a7','#2f7f73','#4f9e96'], grey:['#e4dfd6','#aea79c','#c8c1b6'],
+  wood:['#b08ab3','#7a5180','#8b5e8f'], pink:['#f8cfc8','#d99a92','#f4b3ac']};
+const P=(gx,gy)=>[(gx-gy)*TW/2,(gx+gy)*TH/2];
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const poly=(a,fill,cls)=>`<polygon points="${pts(a)}" fill="${fill}"${cls?` class="${cls}"`:''}/>`;
+function corners(cx,cy,k){const a=TW/2*k,b=TH/2*k;return{T:[cx,cy-b],R:[cx+a,cy],B:[cx,cy+b],L:[cx-a,cy]}}
+const up=(p,h)=>[p[0],p[1]-h];
+function box(cx,cy,k,h,pal,z=0){const c=corners(cx,cy-z,k),[t,l,r]=ISO_PAL[pal]||pal;
+  return poly([c.L,c.B,up(c.B,h),up(c.L,h)],l)+poly([c.B,c.R,up(c.R,h),up(c.B,h)],r)+poly([up(c.T,h),up(c.R,h),up(c.B,h),up(c.L,h)],t)}
+function pyramid(cx,cy,k,base,rh,pal){const c=corners(cx,cy-base,k),[t,l,r]=ISO_PAL[pal],ap=[cx,cy-base-rh];
+  return poly([c.L,c.B,ap],l)+poly([c.B,c.R,ap],r)}
+function onFace(A,B,u,v){return[A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u-v]}
+function winRow(cx,cy,k,v1,v2,n,fill,side){const c=corners(cx,cy,k);const [A,B]=side==='r'?[c.B,c.R]:[c.L,c.B];let s='';
+  for(let i=0;i<n;i++){const u1=(i+.25)/n,u2=(i+.75)/n;s+=poly([onFace(A,B,u1,v1),onFace(A,B,u2,v1),onFace(A,B,u2,v2),onFace(A,B,u1,v2)],fill)}return s}
+/* finished buildings */
+const ISO_B={
+  '店屋（騎楼）':(cx,cy,i)=>{const w=i%2?'ochre':'cream';return box(cx,cy,.78,36,w)+winRow(cx,cy,.78,3,13,3,'#5b4a3a','l')+winRow(cx,cy,.78,3,13,3,'#5b4a3a','r')
+     +winRow(cx,cy,.78,20,30,3,'#3d7fa6','l')+winRow(cx,cy,.78,20,30,3,'#3d7fa6','r')+box(cx,cy,.8,3,'brick',36)},
+  '老屋カフェ':(cx,cy)=>box(cx,cy,.7,20,'cream')+winRow(cx,cy,.7,5,14,2,'#3d7fa6','r')+winRow(cx,cy,.7,0,12,1,'#8b5e8f','l')+pyramid(cx,cy,.82,20,18,'teal')
+     +`<circle cx="${cx-20}" cy="${cy+4}" r="5" fill="#9fdcb7"/><circle cx="${cx+21}" cy="${cy+3}" r="5" fill="#9fdcb7"/>`,
+  'ガジュマル広場':(cx,cy)=>{const c=corners(cx,cy,.85);return poly([c.T,c.R,c.B,c.L],'#bfe0c4')+`<rect x="${cx-3}" y="${cy-26}" width="6" height="26" fill="#8b5e8f"/>
+     <circle cx="${cx}" cy="${cy-38}" r="17" fill="#3f9a6f"/><circle cx="${cx-12}" cy="${cy-30}" r="11" fill="#9fdcb7"/><circle cx="${cx+12}" cy="${cy-31}" r="12" fill="#9fdcb7"/>
+     ${box(cx+14,cy+4,.2,4,'wood')}`},
+  '夜市':(cx,cy)=>box(cx-10,cy+3,.32,12,'wood')+box(cx-10,cy+3,.38,3,'red',12)+box(cx+11,cy-2,.32,12,'wood')+box(cx+11,cy-2,.38,3,'ochre',12)
+     +`<path d="M${cx-26} ${cy-24} Q${cx} ${cy-16} ${cx+26} ${cy-26}" class="wire"/>`+[-16,-4,8,19].map((d,j)=>`<circle cx="${cx+d}" cy="${cy-20+(j%2)*2}" r="2.6" fill="#e0574a"/>`).join(''),
+  '廟':(cx,cy)=>box(cx,cy,.66,18,'red')+winRow(cx,cy,.66,0,12,1,'#8b5e8f','r')+box(cx,cy,.7,3,'ochre',18)+pyramid(cx,cy,.95,21,16,'teal')
+     +`<path d="M${cx-31} ${cy-21} q-4 -6 2 -7 M${cx+31} ${cy-21} q4 -6 -2 -7" class="wire"/><circle cx="${cx}" cy="${cy-38}" r="2.5" fill="#efbe45"/>`,
+  '林百貨':(cx,cy)=>{let s=box(cx,cy,.8,72,'cream');for(let f=0;f<5;f++)s+=winRow(cx,cy,.8,8+f*12,14+f*12,3,'#3d7fa6','l')+winRow(cx,cy,.8,8+f*12,14+f*12,3,'#3d7fa6','r');
+     return s+box(cx,cy,.82,4,'ochre',72)+box(cx,cy,.28,12,'brick',76)},
+  '赤崁楼':(cx,cy)=>box(cx,cy,.75,20,'red')+pyramid(cx,cy,.95,20,10,'teal')+box(cx,cy,.45,16,'red',28)+pyramid(cx,cy,.62,44,14,'teal')
+};
+/* construction stages: 0 空き地, 1 基礎, 2 骨組み, 3 壁, 4 仕上げ */
+function crane(cx,cy){const x=cx+22,y=cy-2;return `<g class="crane"><path d="M${x} ${y} V${y-92}" class="mast"/><path d="M${x-44} ${y-86} H${x+16}" class="jib"/>
+  <path d="M${x-30} ${y-86} V${y-58}" class="wire"/><rect x="${x-33}" y="${y-58}" width="6" height="5" fill="#2b2531"/><rect x="${x+6}" y="${y-84}" width="10" height="8" fill="#55606b"/></g>`}
+function frame(cx,cy,k,h){const c=corners(cx,cy,k);const L=[c.L,c.B,c.R,c.T];let s='';
+  L.forEach(p=>{s+=`<path d="M${p[0]} ${p[1]} V${p[1]-h}" class="beam"/>`});
+  [h*.5,h].forEach(v=>{s+=`<path d="M${pts([up(c.L,v),up(c.B,v),up(c.R,v)]).replace(/ /g,' L')}" class="beam"/>`;s+=`<path d="M${pts([up(c.L,v),up(c.T,v),up(c.R,v)]).replace(/ /g,' L')}" class="beam back"/>`});
+  return s}
+function scaffold(cx,cy,k,h){const c=corners(cx,cy,k*1.08);let s='';[c.L,c.B,c.R].forEach(p=>{s+=`<path d="M${p[0]} ${p[1]} V${p[1]-h}" class="scaf2"/>`});
+  for(let v=8;v<h;v+=10)s+=`<path d="M${c.L[0]} ${c.L[1]-v} L${c.B[0]} ${c.B[1]-v} L${c.R[0]} ${c.R[1]-v}" class="scaf2"/>`;return s}
+function stageIso(cx,cy,i,s,name){
+  if(s===0){const c=corners(cx,cy,.8);return poly([c.T,c.R,c.B,c.L],'#e9b872')+[c.T,c.R,c.B,c.L].map(p=>`<path d="M${p[0]} ${p[1]} v-7" class="stake"/>`).join('')
+     +`<path d="M${cx} ${cy} V${cy-30}" class="stake"/><path d="M${cx} ${cy-30} l14 5 l-14 5z" fill="#c9472f"/>`}
+  if(s===1)return box(cx,cy,.82,5,'grey')+crane(cx,cy);
+  if(s===2)return box(cx,cy,.82,5,'grey')+frame(cx,cy-5,.76,30)+crane(cx,cy);
+  if(s===3)return box(cx,cy,.82,5,'grey')+box(cx,cy-5,.76,22,'grey')+frame(cx,cy-5,.76,32)+crane(cx,cy);
+  return (ISO_B[name]||ISO_B['店屋（騎楼）'])(cx,cy,i)+scaffold(cx,cy,.8,40)+crane(cx,cy);
+}
+const D_POS=[[0,0],[1,0],[0,1],[1,1],[2,0],[2,1],[0,2],[1,2],[2,2],[3,0],[3,1],[3,2]];
+function districtBase(dx,dy,locked){const o=-0.45,e=DSZ+0.45,g=(a,b)=>P(dx*DGAP+a,dy*DGAP+b);
+  const T=g(o,o),R=g(e,o),B=g(e,e),L=g(o,e),dep=9;
+  const side=poly([L,B,[B[0],B[1]+dep],[L[0],L[1]+dep]],locked?'#d8d2c6':'#8b8378')+poly([B,R,[R[0],R[1]+dep],[B[0],B[1]+dep]],locked?'#e6e0d4':'#a39b8f');
+  const road=poly([T,R,B,L],locked?'#ece7dd':'#6b7480',locked?'lockd':'');
+  const T2=g(0,0),R2=g(DSZ,0),B2=g(DSZ,DSZ),L2=g(0,DSZ);
+  return side+road+poly([T2,R2,B2,L2],locked?'#f3efe6':'#e8e2d6',locked?'lockd':'')}
+function renderCity(total){
+  const stages=Math.floor(total/STEP), built=Math.floor(stages/STAGES), cur=stages%STAGES;
+  const per=DSZ*DSZ, dCur=Math.floor(built/per), shown=Math.min(D_POS.length,dCur+2);
+  let ground='', items=[];
+  for(let d=0;d<shown;d++){const [dx,dy]=D_POS[d];const locked=d>dCur;ground+=districtBase(dx,dy,locked);
+    if(locked){const c=P(dx*DGAP+.75,dy*DGAP+.75);ground+=`<text x="${c[0]}" y="${c[1]-4}" text-anchor="middle" class="isolab">第${d+1}街区</text><text x="${c[0]}" y="${c[1]+12}" text-anchor="middle" class="isolab sub">${d*per+1}軒目から</text>`;continue}
+    for(let ly=0;ly<DSZ;ly++)for(let lx=0;lx<DSZ;lx++){const idx=d*per+ly*DSZ+lx;const gx=dx*DGAP+lx,gy=dy*DGAP+ly;const [x,y]=P(gx,gy);const cx=x,cy=y+TH/2;
+      const c=corners(cx,cy,.92);ground+=poly([c.T,c.R,c.B,c.L],idx<built?'#efe9dd':idx===built?'#f1dcb8':'#d7e8cf','lot');
+      if(idx<=built)items.push({z:gx+gy,gx,svg:idx<built?ISO_B[finalAt(idx).n](cx,cy,idx):stageIso(cx,cy,idx,cur,finalAt(idx).n)});}
+  }
+  items.sort((a,b)=>a.z-b.z||a.gx-b.gx);
+  // bounds
+  let minX=1e9,maxX=-1e9,maxY=-1e9;for(let d=0;d<shown;d++){const [dx,dy]=D_POS[d];const m=d>dCur?1.7:DSZ+.5;[[-.5,-.5],[m,-.5],[m,m],[-.5,m]].forEach(([a,b])=>{const p=P(dx*DGAP+a,dy*DGAP+b);minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);maxY=Math.max(maxY,p[1])})}
+  const minY=P(-.5,-.5)[1]-100, vw=maxX-minX+24, vh=maxY-minY+20;
+  const fin=finalAt(built).n, toNext=STEP-Math.round(total%STEP), inD=built-dCur*per;
+  const steps=STAGE_NAMES.map((n,j)=>`<span class="${j<cur?'on':j===cur?'now':''}">${n}</span>`).join('')+`<span>${esc(fin)}</span>`;
+  $('city').innerHTML=`<div class="iso"><span class="blockname">第${dCur+1}街区　${inD}/${per}軒</span>
+    <svg viewBox="${(minX-12).toFixed(0)} ${minY.toFixed(0)} ${vw.toFixed(0)} ${vh.toFixed(0)}" role="img" aria-label="街の地図。完成${built}軒、${built+1}軒目を建設中">${ground}${items.map(o=>o.svg).join('')}</svg></div>
+    <div class="next"><div class="nrow"><span><b>${built+1}軒目</b>を建設中 → 完成すると「${esc(fin)}」</span><span class="nmin">次の段階まで <b>${toNext}分</b></span></div>
+    <div class="steps">${steps}</div><div class="nnote">15分聞くごとに1段階、75分で1軒完成。1つの街区は16軒で、埋まると隣に次の街区ができます</div></div>`;
+}
+
+const WD=['月','火','水','木','金'];
+function ymdLabel(ymd){const [y,m,d]=ymd.split('-').map(Number);return `${m}/${d}週`}
+function epIndex(s){const m=String(s.title||'').match(/(\d+)月(\d+)日/);if(!m)return -1;
+  let y=+(s.date||'2026').slice(0,4);const mo=+m[1];if(s.date&&mo>+s.date.slice(5,7)+1)y-=1;
+  const d=new Date(Date.UTC(y,mo-1,+m[2]));return (d.getUTCDay()+6)%7}
+function weekInfo(list){const l1=Array(5).fill(null),l2=Array(5).fill(null);let extra=0;
+  list.forEach(s=>{const i=epIndex(s);const lap=+s.listen||1;if(i>=0&&i<5){(lap>=2?l2:l1)[i]=s;if(lap>=2&&!l1[i])l1[i]=s}else extra++});
+  return {l1,l2,c1:l1.filter(Boolean).length,c2:l2.filter(Boolean).length,extra}}
+
+
+/* ---------- pinyin & tones ---------- */
+const TONEMAP={'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'v1','ǘ':'v2','ǚ':'v3','ǜ':'v4','ü':'v0'};
+const SYL_RE=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|ang|eng|ing|ong|ian|iao|uai|uan|van|ai|ei|ao|ou|an|en|er|in|un|vn|ia|ie|iu|ua|uo|ui|ve|ue|a|o|e|i|u|v)(r)?$/;
+function splitWord(w){ // w: original lowercase with tone marks
+  const chars=[...w];const base=chars.map(c=>TONEMAP[c]?TONEMAP[c][0]:c).join('');
+  const tones=chars.map(c=>TONEMAP[c]?+TONEMAP[c][1]:0);
+  const n=base.length, best=Array(n+1).fill(null);best[0]=[];
+  for(let i=0;i<n;i++){if(!best[i])continue;for(let j=i+1;j<=Math.min(n,i+7);j++){const seg=base.slice(i,j);if(!SYL_RE.test(seg))continue;
+    const marks=tones.slice(i,j).filter(t=>t>0);if(marks.length>1)continue;const cand=best[i].concat([{s:chars.slice(i,j).join(''),t:marks[0]||0}]);
+    if(!best[j]||cand.length<best[j].length)best[j]=cand;}}
+  return best[n]||[{s:w,t:0}];
+}
+function parsePinyin(py,keep){
+  return String(py||'').toLowerCase().replace(/[.,!?。，！？、:;"“”]/g,' ').split(/[\s'’\-]+/).filter(Boolean).flatMap(w=>keep&&keep.has(w)?[{s:w,t:0,lat:true}]:splitWord(w));
+}
+function applySandhi(sy){ // 3-3 -> 2-3
+  const out=sy.map(x=>({...x,said:x.t}));
+  for(let i=0;i<out.length-1;i++){if(out[i].t===3&&out[i+1].t===3){out[i].said=2;out[i].chg=true}}
+  return out;
+}
+/* pitch: level5 y=3 … level1 y=17 (趙元任の5段階) */
+const TONE_P={1:'M3 3 H25',2:'M3 10 L25 3',4:'M3 3 L25 17',h3:'M3 13.5 Q9 17 15 17 L25 17',f3:'M3 13.5 Q8 17 14 17'};
+const TONE_GD='<path class="gd" d="M1 3H27M1 17H27"/>';
+function toneSvg(t,half){
+  let body;
+  if(t===3)body=half?`<path d="${TONE_P.h3}"/>`:`<path d="${TONE_P.f3}"/><path class="dash" d="M14 17 Q21 17 25 6.5"/>`;
+  else body=TONE_P[t]?`<path d="${TONE_P[t]}"/>`:'<circle class="dot" cx="14" cy="10" r="3"/>';
+  return `<svg class="tone" viewBox="0 0 28 20" aria-hidden="true">${TONE_GD}${body}</svg>`;
+}
+const TNAME={0:'軽声',1:'1声',2:'2声',3:'3声',4:'4声'};
+function phraseHtml(p,idx){
+  const text=p.tw||p.zh||'';const hz=text.match(/\p{Script=Han}|[A-Za-z]+/gu)||[];
+  const lat=new Set(hz.filter(t=>/^[A-Za-z]+$/.test(t)).map(t=>t.toLowerCase()));
+  const sy=applySandhi(parsePinyin(p.py,lat));const match=sy.length===hz.length;
+  const kn=String(p.kana||'').trim().split(/\s+/).filter(Boolean);const kOk=KANA&&kn.length===sy.length;
+  const syls=(match?sy:sy.map(x=>({...x}))).map((x,i)=>`<span class="syl t${x.said}" title="${TNAME[x.t]}${x.chg?' → 続けて読むと2声':''}">
+      ${match?`<span class="hz${x.lat?' lat':''}">${esc(hz[i])}</span>`:''}<span class="pyn">${x.lat?'':esc(x.s)}</span>${x.lat?'<svg class="tone" viewBox="0 0 28 20"></svg>':toneSvg(x.said,i<sy.length-1)}${kOk?`<span class="kn">${esc(kn[i])}</span>`:''}${x.chg?'<span class="chg">3→2</span>':''}</span>`).join('');
+  let inner=syls;
+  const ch=Array.isArray(p.chunks)?p.chunks:[];
+  if(CHUNK&&match&&ch.length>1&&ch.reduce((a,c)=>a+(+c.n||0),0)===sy.length){
+    const parts=syls.split(/(?=<span class="syl )/).filter(Boolean);let k=0;
+    inner=ch.map(c=>{const seg=parts.slice(k,k+(+c.n)).join('');k+=+c.n;return `<span class="chunk"><span class="cs">${seg}</span><span class="cb"></span><span class="cg">${esc(c.ja||'')}</span></span>`}).join('');
+  }
+  return `<div class="ph" role="button" tabindex="0" data-i="${idx}" aria-label="${esc(text)} を読み上げる">
+    <span class="play" aria-hidden="true">▶</span>
+    <div class="syls${inner!==syls?' chunked':''}">${inner||`<span class="hz">${esc(text)}</span>`}</div>
+    ${match?'':`<div class="tw">${esc(text)}</div>`}
+    ${match?'':`<div class="sub">${esc(p.py||'')}</div>`}
+    <div class="pdiv"></div>
+    <div class="ja">${esc(p.ja||'')}</div>
+    ${p.memo?`<div class="memo">💡 ${esc(p.memo)}</div>`:''}
+    ${SIMP&&p.zh&&p.tw&&p.zh!==p.tw?`<div class="simp">簡体字：${esc(p.zh)}</div>`:''}</div>`;
+}
+
+/* ---------- yomi (pronunciation guide) ---------- */
+const Y_TONES=[[1,'1声','高いまま、まっすぐ伸ばす','媽','mā','お母さん'],[2,'2声','低めから上げる（「えっ？」の調子）','麻','má','麻'],[3,'3声','いちばん低いところ。文の中では低く抑えたまま、1字だけや文の最後では下がってから上がる','馬','mǎ','馬'],[4,'4声','高いところから一気に下げる','罵','mà','叱る'],[0,'軽声','前の字に添えて、軽く短く','嗎','ma','〜か？']];
+const Y_SANDHI=[{t:'一＋4声 → yí、それ以外の前 → yì',tip:'一はふだん1声（yī）。数を数えるときや番号はそのまま yī',ex:[['一次','yī cì','yí cì',0],['一點','yī diǎn','yì diǎn',0]]},
+ {t:'不＋4声 → bú（2声）',tip:'不はふだん4声（bù）。後ろが4声のときだけ上がる',ex:[['不餓','bù è','bú è',0],['不用','bù yòng','bú yòng',0]]}];
+const Y_CONS=[
+ {k:'q',kana:'チ',tip:'息を強く出す「チ」',re:/^q/,ex:[['去','qù'],['清','qīng']]},
+ {k:'x',kana:'シ',tip:'口を横に引いて「シ」',re:/^x/,ex:[['謝','xiè']]},
+ {k:'j',kana:'ジ',tip:'カナでは「ジ」と書くけど、実際は濁らない「チ」寄り。息は出さない',re:/^j/,ex:[['叫','jiào'],['今','jīn']]},
+ {k:'z',kana:'ズ',tip:'カナでは「ズ」と書くけど、実際は濁らない「ツ」寄り。息は出さない',re:/^z(?!h)/,ex:[['早','zǎo'],['再','zài']]},
+ {k:'c',kana:'ツ',tip:'息を強く出す「ツ」',re:/^c(?!h)/,ex:[['菜','cài']]},
+ {k:'zh',kana:'ジ',tip:'舌先を上あごに向けて巻いた「ジ」',re:/^zh/,ex:[['真','zhēn']]},
+ {k:'ch',kana:'チ',tip:'舌を巻いて、息を強く「チ」',re:/^ch/,ex:[['吃','chī']]},
+ {k:'sh',kana:'シ',tip:'舌を巻いた「シ」',re:/^sh/,ex:[['是','shì']]},
+ {k:'r',kana:'ル',tip:'舌を巻いたまま「ル」と「ジ」の間',re:/^r/,ex:[['日','rì'],['熱','rè']]},
+ {k:'b d g',kana:'バ ダ ガ',tip:'カナでは濁って書くけど、実際は息を出さない「パ・タ・カ」寄り',re:/^[bdg]/,ex:[['不','bù'],['大','dà']]},
+ {k:'p t k',kana:'パ タ カ',tip:'息をはっきり吐く「パッ・タッ・カッ」',re:/^[ptk]/,ex:[['咖','kā'],['天','tiān']]}];
+const Y_VOW=[
+ {k:'e',kana:'ウァ',tip:'のどの奥から。「エ」ではない。餓（è）のように e だけの字は、前に軽く「グ」が入って「グァ」に聞こえることも',re:/^(zh|ch|sh|[bpmfdtnlgkhrzcs])?e$/,ex:[['餓','è'],['可','kě']]},
+ {k:'i（z c s zh ch sh r のあと）',kana:'ー',tip:'「イ」にしない。舌の形のまま伸ばす（si＝スー、ri＝ルー）',re:/^(zh|ch|sh|[zcsr])i$/,ex:[['思','sī'],['日','rì']]},
+ {k:'ü',kana:'ユィ',tip:'口をすぼめて「イ」。j q x y のあとの u もこれ',re:/v|^[jqxy]u/,ex:[['女','nǚ'],['去','qù']]},
+ {k:'ian',kana:'イエン',tip:'「イアン」ではなく「イエン」',re:/ian$/,ex:[['天','tiān'],['見','jiàn']]},
+ {k:'ui',kana:'ウェイ',tip:'あいだに軽く「エ」が入る',re:/ui$/,ex:[['對','duì']]},
+ {k:'iu',kana:'イオウ',tip:'あいだに軽く「オ」が入る',re:/iu$/,ex:[['六','liù']]},
+ {k:'en / eng',kana:'エン／オン',tip:'en は舌先を上の歯ぐきにつけて止める（「あんない」のン）。eng は舌の奥を上げて鼻に響かせる（「あんがい」のン）',re:/eng?$/,ex:[['很','hěn'],['藤','téng']]},
+ {k:'an / ang',kana:'アン／アン',tip:'an は舌先で止める、ang は口の奥で響かせる',re:/ang?$/,ex:[['蛋','dàn'],['忙','máng']]}];
+function pyCol(py,hi){return parsePinyin(py).map((x,i)=>`<span class="yp t${x.t}${i===hi?' hi':''}">${esc(x.s)}</span>`).join(' ')}
+function pyStack(py,hz,hi){const sy=parsePinyin(py);const h=[...hz];return sy.map((x,i)=>`<span class="ys t${x.t}${i===hi?' hi':''}"><b>${esc(h[i]||'')}</b><i>${esc(x.s)}</i>${toneSvg(x.t,i<sy.length-1)}</span>`).join('')}
+const baseSyl=s=>[...s].map(c=>TONEMAP[c]?TONEMAP[c][0]:c).join('');
+function yHits(re,fallback){const seen=new Map();
+  PH_LIST.forEach(p=>{const text=p.tw||p.zh||'';const hz=[...text].filter(c=>/\p{Script=Han}/u.test(c));const sy=parsePinyin(p.py);
+    if(sy.length!==hz.length)return;const kn=String(p.kana||'').trim().split(/\s+/);
+    sy.forEach((x,i)=>{if(re.test(baseSyl(x.s))&&!seen.has(hz[i]))seen.set(hz[i],{hz:hz[i],py:x.s,kn:kn.length===sy.length?kn[i]:'',mine:true})})});
+  const out=[...seen.values()].slice(0,5);
+  fallback.forEach(([h,py])=>{if(out.length<3&&!out.some(o=>o.hz===h))out.push({hz:h,py,kn:'',mine:false})});
+  return out}
+const chip=(o)=>`<button type="button" class="ychip${o.mine?' mine':''}" data-say="${esc(o.hz)}"><b>${esc(o.hz)}</b><small>${pyCol(o.py)}${o.kn?' '+esc(o.kn):''}</small></button>`;
+const STAFF=[{n:'1声',v:'55',t:1,d:'M8 12 H56'},{n:'2声',v:'35',t:2,d:'M8 40 L56 12'},{n:'3声',v:'21',sub:'文の中',t:3,d:'M8 54 Q22 68 34 68 L56 68'},{n:'3声',v:'214',sub:'1字・文末',t:3,d:'M8 54 Q18 68 30 68',dash:'M30 68 Q46 68 56 26'},{n:'4声',v:'51',t:4,d:'M8 12 L56 68'}];
+function staffSvg(){const LV=[68,54,40,26,12];const grid=LV.map((y,i)=>`<line x1="4" x2="60" y1="${y}" y2="${y}" class="sg${i===0||i===4?' edge':''}"/>`).join('');
+  return `<div class="staffrow"><div class="saxis"><span>高</span><span>低</span></div>${STAFF.map(s=>`<figure class="sp t${s.t}"><svg viewBox="0 0 64 80" aria-hidden="true">${grid}<path class="sc" d="${s.d}"/>${s.dash?`<path class="sc dash" d="${s.dash}"/>`:''}</svg><figcaption><b>${s.n}</b>${s.sub?`<small>${s.sub}</small>`:''}<i>${s.v}</i></figcaption></figure>`).join('')}</div>
+  <p class="snote">高さを1（低）〜5（高）の5段階で表したもの（言語学者の趙元任による「五度標記法」）。3声は会話ではほとんど左の「21」で、低く抑えるだけです。</p>`}
+const Y3=[
+ {q:'うしろに字が続く',sub:'1声・2声・4声・軽声の前',big:'h',name:'低いまま',v:'21',tip:'下げたら上げずに、そのまま次の字へ。会話の3声はほとんどこれ',ex:[['我要','wǒ yào',0],['很忙','hěn máng',0],['你的','nǐ de',0]]},
+ {q:'1字だけ・文の最後',sub:'うしろに何もない',big:'f',name:'下がって、少し上がる',v:'214',tip:'低く下げたあと、最後だけ少し上がる。台湾では上げずに低く終わる人も多い',ex:[['馬','mǎ',0],['我','wǒ',0],['你好','ní hǎo',1]]},
+ {q:'うしろも3声',sub:'3声＋3声',big:'2',name:'前の字が2声に',v:'35',tip:'低い音が2つ続くと言いにくいので、前の字が上がる（字は3声のまま、読みだけ変わる）',ex:[['你好','ní hǎo',0],['很好','hén hǎo',0]]}];
+function bigTone(k){const p=k==='h'?`<path d="${TONE_P.h3}"/>`:k==='f'?`<path d="${TONE_P.f3}"/><path class="dash" d="M14 17 Q21 17 25 6.5"/>`:`<path d="${TONE_P[2]}"/>`;
+  return `<svg class="tone big ${k==='2'?'t2':'t3'}" viewBox="0 0 28 20" aria-hidden="true">${TONE_GD}${p}</svg>`}
+function renderY3(){
+  $('y3').innerHTML=`<div class="y3card">${Y3.map(r=>`<div class="y3row"><div class="y3q"><b>${r.q}</b><small>${r.sub}</small></div><div class="y3arr">→</div>
+    <div class="y3a">${bigTone(r.big)}<div><b class="${r.big==='2'?'c2':'c3'}">${r.name}</b><small>${r.v}</small></div></div>
+    <div class="y3tip">${r.tip}</div>
+    <div class="ychips">${r.ex.map(([h,py,hi])=>`<button type="button" class="sbox" data-say="${h}">${pyStack(py,h,hi)}</button>`).join('')}</div></div>`).join('')}
+    <p class="snote">迷ったら「低く」。これだけで3声らしく聞こえます。黄色の字がそのルールが当てはまる字です。</p></div>`}
+function renderYomi(){
+  renderY3();
+  $('yStaff').innerHTML=staffSvg();
+  $('yTones').innerHTML=Y_TONES.map(([t,n,tip,h,py,ja])=>`<div class="yrow t${t}"><div class="yk">${toneSvg(t)}<b>${n}</b></div><div class="ytip">${tip}</div><div class="ychips"><button type="button" class="ychip" data-say="${h}"><b>${h}</b><small>${pyCol(py)}・${ja}</small></button></div></div>`).join('');
+  $('ySandhi').innerHTML=Y_SANDHI.map(r=>`<div class="yrow"><div class="yk"><b>${esc(r.t)}</b></div><div class="ytip">${esc(r.tip)}</div><div class="ychips">${r.ex.map(([h,a,b,hi])=>`<button type="button" class="sbox" data-say="${h}"><span class="sl"><small>もと</small>${pyStack(a,h,-1)}</span><span class="sarr">→</span><span class="sl"><small>実際</small>${pyStack(b,h,hi)}</span></button>`).join('')}</div></div>`).join('');
+  const rows=list=>list.map(r=>`<div class="yrow"><div class="yk"><b class="ylt">${esc(r.k)}</b><span class="ykn">${esc(r.kana)}</span></div><div class="ytip">${esc(r.tip)}</div><div class="ychips">${yHits(r.re,r.ex).map(chip).join('')}</div></div>`).join('');
+  $('yCons').innerHTML=rows(Y_CONS);$('yVow').innerHTML=rows(Y_VOW);
+}
+function sayText(text,el){
+  if(!TTS){ttsMsg('この端末・ブラウザは読み上げに対応していません。');return}
+  VOICE=pickVoice();const u=new SpeechSynthesisUtterance(text);u.lang=VOICE?VOICE.lang:'zh-TW';if(VOICE)u.voice=VOICE;u.rate=0.5;
+  document.querySelectorAll('.ychip.playing,.sbox.playing').forEach(e=>e.classList.remove('playing'));el&&el.classList.add('playing');
+  const done=()=>el&&el.classList.remove('playing');u.onend=done;u.onerror=done;
+  try{ttsStart(()=>ttsSpeak(u),()=>{done();ttsFail()})}catch(e){done()}
+  if(!VOICE)ttsMsg('この端末で中国語の音声が見つかりません。端末の設定で「中国語（台湾）」の音声を追加してください。');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)sayText(b.dataset.say,b)});
+
+/* ---------- speech ---------- */
+let PH_LIST=[], SLOW=false, CHARS=false, VOICE=null;
+let SIMP=(()=>{try{return localStorage.getItem('tainan_simp')==='1'}catch(e){return false}})();
+let CHUNK=(()=>{try{return localStorage.getItem('tainan_chunk')!=='0'}catch(e){return true}})();
+let KANA=(()=>{try{return localStorage.getItem('tainan_kana')!=='0'}catch(e){return true}})();
+const TTS=('speechSynthesis' in window)?window.speechSynthesis:null;
+const zhOk=v=>/^(zh|cmn)/i.test(v.lang)&&!/(HK|yue|MO)/i.test(v.lang);
+/* ネット経由の声（Chromeの Google 音声など）は失敗すると端末の標準の声（日本語）に切り替わることがあるので、端末内の声を優先 */
+function vScore(v){let sc=0;if(/TW|Hant/i.test(v.lang))sc+=100;if(v.localService)sc+=70;if(/Google/i.test(v.name))sc+=5;
+  if(/Premium|Enhanced|高品質|プレミアム|拡張|優化|高音質/i.test(v.name))sc+=50;if(/Siri/i.test(v.name))sc+=30;if(/Meijia|美佳/i.test(v.name))sc+=10;return sc}
+const NOVELTY=/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox)\b/i;
+function zhVoices(){if(!TTS)return [];const all=(TTS.getVoices()||[]).filter(zhOk);const good=all.filter(v=>!NOVELTY.test(v.name));return (good.length?good:all).sort((a,b)=>vScore(b)-vScore(a))}
+function savedVoice(){try{return localStorage.getItem('tainan_voice')||''}catch(e){return ''}}
+function pickVoice(){const vs=zhVoices();const want=savedVoice();return (want&&vs.find(v=>v.voiceURI===want))||vs[0]||null}
+function fillVoices(){const sel=$('voiceSel');if(!sel)return;const vs=zhVoices();const want=savedVoice();
+  sel.innerHTML='<option value="">自動で選ぶ</option>'+vs.map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===want?' selected':''}>${esc(v.name)}（${esc(v.lang)}）</option>`).join('');}
+if(TTS){VOICE=pickVoice();fillVoices();try{TTS.addEventListener('voiceschanged',()=>{VOICE=pickVoice();fillVoices()})}catch(e){}}
+document.addEventListener('change',e=>{if(e.target.id!=='voiceSel')return;try{localStorage.setItem('tainan_voice',e.target.value)}catch(err){}VOICE=pickVoice();
+  const idx=0;if(PH_LIST.length){const c=document.querySelector('.ph[data-i="0"]');speak(0,c)}});
+/* 読み上げの土台：
+   ・タップした瞬間に読み始める（iPhoneなどはタップ直後でないと音が出ない）
+   ・読み上げ中のときだけ止めてから少し待つ
+   ・Chromeで発話が途中で消えないよう参照を持っておく
+   ・2.5秒たっても始まらなければ、止まった状態をリセットして案内を出す */
+const UTTS=[];let WATCH=null;
+function ttsStart(first,onFail){
+  try{TTS.resume()}catch(e){}
+  clearTimeout(WATCH);
+  WATCH=setTimeout(()=>{if(TTS.speaking&&!TTS.pending)return;try{TTS.cancel()}catch(e){}onFail&&onFail()},2500);
+  const go=()=>first();
+  if(TTS.speaking||TTS.pending){try{TTS.cancel()}catch(e){}setTimeout(go,80)}else go();
+}
+function ttsSpeak(u){UTTS.push(u);if(UTTS.length>40)UTTS.splice(0,20);const os=u.onstart;u.onstart=ev=>{clearTimeout(WATCH);os&&os(ev)};TTS.speak(u)}
+function ttsFail(){ttsDiag();ttsMsg('音が出ませんでした。もう一度タップしてみてください。続くときは、ページを開き直すか、上の「声」で別の中国語の声を選んでみてください。')}
+function withVoices(cb){if(!TTS){cb();return}if(zhVoices().length){cb();return}
+  let fired=false;const go=()=>{if(fired)return;fired=true;VOICE=pickVoice();fillVoices();cb()};
+  try{TTS.addEventListener('voiceschanged',go,{once:true})}catch(e){}
+  let n=0;const poll=setInterval(()=>{if(zhVoices().length||++n>15){clearInterval(poll);go()}},100)}
+function ttsDiag(){const el=$('ttsDiag');if(!el||!TTS)return;const all=TTS.getVoices()||[];const zh=zhVoices();
+  el.textContent=`再生した声：${VOICE?VOICE.name+'（'+VOICE.lang+(VOICE.localService?'・端末内':'・ネット経由')+'）':'中国語の声なし'}｜この端末の声 ${all.length}個（うち中国語 ${zh.length}個）`}
+function ttsMsg(t){document.querySelectorAll('.ttsmsg').forEach(el=>{el.hidden=!t;el.textContent=t||''})}
+/* 読み上げ：エンジンは極端に遅い速度だと音がくずれるので、
+   「ゆっくり」は速度を下げすぎず、意味のまとまりごとに区切って間をあける */
+const RATE={normal:0.75,slow:0.6,gap:450};
+let SPEAK_ID=0;
+function speak(i,card){
+  const p=PH_LIST[i];if(!p)return;
+  if(!TTS){ttsMsg('この端末・ブラウザは読み上げに対応していません。');return}
+  VOICE=pickVoice();
+  const tw=!VOICE||/TW/i.test(VOICE.lang);
+  const text=tw?(p.tw||p.zh):(p.zh||p.tw);
+  const id=++SPEAK_ID;
+  const mk=(t,r)=>{const u=new SpeechSynthesisUtterance(t);u.lang=VOICE?VOICE.lang:'zh-TW';if(VOICE)u.voice=VOICE;u.rate=r;return u};
+  const clearCur=()=>document.querySelectorAll('.syl.cur,.chunk.cur').forEach(e=>e.classList.remove('cur'));
+  document.querySelectorAll('.ph.playing').forEach(e=>e.classList.remove('playing'));clearCur();
+  card&&card.classList.add('playing');
+  const done=()=>{if(id!==SPEAK_ID)return;card&&card.classList.remove('playing');clearCur()};
+  const toks=text.match(/\p{Script=Han}|[A-Za-z]+/gu)||[];
+  const syls=card?[...card.querySelectorAll('.syl')]:[];
+  const mark=(a,b)=>{clearCur();const chs=card?[...card.querySelectorAll('.chunk')]:[];
+    if(chs.length){let k=0;chs.forEach(c=>{const n=c.querySelectorAll('.syl').length;if(k>=a&&k<b)c.classList.add('cur');k+=n})}
+    else syls.slice(a,b).forEach(e=>e.classList.add('cur'))};
+  let segs; // [{t,a,b,rate}]
+  if(CHARS){segs=toks.map((c,k)=>({t:c,a:k,b:k+1,rate:SLOW?RATE.slow:RATE.normal}))}
+  else if(SLOW){
+    const ch=Array.isArray(p.chunks)?p.chunks:[];let k=0;
+    if(ch.length>1&&ch.reduce((x,c)=>x+(+c.n||0),0)===toks.length){segs=ch.map(c=>{const a=k;k+=+c.n;return{t:toks.slice(a,k).join(''),a,b:k,rate:RATE.slow}})}
+    else{const parts=text.split(/[，,。！？!?、；;]/).map(x=>x.trim()).filter(Boolean);segs=parts.map(t=>{const n=(t.match(/\p{Script=Han}|[A-Za-z]+/gu)||[]).length;const a=k;k+=n;return{t,a,b:k,rate:RATE.slow}})}
+  }else segs=[{t:text,a:-1,b:-1,rate:RATE.normal}];
+  const run=k=>{if(id!==SPEAK_ID)return;if(k>=segs.length){done();return}
+    const s=segs[k];const u=mk(s.t,s.rate);
+    u.onstart=()=>{if(id===SPEAK_ID&&s.a>=0)mark(s.a,s.b)};
+    u.onend=()=>{if(id!==SPEAK_ID)return;segs.length>1?setTimeout(()=>run(k+1),CHARS?200:RATE.gap):run(k+1)};
+    u.onerror=done;ttsSpeak(u)};
+  ttsMsg('');const dg=$('ttsDiag');if(dg)dg.textContent='';
+  try{ttsStart(()=>run(0),()=>{SPEAK_ID++;card&&card.classList.remove('playing');clearCur();ttsFail()})}catch(e){ttsMsg('読み上げを開始できませんでした。');done();return}
+  if(!VOICE)ttsMsg('この端末で中国語の音声が見つからず、日本語の声で読まれている可能性があります。端末の設定（読み上げコンテンツ／音声）で「中国語（台湾）」の音声を追加してください。');
+}
+document.addEventListener('click',e=>{const c=e.target.closest('.ph[data-i]');if(c)speak(+c.dataset.i,c)});
+document.addEventListener('click',e=>{if(e.target.closest('#logMore')){LOG_ALL=!LOG_ALL;render()}});
+document.addEventListener('click',e=>{const a=e.target.closest('.sjump a[data-scene]');if(!a)return;e.preventDefault();const t=document.getElementById('sc-'+a.dataset.scene);t&&t.scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.ph[data-i]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();speak(+c.dataset.i,c)}});
+document.addEventListener('click',e=>{const b=e.target.closest('#slowBtn');if(b){SLOW=!SLOW;b.setAttribute('aria-pressed',String(SLOW));return}
+  const c=e.target.closest('#charBtn');if(c){CHARS=!CHARS;c.setAttribute('aria-pressed',String(CHARS));return}
+  const sp=e.target.closest('#simpBtn');if(sp){SIMP=!SIMP;try{localStorage.setItem('tainan_simp',SIMP?'1':'0')}catch(err){}render();return}
+  const ch=e.target.closest('#chunkBtn');if(ch){CHUNK=!CHUNK;try{localStorage.setItem('tainan_chunk',CHUNK?'1':'0')}catch(err){}render();return}
+  const k=e.target.closest('#kanaBtn');if(k){KANA=!KANA;try{localStorage.setItem('tainan_kana',KANA?'1':'0')}catch(err){}render()}});
+
+function render(){
+  const total=sessions.reduce((a,s)=>a+(+s.minutes||0),0);
+  const phrases=sessions.flatMap(s=>(s.phrases||[]).map(p=>({...p,date:s.date})));
+  const extraPh=extras.flatMap(d=>(d.phrases||[]).map(p=>({...p,extra:true})));
+  phrases.push(...extraPh);
+  const today=todayJST(), mon=mondayOf(today), sun=addDays(mon,6);
+  const weekMin=sessions.filter(s=>s.date>=mon&&s.date<=sun).reduce((a,s)=>a+(+s.minutes||0),0);
+  const left=Math.max(0,daysBetween(today,GOAL.tripDate));
+
+  /* --- this week (by listening date) --- */
+  const st=weekMin>=GOAL.weekIdeal?['best','完成！']:weekMin>=GOAL.weekMin?['ok','合格']:['todo',`合格まで あと${GOAL.weekMin-weekMin}分`];
+  $('weekPanel').innerHTML=`<div class="kicker">聞いた時間（${+mon.slice(5,7)}/${+mon.slice(8)}〜${+sun.slice(5,7)}/${+sun.slice(8)}）</div>
+    <div class="big">${weekMin}<small>分</small><span class="status ${st[0]}">${st[1]}</span></div>
+    <div class="scale"><div class="track"><i style="width:${Math.min(100,weekMin/GOAL.weekIdeal*100)}%"></i><span class="mark" style="left:50%"></span></div>
+    <div class="ticks"><span>0</span><span>合格 ${GOAL.weekMin}</span><span>完成 ${GOAL.weekIdeal}</span></div></div>`;
+
+  /* --- streaming week (broadcast) --- */
+  const streamMon=addDays(mon,-7), streamLabel=ymdLabel(streamMon);
+  const sw=weekInfo(sessions.filter(s=>s.week===streamLabel));
+  const cells=(arr,cls,n)=>arr.map((s,i)=>`<div class="cell ${s?cls:''}" title="${WD[i]}曜の放送：${s?n+'周目 聞いた':'まだ'}">${s?'✓':''}</div>`).join('');
+  $('epPanel').innerHTML=`<div class="kicker">配信中の放送（${+streamMon.slice(5,7)}/${+streamMon.slice(8)}〜${+addDays(streamMon,4).slice(5,7)}/${+addDays(streamMon,4).slice(8)} 放送分）</div>
+    <div class="epgrid"><span></span>${WD.map(d=>`<span class="day">${d}</span>`).join('')}
+      <span class="lab">1周目</span>${cells(sw.l1,'l1',1)}
+      <span class="lab">2周目</span>${cells(sw.l2,'l2',2)}</div>
+    <div class="epnote"><b>${sw.c2>=5?'この週は完成！':sw.c1>=5?`2周目 あと${5-sw.c2}回`:`1周目 あと${5-sw.c1}回`}</b>　月曜に次の週へ入れ替わり</div>`;
+
+  /* --- stats --- */
+  const stages=Math.floor(total/STEP), built=Math.floor(stages/STAGES);
+  const weeks={};sessions.forEach(s=>{const w=s.week||s.date;(weeks[w]=weeks[w]||{label:w,list:[],last:''}).list.push(s);if((s.date||'')>weeks[w].last)weeks[w].last=s.date||''});
+  const wl=Object.values(weeks).map(w=>({...w,...weekInfo(w.list)})).sort((a,b)=>a.last<b.last?1:a.last>b.last?-1:(a.label<b.label?1:-1));
+  const doneWeeks=wl.filter(w=>w.c2>=5).length;
+  $('stats').innerHTML=`<div class="stat"><b>${(total/60).toFixed(1)}<small style="font-size:.8rem">時間</small></b><span>合計時間</span></div><div class="stat"><b>${built}<small style="font-size:.8rem">軒</small></b><span>完成した建物</span></div><div class="stat"><b>${doneWeeks}<small style="font-size:.8rem">週</small></b><span>2周できた週</span></div>`;
+  renderCity(total);
+
+  /* --- journey --- */
+  const first=sessions.length?sessions.map(s=>s.date).filter(Boolean).sort()[0]:today;
+  const startMon=mondayOf(first), span=Math.max(1,daysBetween(startMon,GOAL.tripDate)), pos=Math.min(1,Math.max(0,daysBetween(startMon,today)/span));
+  const X0=20,X1=580,xNow=X0+(X1-X0)*pos;
+  const wLeft=left/7, projMin=Math.floor((total+GOAL.weekMin*wLeft)/(STEP*STAGES)), projIdeal=Math.floor((total+GOAL.weekIdeal*wLeft)/(STEP*STAGES));
+  const per=STEP*STAGES, specials=[[4,'廟'],[8,'林百貨'],[12,'赤崁楼']];
+  const rewards=[];let nextHouse=built+1;
+  rewards.push({b:`${nextHouse}軒目「${finalAt(built).n}」`,s:`あと${per*(built+1)-total}分`,done:false});
+  specials.forEach(([n,name])=>{if(n>nextHouse)rewards.push({b:`${n}軒目「${name}」`,s:`あと${per*n-total}分`,done:false});});
+  const pPct=Math.min(100,phrases.length/GOAL.phrases*100);
+  const nextSp=specials.find(([n])=>n>built);
+  $('journey').innerHTML=`<div class="jhead"><div><div class="kicker">✈ 台湾の下見旅行まで</div><div class="big">${left}<small>日</small></div></div><div class="jsub">${esc(GOAL.tripLabel.replace('（仮）台湾の下見旅行',''))}（仮）</div></div>
+    <div class="road"><svg viewBox="0 0 600 64" role="img" aria-label="記録の開始から旅行までのうち、いまの位置">
+      <line x1="${X0}" y1="30" x2="${X1}" y2="30" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/>
+      <line x1="${X0}" y1="30" x2="${xNow}" y2="30" stroke="var(--ochre)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${X0}" cy="30" r="6" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="${xNow}" cy="30" r="9" fill="var(--ochre)" stroke="var(--line)" stroke-width="2"/>
+      <rect x="${X1-10}" y="20" width="20" height="20" rx="4" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+      ${(()=>{const e=EXAMS[0];const xe=X0+(X1-X0)*Math.min(1,Math.max(0,daysBetween(startMon,e.date)/span));return `<path d="M${xe} 21 L${xe+9} 30 L${xe} 39 L${xe-9} 30 Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="${xe}" y="60" text-anchor="middle" class="m">6月 中検</text>`})()}
+      <text x="${X0-8}" y="60" class="m">${+first.slice(5,7)}/${+first.slice(8)} スタート</text>
+      <text x="${X1+8}" y="60" text-anchor="end" class="m">旅行</text>
+    </svg></div>
+    <div class="goals">
+      <div class="grow"><span>覚えたフレーズ</span><div class="track"><i style="width:${pPct}%"></i></div><b>${phrases.length}<small>/${GOAL.phrases}</small></b></div>
+      ${EXAMS.map(e=>{const d=daysBetween(today,e.date);return `<div class="grow"><span>${esc(e.name)}</span><span class="gnote">${+e.date.slice(5,7)}/${+e.date.slice(8)}ごろ・${esc(e.short)}</span><b>あと${Math.max(0,d)}<small>日</small></b></div>`}).join('')}
+      ${nextSp?`<div class="grow"><span>次の特別な建物</span><span class="gnote">${nextSp[0]}軒目「${nextSp[1]}」</span><b>あと${per*nextSp[0]-total}<small>分</small></b></div>`:''}
+    </div>`;
+
+  {const kb=$('kanaBtn');kb&&kb.setAttribute('aria-pressed',String(KANA));const cb=$('chunkBtn');cb&&cb.setAttribute('aria-pressed',String(CHUNK));const sb=$('simpBtn');sb&&sb.setAttribute('aria-pressed',String(SIMP));}
+  /* --- phrases grouped by scene --- */
+  const known=new Set(SCENES.map(x=>x.k));
+  const ordered=[...extraPh,...phrases.filter(p=>!p.extra).reverse()];
+  const groups=SCENES.map(sc=>({...sc,list:ordered.filter(p=>(known.has(p.scene)?p.scene:'other')===sc.k)})).filter(g=>g.list.length);
+  PH_LIST=groups.flatMap(g=>g.list);
+  let n=0;
+  $('sjump').innerHTML=groups.length>1?groups.map(g=>`<a href="#phrases" data-scene="${g.k}"><span class="si">${g.ic}</span><span class="sn">${esc(g.name)}</span><b>${g.list.length}個</b></a>`).join(''):'';
+  $('phraseList').innerHTML=PH_LIST.length?groups.map(g=>`<h3 class="scene" id="sc-${g.k}">${g.ic} ${esc(g.name)}<small>${g.list.length}個</small></h3>`+g.list.map(p=>phraseHtml(p,n++)).join('')).join(''):`<div class="empty">覚えたフレーズはここにたまります（繁体字を大きく、簡体字とピンインも）。旅行までに50個が目標です。</div>`;
+  renderYomi();
+  /* --- log: grouped by listening day --- */
+  const byDay={};sessions.forEach(s=>{const d=s.date||'';(byDay[d]=byDay[d]||[]).push(s)});
+  const days=Object.keys(byDay).sort().reverse();
+  const JW='日月火水木金土';
+  const dayHtml=d=>{const list=byDay[d];const min=list.reduce((a,s)=>a+(+s.minutes||0),0);
+    const groups={};list.forEach(s=>{const k=(s.week||'')+'|'+(+s.listen||1);(groups[k]=groups[k]||[]).push(s)});
+    const rows=Object.keys(groups).sort((x,y)=>(+y.split('|')[1])-(+x.split('|')[1])).map(k=>{const [wk,lap]=k.split('|');
+      const got=new Set(groups[k].map(epIndex));
+      const chips=WD.map((w,i)=>`<i class="dchip ${got.has(i)?'l'+(lap>=2?2:1):''}">${w}</i>`).join('');
+      return `<div class="drow"><span class="dlap l${lap>=2?2:1}">${lap}周目</span><span class="dchips">${chips}</span><span class="dwk">${esc(wk)}</span></div>`}).join('');
+    const dt=new Date(d+'T00:00:00Z');
+    return `<div class="dcard"><div class="dhead"><b>${+d.slice(5,7)}/${+d.slice(8)}<small>（${JW[dt.getUTCDay()]}）</small></b><span>${min}分</span></div>${rows}</div>`};
+  const SHOW=6;
+  $('logbox').innerHTML=days.length?`<div class="dlist">${days.slice(0,LOG_ALL?days.length:SHOW).map(dayHtml).join('')}</div>${days.length>SHOW?`<button type="button" class="slow more" id="logMore">${LOG_ALL?'閉じる':`すべて見る（${days.length}日分）`}</button>`:''}`:`<div class="empty">記録はまだありません。</div>`;
+}
+render();
+/* ---------- routing ---------- */
+const VIEWS=['home','phrases','yomi','review'];const ALIAS={week:'home',town:'home',goal:'review',log:'review'};
+function show(){let h=(location.hash||'').slice(1);h=ALIAS[h]||h;const v=VIEWS.includes(h)?h:'home';
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.view===v));
+  document.querySelectorAll('.bnav a').forEach(a=>{const on=a.dataset.to===v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});}
+WIDE.addEventListener('change',()=>render());
+window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+show();
+(async()=>{
+  const timer=setTimeout(()=>{$('status').textContent='データにまだつながっていません。少し待ってから開き直してください。'},10000);
+  const db=await claude.use("db");
+  if(!db){clearTimeout(timer);$('status').textContent='このビューでは記録を読み込めません（サインインが必要です）。';return;}
+  db.collection("sessions").onSnapshot(snap=>{
+    if(!snap.metadata||!snap.metadata.fromCache){clearTimeout(timer);$('status').textContent='';}
+    sessions=snap.docs.map(d=>({id:d.id,...d.data()}));render();
+  },err=>{clearTimeout(timer);$('status').textContent='記録を読み込めませんでした。';});
+  db.collection("extras").onSnapshot(snap=>{extras=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(+a.order||0)-(+b.order||0));render();},()=>{});
+})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;font:12px/1.4 system-ui,sans-serif;background:rgba(255,255,255,.9);color:#333;border:1px solid #ccc;border-radius:999px;padding:3px 10px">2026年12月9日時点の記録（閲覧用）</div></body>
+</html>

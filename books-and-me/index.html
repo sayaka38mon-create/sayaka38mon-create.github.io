@@ -1,0 +1,1402 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Books &amp; Me. 2026 読書キロク</title>
+<meta name="description" content="2026年の読書記録を、雑誌風のインフォグラフィックでまとめたページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --font-anthropic-sans: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-anthropic-serif: "Source Serif 4", "Noto Serif JP", Georgia, serif;
+  --color-bg: #fbfaf5; --color-fg: #1e1d1b; --color-fg-muted: #6b6760; --color-bad: #c0392b;
+  --cds-border: rgba(0,0,0,.12); --cds-dur-slow: .45s; --cds-ease-out: cubic-bezier(.2,.7,.2,1);
+  --cds-font-size-caption: 12px; --cds-pad-sm: 10px; --cds-pad-xs: 6px; --cds-radius: 6px;
+  --cds-shadow-popover: 0 8px 24px rgba(0,0,0,.12); --cds-surface-popover: #ffffff; --cds-text-secondary: #6b6760;
+}
+html, body { margin: 0; padding: 0; background: #fbfaf5; color: #1e1d1b; }
+body { font-family: var(--font-anthropic-sans); -webkit-font-smoothing: antialiased; }
+#dash-root { overflow-x: hidden; }
+.dash-skeleton { }
+.mg .palbar { display: none !important; }
+.mg { --mincho: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif !important; }
+</style>
+<script>
+window.__DATA__ = {"kpi": [{"total": 78, "best": 18, "months": 10, "per_month": 7.8, "authors": 53}], "months": [{"mn": 1, "mon": "Jan.", "n": 7, "best": 1}, {"mn": 2, "mon": "Feb.", "n": 9, "best": 4}, {"mn": 3, "mon": "Mar.", "n": 12, "best": 3}, {"mn": 4, "mon": "Apr.", "n": 10, "best": 4}, {"mn": 5, "mon": "May.", "n": 9, "best": 1}, {"mn": 6, "mon": "Jun.", "n": 3, "best": 0}, {"mn": 7, "mon": "Jul.", "n": 4, "best": 1}, {"mn": 8, "mon": "Aug.", "n": 14, "best": 0}, {"mn": 9, "mon": "Sep.", "n": 9, "best": 4}, {"mn": 10, "mon": "Oct.", "n": 1, "best": 0}], "monthly": [{"mn": 1, "mon": "Jan.", "cat": "👜 ビジネス・実用", "n": 1}, {"mn": 1, "mon": "Jan.", "cat": "📙 小説", "n": 3}, {"mn": 1, "mon": "Jan.", "cat": "🧘 エッセイ", "n": 3}, {"mn": 2, "mon": "Feb.", "cat": "📙 小説", "n": 5}, {"mn": 2, "mon": "Feb.", "cat": "🧘 エッセイ", "n": 4}, {"mn": 3, "mon": "Mar.", "cat": "コミックエッセイ", "n": 1}, {"mn": 3, "mon": "Mar.", "cat": "マンガ", "n": 2}, {"mn": 3, "mon": "Mar.", "cat": "📙 小説", "n": 6}, {"mn": 3, "mon": "Mar.", "cat": "🧘 エッセイ", "n": 3}, {"mn": 4, "mon": "Apr.", "cat": "マンガ", "n": 1}, {"mn": 4, "mon": "Apr.", "cat": "👜 ビジネス・実用", "n": 1}, {"mn": 4, "mon": "Apr.", "cat": "📙 小説", "n": 8}, {"mn": 5, "mon": "May.", "cat": "コミックエッセイ", "n": 1}, {"mn": 5, "mon": "May.", "cat": "短歌", "n": 1}, {"mn": 5, "mon": "May.", "cat": "👜 ビジネス・実用", "n": 1}, {"mn": 5, "mon": "May.", "cat": "📙 小説", "n": 3}, {"mn": 5, "mon": "May.", "cat": "🧘 エッセイ", "n": 3}, {"mn": 6, "mon": "Jun.", "cat": "📙 小説", "n": 1}, {"mn": 6, "mon": "Jun.", "cat": "🧘 エッセイ", "n": 2}, {"mn": 7, "mon": "Jul.", "cat": "マンガ", "n": 1}, {"mn": 7, "mon": "Jul.", "cat": "📙 小説", "n": 3}, {"mn": 8, "mon": "Aug.", "cat": "コミックエッセイ", "n": 3}, {"mn": 8, "mon": "Aug.", "cat": "ノンフィクション", "n": 2}, {"mn": 8, "mon": "Aug.", "cat": "短歌", "n": 1}, {"mn": 8, "mon": "Aug.", "cat": "🏠️ 暮らし・生き方", "n": 3}, {"mn": 8, "mon": "Aug.", "cat": "👜 ビジネス・実用", "n": 2}, {"mn": 8, "mon": "Aug.", "cat": "📙 小説", "n": 1}, {"mn": 8, "mon": "Aug.", "cat": "🧘 エッセイ", "n": 2}, {"mn": 9, "mon": "Sep.", "cat": "コミックエッセイ", "n": 1}, {"mn": 9, "mon": "Sep.", "cat": "マンガ", "n": 1}, {"mn": 9, "mon": "Sep.", "cat": "🏠️ 暮らし・生き方", "n": 1}, {"mn": 9, "mon": "Sep.", "cat": "👜 ビジネス・実用", "n": 1}, {"mn": 9, "mon": "Sep.", "cat": "📙 小説", "n": 5}, {"mn": 10, "mon": "Oct.", "cat": "📙 小説", "n": 1}], "cats": [{"cat": "📙 小説", "n": 36, "best": 10}, {"cat": "🧘 エッセイ", "n": 17, "best": 6}, {"cat": "👜 ビジネス・実用", "n": 6, "best": 1}, {"cat": "コミックエッセイ", "n": 6, "best": 1}, {"cat": "マンガ", "n": 5, "best": 0}, {"cat": "🏠️ 暮らし・生き方", "n": 4, "best": 0}, {"cat": "短歌", "n": 2, "best": 0}, {"cat": "ノンフィクション", "n": 2, "best": 0}], "ratings": [{"rank": 4, "label": "Best!!", "n": 18}, {"rank": 3, "label": "☆☆☆", "n": 47}, {"rank": 2, "label": "☆☆", "n": 12}, {"rank": 1, "label": "☆", "n": 1}], "authors": [{"author": "朝井リョウ", "n": 5, "best": 3}, {"author": "新川帆立", "n": 5, "best": 1}, {"author": "爪切男", "n": 3, "best": 2}, {"author": "小川哲", "n": 2, "best": 1}, {"author": "雨穴", "n": 2, "best": 1}, {"author": "壇蜜", "n": 2, "best": 1}, {"author": "神崎メリ", "n": 2, "best": 1}, {"author": "益田ミリ", "n": 2, "best": 0}, {"author": "東野圭吾", "n": 2, "best": 0}, {"author": "伊坂幸太郎", "n": 2, "best": 0}], "books": [{"title": "そして誰もゆとらなくなった", "author": "朝井リョウ", "cat": "🧘 エッセイ", "mn": 1, "mon": "Jan.", "rank": 4, "label": "Best!!"}, {"title": "ちょっとそこまで旅してみよう", "author": "益田ミリ", "cat": "🧘 エッセイ", "mn": 1, "mon": "Jan.", "rank": 3, "label": "☆☆☆"}, {"title": "ひとり広報の教科書", "author": "井上千絵", "cat": "👜 ビジネス・実用", "mn": 1, "mon": "Jan.", "rank": 3, "label": "☆☆☆"}, {"title": "もしもし、運命の人ですか。", "author": "穂村弘", "cat": "🧘 エッセイ", "mn": 1, "mon": "Jan.", "rank": 3, "label": "☆☆☆"}, {"title": "ザ・ロイヤルファミリー", "author": "早見和真", "cat": "📙 小説", "mn": 1, "mon": "Jan.", "rank": 3, "label": "☆☆☆"}, {"title": "君が手にするはずだった黄金について", "author": "小川哲", "cat": "📙 小説", "mn": 1, "mon": "Jan.", "rank": 3, "label": "☆☆☆"}, {"title": "変な地図", "author": "雨穴", "cat": "📙 小説", "mn": 1, "mon": "Jan.", "rank": 1, "label": "☆"}, {"title": "イン・ザ・メガチャーチ", "author": "朝井リョウ", "cat": "📙 小説", "mn": 2, "mon": "Feb.", "rank": 4, "label": "Best!!"}, {"title": "スター", "author": "朝井リョウ", "cat": "📙 小説", "mn": 2, "mon": "Feb.", "rank": 4, "label": "Best!!"}, {"title": "壇蜜日記", "author": "壇蜜", "cat": "🧘 エッセイ", "mn": 2, "mon": "Feb.", "rank": 4, "label": "Best!!"}, {"title": "相談の森", "author": "燃え殻", "cat": "🧘 エッセイ", "mn": 2, "mon": "Feb.", "rank": 4, "label": "Best!!"}, {"title": "時をかけるゆとり", "author": "朝井リョウ", "cat": "🧘 エッセイ", "mn": 2, "mon": "Feb.", "rank": 3, "label": "☆☆☆"}, {"title": "月曜日の抹茶カフェ", "author": "青山美智子", "cat": "📙 小説", "mn": 2, "mon": "Feb.", "rank": 3, "label": "☆☆☆"}, {"title": "謎の香りはパン屋から", "author": "土屋うさぎ", "cat": "📙 小説", "mn": 2, "mon": "Feb.", "rank": 3, "label": "☆☆☆"}, {"title": "転んで起きて 優秀じゃない私の生存戦略", "author": "西村ゆか", "cat": "🧘 エッセイ", "mn": 2, "mon": "Feb.", "rank": 3, "label": "☆☆☆"}, {"title": "砂糖菓子の弾丸は撃ちぬけない", "author": "桜庭一樹", "cat": "📙 小説", "mn": 2, "mon": "Feb.", "rank": 2, "label": "☆☆"}, {"title": "もはや僕は人間じゃない", "author": "爪切男", "cat": "🧘 エッセイ", "mn": 3, "mon": "Mar.", "rank": 4, "label": "Best!!"}, {"title": "君のクイズ", "author": "小川哲", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 4, "label": "Best!!"}, {"title": "死にたい夜にかぎって", "author": "爪切男", "cat": "🧘 エッセイ", "mn": 3, "mon": "Mar.", "rank": 4, "label": "Best!!"}, {"title": "じわり台湾一周", "author": "まえだなをこ", "cat": "コミックエッセイ", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "サンドの女 三人屋", "author": "原田ひ香", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "古くてあたらしい仕事", "author": "島田潤一郎", "cat": "🧘 エッセイ", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "彼女たちの事情", "author": "新津きよみ", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "彼女のカーブ", "author": "ウラモトユウコ", "cat": "マンガ", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "殺人出産", "author": "村田沙耶香", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "白鳥とコウモリ（下）", "author": "東野圭吾", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "魔法の「メス力」", "author": "神崎メリ", "cat": "マンガ", "mn": 3, "mon": "Mar.", "rank": 3, "label": "☆☆☆"}, {"title": "推しの殺人", "author": "遠藤かたる", "cat": "📙 小説", "mn": 3, "mon": "Mar.", "rank": 2, "label": "☆☆"}, {"title": "ど本命の彼から追われ、告られ、秒でプロポーズされる！秘密の「メス力」LESSON", "author": "神崎メリ", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 4, "label": "Best!!"}, {"title": "看守の流儀", "author": "城山真一", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 4, "label": "Best!!"}, {"title": "自分の頭で考えて動く部下の育て方", "author": "篠原信", "cat": "👜 ビジネス・実用", "mn": 4, "mon": "Apr.", "rank": 4, "label": "Best!!"}, {"title": "蛇にピアス", "author": "金原ひとみ", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 4, "label": "Best!!"}, {"title": "ある少女にまつわる殺人の告白", "author": "佐藤青南", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "スペードの3", "author": "朝井リョウ", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "マイクロスパイ・アンサンブル", "author": "伊坂幸太郎", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "不機嫌な果実", "author": "林真理子", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "卒業のための犯罪プラン", "author": "浅瀬明", "cat": "📙 小説", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "拡張機脳", "author": "もしカバ", "cat": "マンガ", "mn": 4, "mon": "Apr.", "rank": 3, "label": "☆☆☆"}, {"title": "離婚しそうな私が結婚を続けている29の理由", "author": "アルテイシア", "cat": "🧘 エッセイ", "mn": 5, "mon": "May.", "rank": 4, "label": "Best!!"}, {"title": "100分de名著 『ウェイリー版・源氏物語』", "author": "安田登", "cat": "👜 ビジネス・実用", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "いくつもの週末", "author": "江國香織", "cat": "🧘 エッセイ", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "ガソリン生活", "author": "伊坂幸太郎", "cat": "📙 小説", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "ロイヤルホストで夜まで語りたい", "author": "朝日新聞出版", "cat": "🧘 エッセイ", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "北欧をこじらせた私の サバイバル英会話", "author": "chika", "cat": "コミックエッセイ", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "星のうた", "author": "左右社編集部", "cat": "短歌", "mn": 5, "mon": "May.", "rank": 3, "label": "☆☆☆"}, {"title": "さいはての彼女", "author": "原田マハ", "cat": "📙 小説", "mn": 5, "mon": "May.", "rank": 2, "label": "☆☆"}, {"title": "とんこつQ&A", "author": "今村夏子", "cat": "📙 小説", "mn": 5, "mon": "May.", "rank": 2, "label": "☆☆"}, {"title": "結婚してみることにした", "author": "壇蜜", "cat": "🧘 エッセイ", "mn": 6, "mon": "Jun.", "rank": 3, "label": "☆☆☆"}, {"title": "ライ麦畑でつかまえて", "author": "J.D.サリンジャー", "cat": "📙 小説", "mn": 6, "mon": "Jun.", "rank": 2, "label": "☆☆"}, {"title": "今日も延長ナリ", "author": "爪切男", "cat": "🧘 エッセイ", "mn": 6, "mon": "Jun.", "rank": 2, "label": "☆☆"}, {"title": "空飛ぶ広報室", "author": "有川浩", "cat": "📙 小説", "mn": 7, "mon": "Jul.", "rank": 4, "label": "Best!!"}, {"title": "倒産続きの彼女", "author": "新川帆立", "cat": "📙 小説", "mn": 7, "mon": "Jul.", "rank": 3, "label": "☆☆☆"}, {"title": "剣持麗子のワンナイト推理", "author": "新川帆立", "cat": "📙 小説", "mn": 7, "mon": "Jul.", "rank": 3, "label": "☆☆☆"}, {"title": "君は武道館に立てない", "author": "多田基生", "cat": "マンガ", "mn": 7, "mon": "Jul.", "rank": 2, "label": "☆☆"}, {"title": "100分de名著 知里幸恵『アイヌ神謡集』", "author": "中川裕", "cat": "ノンフィクション", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "さみしくてごめん", "author": "永井玲衣", "cat": "🧘 エッセイ", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "ペギーさんの台湾朝ごはんとおやつ", "author": null, "cat": "🏠️ 暮らし・生き方", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "ラプラスの魔女", "author": "東野圭吾", "cat": "📙 小説", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "世界思い出旅ごはん ローカルフードを食べ歩き！", "author": null, "cat": "コミックエッセイ", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "中年に飽きた夜は", "author": "益田ミリ", "cat": "コミックエッセイ", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "人生が面白くなる学びのわざ", "author": "齋藤孝", "cat": "🏠️ 暮らし・生き方", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "仕事とスマホで終わる日々が「習いごと」で変わった話", "author": "よざひかる", "cat": "コミックエッセイ", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "本を読む人はうまくいく", "author": "長倉顕太", "cat": "👜 ビジネス・実用", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "老人ホームで死ぬほどモテたい", "author": "上坂あゆ美", "cat": "短歌", "mn": 8, "mon": "Aug.", "rank": 3, "label": "☆☆☆"}, {"title": "ただの主婦が東大目指してみた", "author": "ただっち", "cat": "🧘 エッセイ", "mn": 8, "mon": "Aug.", "rank": 2, "label": "☆☆"}, {"title": "みんなの機内食 110人の「機上の晩餐」お見せします！", "author": null, "cat": "ノンフィクション", "mn": 8, "mon": "Aug.", "rank": 2, "label": "☆☆"}, {"title": "ハーブカレー", "author": null, "cat": "🏠️ 暮らし・生き方", "mn": 8, "mon": "Aug.", "rank": 2, "label": "☆☆"}, {"title": "脱 会社辞めたいループ", "author": "佐野創太", "cat": "👜 ビジネス・実用", "mn": 8, "mon": "Aug.", "rank": 2, "label": "☆☆"}, {"title": "STRANGE HOUSES", "author": "雨穴", "cat": "📙 小説", "mn": 9, "mon": "Sep.", "rank": 4, "label": "Best!!"}, {"title": "アイスランド☆TRIP 神秘の絶景に会いに行く！", "author": null, "cat": "コミックエッセイ", "mn": 9, "mon": "Sep.", "rank": 4, "label": "Best!!"}, {"title": "女の国会", "author": "新川帆立", "cat": "📙 小説", "mn": 9, "mon": "Sep.", "rank": 4, "label": "Best!!"}, {"title": "女王さまの夜食カフェ", "author": "古内一絵", "cat": "📙 小説", "mn": 9, "mon": "Sep.", "rank": 4, "label": "Best!!"}, {"title": "うちらきっとズッ友", "author": null, "cat": "マンガ", "mn": 9, "mon": "Sep.", "rank": 3, "label": "☆☆☆"}, {"title": "ストロベリー戦争 弁理士・大鳳未来", "author": "南原詠", "cat": "📙 小説", "mn": 9, "mon": "Sep.", "rank": 3, "label": "☆☆☆"}, {"title": "地球の歩き方 Plat アイスランド", "author": null, "cat": "👜 ビジネス・実用", "mn": 9, "mon": "Sep.", "rank": 3, "label": "☆☆☆"}, {"title": "競争の番人", "author": "新川帆立", "cat": "📙 小説", "mn": 9, "mon": "Sep.", "rank": 3, "label": "☆☆☆"}, {"title": "半うつ　憂鬱以上、うつ未満", "author": null, "cat": "🏠️ 暮らし・生き方", "mn": 9, "mon": "Sep.", "rank": 2, "label": "☆☆"}, {"title": "競争の番人 内偵の王子", "author": "新川帆立", "cat": "📙 小説", "mn": 10, "mon": "Oct.", "rank": 3, "label": "☆☆☆"}], "status": [{"status": "積読", "n": 3}, {"status": "読みたい", "n": 47}, {"status": "読了", "n": 78}, {"status": "進行中", "n": 14}], "insights": [{"id": "work", "no": "01", "kicker": "いちばんの発見", "head": "「職業の|舞台裏」を|描く小説に、|とことん弱い。", "stat": "45", "unit": "%", "statlabel": "お仕事小説のBest!!率（小説全体は28%）", "body": "自衛隊の広報室、刑務所の看守、国会、公正取引委員会、クイズ番組、映画の現場、弁護士……。プロが働く世界の内側を描いた小説11冊のうち、5冊がBest!!。謎解きや恋愛よりも、「この仕事の人はこんなことを考えているのか」という手触りに心が動くタイプのようです。", "books": "空飛ぶ広報室 / 看守の流儀 / 女の国会 / 君のクイズ / スター", "viz": "{\"type\": \"titles\", \"items\": [{\"j\": \"広報\", \"t\": \"空飛ぶ広報室\", \"b\": 1}, {\"j\": \"看守\", \"t\": \"看守の流儀\", \"b\": 1}, {\"j\": \"国会\", \"t\": \"女の国会\", \"b\": 1}, {\"j\": \"クイズ\", \"t\": \"君のクイズ\", \"b\": 1}, {\"j\": \"映画\", \"t\": \"スター\", \"b\": 1}, {\"j\": \"弁護士\", \"t\": \"倒産続きの彼女\", \"b\": 0}, {\"j\": \"弁護士\", \"t\": \"剣持麗子のワンナイト推理\", \"b\": 0}, {\"j\": \"公取委\", \"t\": \"競争の番人\", \"b\": 0}, {\"j\": \"公取委\", \"t\": \"競争の番人 内偵の王子\", \"b\": 0}, {\"j\": \"弁理士\", \"t\": \"ストロベリー戦争\", \"b\": 0}, {\"j\": \"競馬\", \"t\": \"ザ・ロイヤルファミリー\", \"b\": 0}], \"cap\": \"お仕事小説11冊（赤がBest!!）\"}", "shape": "circle", "motif": "briefcase"}, {"id": "essay", "no": "02", "kicker": "エッセイの好み", "head": "ほっこり系より、|自意識だだ漏れの|「本音エッセイ」。", "stat": "35", "unit": "%", "statlabel": "エッセイのBest!!率（全ジャンルで最高）", "body": "Best!!をつけたエッセイ6冊は、どれも書き手が自分の弱さや恥ずかしさを隠さずに書くタイプ。旅や暮らしの穏やかなエッセイは☆☆☆止まりが多く、「笑えるけど、ちょっと刺さる」一人称の語りがツボです。", "books": "そして誰もゆとらなくなった / 壇蜜日記 / 相談の森 / 死にたい夜にかぎって / もはや僕は人間じゃない", "viz": "{\"type\": \"bars\", \"labels\": [\"エッセイ\", \"小説\", \"コミック\", \"ビジネス\", \"その他\"], \"values\": [35, 28, 17, 17, 0], \"hi\": 0, \"unit\": \"%\"}", "shape": "octagon", "motif": "bubble"}, {"id": "binge", "no": "03", "kicker": "読み方のクセ", "head": "ハマった作家は、|まとめて|一気読み。", "stat": "5", "unit": "冊", "statlabel": "新川帆立を7〜10月の4か月で", "body": "朝井リョウは1〜2月に3冊、爪切男は3月に2冊（どちらもBest!!）、新川帆立は夏から秋にかけて5冊。気に入ると同じ作家を続けて読む「連続読み」型です。2冊以上読んだ10人の作家で、今年の約3分の1を占めています。", "books": "朝井リョウ 5冊 / 新川帆立 5冊 / 爪切男 3冊", "viz": "{\"type\": \"bars\", \"labels\": [\"朝井\", \"新川\", \"爪切男\"], \"values\": [5, 5, 3], \"hi\": 1, \"unit\": \"冊\"}", "shape": "hexagon", "motif": "stack"}, {"id": "mystery", "no": "04", "kicker": "意外な傾向", "head": "ミステリーは|よく手に取るのに、|Best!!は|ほぼ出ない。", "stat": "1", "unit": "/9", "statlabel": "ミステリー系でBest!!は1冊だけ", "body": "殺人や謎解きが軸の本を9冊読んでいますが、Best!!は『STRANGE HOUSES』だけ。気軽に読めるから選ぶけれど、心に残るのは「人」を描く物語のほう。トリックより人物に惹かれるのかもしれません。", "books": "白鳥とコウモリ / ラプラスの魔女 / 卒業のための犯罪プラン / 推しの殺人", "shape": "arch", "motif": "magnifier"}, {"id": "food", "no": "05", "kicker": "憧れ枠", "head": "「食」の本は、|読みたいリストに|溜まっていく。", "stat": "23", "unit": "%", "statlabel": "読みたいリストに占める食の本（読了では12%）", "body": "お料理ノート、味噌、ホットサンド、ブレックファースト……「読みたい」の約4分の1が食まわり。実際に読んだ本では1割ほどなので、食の本は「いつか読みたい」憧れジャンルになっているようです。", "books": "パリ仕込みお料理ノート / お味噌知る。/ 土を喰う日々 / 貧乏サヴァラン", "shape": "squircle", "motif": "forkspoon"}, {"id": "travel", "no": "06", "kicker": "季節のリズム", "head": "旅の気分は、|本棚から始まる。", "stat": "8", "unit": "冊", "statlabel": "旅・海外ごはんの本。うち5冊が8〜9月", "body": "台湾、北欧、アイスランド、機内食。春までは小説中心だったのが、夏になると一気に旅とごはんの本へ。読書の中身が、そのときの気分や予定をそのまま映しています。", "books": "アイスランド☆TRIP / じわり台湾一周 / ペギーさんの台湾朝ごはんとおやつ", "viz": "{\"type\": \"bars\", \"labels\": [\"1月\", \"3月\", \"5月\", \"8月\", \"9月\"], \"values\": [1, 1, 1, 3, 2], \"hi\": 3, \"unit\": \"冊\"}", "shape": "circle", "motif": "suitcase"}, {"id": "generous", "no": "07", "kicker": "評価のつけ方", "head": "基本、褒め上手。|だからBest!!は|本物。", "stat": "83", "unit": "%", "statlabel": "☆☆☆以上をつけた本の割合", "body": "78冊中65冊が☆☆☆以上。☆1つは1冊だけです。そのなかで18冊にだけつけたBest!!は、かなり厳選された「今年の本」と言えそうです。", "books": "☆ 1冊 / ☆☆ 12冊 / ☆☆☆ 47冊 / Best!! 18冊", "viz": "{\"type\": \"stack\", \"labels\": [\"☆\", \"☆☆\", \"☆☆☆\", \"Best!!\"], \"values\": [1, 12, 47, 18]}", "shape": "octagon", "motif": "star"}, {"id": "trivia", "no": "08", "kicker": "おまけ", "head": "タイトルに|「彼女」と「夜」が|4冊ずつ。", "stat": "4", "unit": "冊ずつ", "statlabel": "「彼女」「夜」が入ったタイトル", "body": "彼女のカーブ、彼女たちの事情、さいはての彼女、倒産続きの彼女。死にたい夜にかぎって、中年に飽きた夜は、ロイヤルホストで夜まで語りたい、女王さまの夜食カフェ。無意識に「夜」と「彼女」に惹かれています。", "books": "倒産続きの彼女 / 女王さまの夜食カフェ", "shape": "hexagon", "motif": "moon"}, {"id": "next", "no": "NEXT", "kicker": "次に読むなら", "head": "この傾向から、|読みたいリストの中で|推したい3冊。", "stat": "3", "unit": "冊", "statlabel": "読みたいリストから選んだおすすめ", "body": "Best!!だった『女王さまの夜食カフェ』と同じシリーズの『さよならの夜食カフェ』。ピアノコンクールの世界を描くお仕事小説的な『蜜蜂と遠雷』（感情点数9）。美術キュレーターの仕事が舞台の『楽園のカンヴァス』。どれもリストに入っている本です。", "books": "さよならの夜食カフェ / 蜜蜂と遠雷 / 楽園のカンヴァス", "picks": "[{\"title\": \"さよならの夜食カフェ\", \"author\": \"古内一絵\", \"why\": \"Best!!だったシリーズの続き\", \"color\": \"#2f5d8a\", \"motif\": \"moon\"}, {\"title\": \"蜜蜂と遠雷\", \"author\": \"恩田陸\", \"why\": \"ピアニストたちのお仕事小説\", \"color\": \"#c99a2e\", \"motif\": \"piano\"}, {\"title\": \"楽園のカンヴァス\", \"author\": \"原田マハ\", \"why\": \"美術キュレーターが主人公\", \"color\": \"#5f8b5a\", \"motif\": \"frame\"}]"}], "habits": [{"id": "saving", "no": "01", "kicker": "いちばんの発見", "head": "楽しみな本ほど、|とっておく。", "stat": "0", "unit": "/11", "statlabel": "感情点数8以上の本のうち、読み終えた本", "body": "『蜜蜂と遠雷』『本心』『ごきげんになる技術』（いずれも9点）をはじめ、期待値8点以上の11冊はまだ1冊も読んでいません。点数つきで読み終えた本は6〜7点のもの。『汝、星のごとく』のように「めちゃくちゃ読みたいのに、逆に読めない」。大事な本ほど、ちゃんと向き合える時のために温存してしまうタイプです。", "books": "蜜蜂と遠雷 / 本心 / ごきげんになる技術 / 楽園のカンヴァス / 汝、星のごとく", "shape": "octagon", "motif": "gift"}, {"id": "timebooks", "no": "02", "kicker": "小さな皮肉", "head": "時間術・習慣術の本を、|集めては|寝かせる。", "stat": "7", "unit": "冊", "statlabel": "時間・習慣・休み方の本。読了は0冊", "body": "『自分の時間』『時間のデザイン』『後悔しない時間の使い方』『休む技術』『使い果たす習慣』『一点集中術』『ごきげんになる技術』。時間をうまく使いたい気持ちは強いのに、その本を読む時間はいつも後回し。かなり人間らしい矛盾です。", "books": "自分の時間 / 時間のデザイン / 後悔しない時間の使い方 / 休む技術", "viz": "{\"type\": \"stack\", \"labels\": [\"読みたい\", \"積読\", \"進行中\"], \"values\": [5, 1, 1], \"cap\": \"7冊のいまの状態\"}", "shape": "hexagon", "motif": "clock", "wide": true}, {"id": "open", "no": "03", "kicker": "読み方のクセ", "head": "小説は|一気に読み切り、|エッセイと実用書は|「開きっぱなし」。", "stat": "14", "unit": "冊", "statlabel": "いま「進行中」の本。うち小説は2冊だけ", "body": "進行中の14冊のほとんどはエッセイ・暮らし・実用書。そのうち8冊は7か月以上、3冊は1月から開いたままです。小説は物語に引っぱられて最後まで行くけれど、エッセイや実用書は少しずつつまむ「常備本」になっています。", "books": "さみしい夜にはペンを持て / 旅をする木 / ラオスにいったい何があるというんですか？", "viz": "{\"type\": \"split\", \"a\": 2, \"b\": 12, \"la\": \"小説\", \"lb\": \"エッセイ・実用書など\"}", "shape": "arch", "motif": "openbook"}, {"id": "ideal", "no": "04", "kicker": "理想と現実", "head": "「なりたい自分」の本は|積み、|「読みたい」本を|読む。", "stat": "43", "unit": "%", "statlabel": "読みたいリストに占める暮らし・ビジネス系（読了では13%）", "body": "読みたいリストには、暮らし方・働き方・自己成長の本がたっぷり。でも実際に手に取るのは小説とエッセイ。「こうありたい」を本棚に並べて安心しつつ、心が求めるのは物語や誰かの本音、というバランスです。", "books": "科学的な適職 / 問いかけの作法 / 東大思考 / 早起きのブレックファースト", "viz": "{\"type\": \"stack2\", \"segs\": [\"小説\", \"暮らし・ビジネス\", \"エッセイほか\"], \"rows\": [{\"label\": \"読みたい\", \"values\": [18, 20, 9]}, {\"label\": \"読了\", \"values\": [36, 10, 32]}], \"hi\": 1}", "shape": "squircle", "motif": "cloud", "wide": true}, {"id": "foreign", "no": "05", "kicker": "言葉の好み", "head": "海外の本は|「読みたい」止まり。", "stat": "1", "unit": "冊", "statlabel": "読了78冊のうち翻訳書の数", "body": "リストにはクリスティ、キイス、カズオ・イシグロなど翻訳書が6冊。読み終えたのはサリンジャーの1冊だけで、評価は☆☆でした。日本語で書かれた言葉のリズムや温度感に、強く惹かれているのかもしれません。", "books": "そして誰もいなくなった / アルジャーノンに花束を / 私を離さないで", "viz": "{\"type\": \"split\", \"a\": 1, \"b\": 77, \"la\": \"翻訳書\", \"lb\": \"日本の本\"}", "shape": "circle", "motif": "globe"}, {"id": "volume", "no": "06", "kicker": "量と質", "head": "たくさん読む月は、|「軽め」に|流れる。", "stat": "0", "unit": "冊", "statlabel": "いちばん多く読んだ8月（14冊）のBest!!", "body": "8月は旅・ごはん・コミックエッセイを一気に読んだ月。冊数は最多なのにBest!!はゼロで、☆☆も5冊と最多でした。Best!!が多いのは2〜4月や9月。量を読む月と、心を持っていかれる月は、はっきり別物です。", "books": "みんなの機内食 / ハーブカレー / ただの主婦が東大目指してみた", "viz": "{\"type\": \"bars\", \"labels\": [\"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\"], \"values\": [1, 4, 3, 4, 1, 0, 1, 0, 4], \"hi\": 7, \"unit\": \"冊\", \"cap\": \"月ごとのBest!!の数\"}", "shape": "octagon", "motif": "scale"}, {"id": "batch", "no": "07", "kicker": "記録のクセ", "head": "記録は|「ある日まとめてドカン」型。", "stat": "74", "unit": "%", "statlabel": "全145件のうち、たった5日間で登録した割合", "body": "1月4日、3月20日、8月1日、8月15日、9月21日。読んだそばから記録するより、ある日まとめて振り返る派です。まとめ登録の日には、同じ本を2回登録したことも3回ありました。だからこそ、自動で追加される仕組みとの相性はばっちりです。", "books": "ラプラスの魔女 / アイヌ神謡集 / 老人ホームで死ぬほどモテたい（各2回登録）", "viz": "{\"type\": \"bars\", \"labels\": [\"1/4\", \"3/20\", \"8/1\", \"8/15\", \"9/21\", \"他\"], \"values\": [60, 19, 7, 10, 12, 37], \"hi\": 0, \"unit\": \"件\", \"cap\": \"登録した日ごとの件数\"}", "shape": "hexagon", "motif": "papers"}, {"id": "frozen", "no": "08", "kicker": "おまけ", "head": "「読みたい」リストは、|1月4日に|作ったきり。", "stat": "0", "unit": "冊", "statlabel": "1月4日以降に「読みたい」へ追加した本", "body": "読みたいリストの47冊は、すべて1月4日に登録したもの。その後に出会った本はリストを通さず、そのまま読み始めています。リストは「年始の自分からの手紙」くらいの存在になっていそうです。", "books": "年始リスト 60冊 → 読了 7冊 / それ以外の読了 71冊", "viz": "{\"type\": \"split\", \"a\": 7, \"b\": 71, \"la\": \"年始のリストから\", \"lb\": \"あとで出会った本\"}", "shape": "circle", "motif": "calendar"}], "genrenotes": [{"id": "core", "no": "01", "kicker": "いちばんの発見", "head": "Best!!の9割は、|「小説」と「エッセイ」から。", "stat": "89", "unit": "%", "statlabel": "Best!! 18冊のうち、小説とエッセイが占める割合", "body": "読んだ量は小説とエッセイで68%。でもBest!!は18冊中16冊がこの2ジャンルです。ほかの6ジャンル25冊から出たBest!!は2冊だけ。いろいろ寄り道して楽しむけれど、心を持っていかれるのは「物語」と「誰かの本音」です。", "books": "小説 10冊 / エッセイ 6冊 / その他 2冊", "shape": "circle", "motif": "openbook", "viz": "{\"type\": \"stack\", \"labels\": [\"その他\", \"エッセイ\", \"小説\"], \"values\": [2, 6, 10], \"cap\": \"Best!! 18冊のジャンル内訳\"}"}, {"id": "sure", "no": "02", "kicker": "当たり率", "head": "当たりを引きたいなら、|エッセイ。", "stat": "35", "unit": "%", "statlabel": "エッセイのBest!!率（小説は28%）", "body": "冊数は小説の半分以下なのに、Best!!率はエッセイが上。ハズレの少ない、いちばん確実なジャンルです。迷ったらエッセイ、が今年のデータの答え。", "books": "そして誰もゆとらなくなった / 壇蜜日記 / 相談の森", "shape": "octagon", "motif": "star"}, {"id": "timely", "no": "03", "kicker": "刺さる条件", "head": "実用書は|「今まさに必要」なときだけ|刺さる。", "stat": "2", "unit": "冊", "statlabel": "物語以外のジャンルでBest!!になった本", "body": "ビジネス書のBest!!は『自分の頭で考えて動く部下の育て方』、コミックエッセイは『アイスランド☆TRIP』。どちらも仕事や旅の予定とちょうど重なった本です。物語以外は、中身より「自分ごとかどうか」で刺さり方が決まります。", "books": "自分の頭で考えて動く部下の育て方 / アイスランド☆TRIP", "shape": "hexagon", "motif": "briefcase"}, {"id": "breather", "no": "04", "kicker": "息抜き枠", "head": "マンガ・暮らし・短歌・|ノンフィクションは|「息抜き枠」。", "stat": "0", "unit": "冊", "statlabel": "この4ジャンル13冊のBest!!", "body": "評価はほぼ☆☆☆で、満足度は低くありません。心を揺さぶるより、気軽に楽しむための本として選んでいるようです。暮らしの本は読みたいリストに多いのに、読むとこの枠に収まるのも面白いところ。", "books": "マンガ 5 / 暮らし・生き方 4 / 短歌 2 / ノンフィクション 2", "shape": "arch", "motif": "cloud"}]};
+window.dash = (() => {
+  const D = window.__DATA__, fns = [];
+  const run = (f) => { try { f(); } catch (e) { console.error(e); } };
+  let w = window.innerWidth, t;
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(innerWidth - w) > 2) { w = innerWidth; fns.forEach(run); } }, 150); });
+  return {
+    data: (id) => D[id] ? { status: 'ok', data: D[id], rows: D[id], columns: D[id][0] ? Object.keys(D[id][0]) : [], refreshing: false, meta: [] } : { status: 'missing', data: [], rows: [] },
+    onData: (f) => { fns.push(f); run(f); },
+    setLink: () => {}, refresh: () => {}, calc: () => {}, loader: () => {}, params: () => ({}), setParams: () => {}, resetParams: () => {},
+    colors: ['#3f5a8c', '#b86866', '#5f80ad', '#56786f', '#7b74b0', '#a8732f', '#9c6466', '#47876a']
+  };
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+#dash-root { --dash-gutter: 0; }
+.mg {
+  --tint: #e6d6b3;
+  --paper: color-mix(in srgb, var(--color-bg) 84%, var(--tint));
+  --paper2: color-mix(in srgb, var(--color-bg) 72%, var(--tint));
+  --ink: var(--color-fg);
+  --ink2: color-mix(in srgb, var(--color-fg) 62%, transparent);
+  --rule: color-mix(in srgb, var(--color-fg) 22%, transparent);
+  --red: #d0452c;
+  --cream: #fbf4e6;
+  --mincho: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", var(--font-anthropic-serif), serif;
+  --serif: var(--font-anthropic-serif), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: var(--font-anthropic-sans);
+  background: var(--paper); color: var(--ink); font-family: var(--sans);
+  padding: clamp(16px, 4vw, 56px) clamp(16px, 5vw, 72px) clamp(32px, 6vw, 80px);
+  position: relative; overflow: hidden;
+}
+.mg * { box-sizing: border-box; }
+.mg .wrap { max-width: 1080px; margin-inline: auto; display: flex; flex-direction: column; gap: clamp(48px, 8vw, 96px); }
+.mg .lbl { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; }
+.mg .red { color: var(--red); }
+.mg .muted { color: var(--ink2); }
+.mg .jp { font-family: var(--mincho); }
+.mg .num { font-family: var(--serif); font-variant-numeric: tabular-nums; }
+.mg p { margin: 0; }
+
+/* ---------- COVER ---------- */
+.mg .cover { position: relative; display: grid; grid-template-columns: 1fr; gap: 20px; }
+.mg .topline { display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 0; gap: 12px; flex-wrap: wrap; }
+.mg .mast { font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 17vw, 196px); line-height: .82; letter-spacing: -.035em; margin: 6px 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.mg .mast em { font-style: italic; }
+.mg .mast .iss { font-family: var(--sans); font-size: clamp(11px, 1.4vw, 14px); letter-spacing: .2em; line-height: 1.5; text-align: right; padding-bottom: .9em; font-weight: 600; }
+.mg .cv-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(16px, 4vw, 48px); align-items: stretch; }
+@media (max-width: 720px) { .mg .cv-body { grid-template-columns: 1fr; } }
+.mg .lines { display: flex; flex-direction: column; gap: 18px; justify-content: space-between; }
+.mg .bigline { font-family: var(--mincho); font-size: clamp(28px, 4.4vw, 46px); line-height: 1.25; font-weight: 600; letter-spacing: .02em; }
+.mg .bigline .n77 { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--red); font-size: 1.6em; line-height: .8; }
+.mg .cl { border-top: 1px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.mg .cl .k { font-size: 11px; letter-spacing: .24em; color: var(--red); font-weight: 700; }
+.mg .cl .t { font-family: var(--mincho); font-size: clamp(16px, 2vw, 19px); font-weight: 600; line-height: 1.45; }
+.mg .collage { position: relative; min-height: 420px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; row-gap: 0; align-content: center; padding: 8px 12% 40px 4px; }
+.mg .collage .cvr { position: relative; left: auto !important; top: auto !important; width: 118%; box-shadow: 6px 8px 0 color-mix(in srgb, var(--color-fg) 16%, transparent); transition: transform .25s; }
+.mg .collage .cvr:nth-child(1) { z-index: 9 !important; }
+.mg .collage .cvr:nth-child(2) { z-index: 8 !important; margin-top: 22px; }
+.mg .collage .cvr:nth-child(3) { z-index: 7 !important; }
+.mg .collage .cvr:nth-child(4) { z-index: 6 !important; margin-top: -20%; margin-left: 8%; }
+.mg .collage .cvr:nth-child(5) { z-index: 5 !important; margin-top: -8%; margin-left: 8%; }
+.mg .collage .cvr:nth-child(6) { z-index: 4 !important; margin-top: -20%; margin-left: 8%; }
+.mg .collage .cvr:hover { z-index: 12 !important; }
+.mg .sticker { position: absolute; width: 104px; height: 104px; border-radius: 50%; background: var(--red); color: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); z-index: 10; right: 0; bottom: -6px; text-align: center; line-height: 1.1; box-shadow: 4px 5px 0 color-mix(in srgb, var(--color-fg) 16%, transparent); }
+.mg .cvr .cg, .mg .cvr .ca { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mg .sticker b { font-family: var(--serif); font-size: 40px; font-weight: 400; font-style: italic; line-height: 1; }
+.mg .sticker span { font-size: 10px; letter-spacing: .14em; font-weight: 700; }
+
+/* typographic book cover */
+.mg .cvr { aspect-ratio: 2 / 3; background: var(--c); color: var(--cream); border-radius: 2px 5px 5px 2px; padding: 15% 13% 14%; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; box-shadow: inset 5px 0 0 rgba(0,0,0,.14); }
+.mg .cvr::before { content: ""; position: absolute; inset: 6%; border: 1px solid rgba(251,244,230,.45); pointer-events: none; }
+.mg .cvr .ct { font-family: var(--mincho); font-weight: 700; font-size: var(--fs, 15px); line-height: 1.3; letter-spacing: .02em; position: relative; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.mg .cvr .ca { font-size: 10px; letter-spacing: .08em; opacity: .85; position: relative; }
+.mg .cvr .cg { font-size: 9px; letter-spacing: .24em; font-family: var(--serif); font-style: italic; opacity: .75; position: relative; text-transform: uppercase; }
+.mg .cvr .bst { position: absolute; right: 7%; top: 5%; background: var(--cream); color: var(--red); font-size: 8.5px; font-weight: 800; letter-spacing: .06em; padding: 3px 5px; border-radius: 2px; z-index: 2; }
+.mg .cvr.v .ct { writing-mode: vertical-rl; align-self: flex-end; max-height: 74%; -webkit-line-clamp: unset; display: block; }
+
+.mg .cvr.has-ill { justify-content: flex-start; gap: 6%; }
+.mg .cvr.has-ill .ill { width: 62%; aspect-ratio: 1; align-self: center; margin-top: 6%; color: var(--cream); opacity: .93; position: relative; flex: none; }
+.mg .cvr.has-ill .ct { -webkit-line-clamp: 3; text-align: center; }
+.mg .cvr.has-ill .ca { margin-top: auto; text-align: center; }
+.mg .cvr.has-ill .cg { text-align: left; }
+
+/* ---------- CONTENTS ---------- */
+.mg .toc { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 4vw, 48px); border-top: 2px solid var(--ink); padding-top: 14px; }
+@media (max-width: 640px) { .mg .toc { grid-template-columns: 1fr; } }
+.mg .toc h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(44px, 6vw, 68px); line-height: .9; margin: 0; white-space: nowrap; padding-right: 8px; }
+.mg .toc ol { list-style: none; margin: 0; padding: 0; }
+.mg .toc li { border-bottom: 1px solid var(--rule); }
+.mg .toc button { all: unset; cursor: pointer; display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 12px; align-items: baseline; width: 100%; padding: 12px 0; }
+.mg .toc button:hover .tt { color: var(--red); }
+.mg .toc .pn { font-family: var(--serif); font-size: 26px; font-style: italic; }
+.mg .toc .tt { font-family: var(--mincho); font-size: clamp(15px, 2vw, 18px); font-weight: 600; transition: color .2s; }
+.mg .toc .te { font-size: 10px; letter-spacing: .2em; color: var(--ink2); text-transform: uppercase; }
+
+/* ---------- FEATURE HEADER ---------- */
+.mg .feat { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 12px; }
+.mg .fh { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: end; border-bottom: 1px solid var(--ink); padding-bottom: 14px; }
+.mg .fh .fno { font-family: var(--serif); font-style: italic; font-size: clamp(64px, 11vw, 120px); line-height: .78; grid-row: span 2; color: var(--red); }
+.mg .fh .fk { font-size: 11px; letter-spacing: .3em; font-weight: 700; text-transform: uppercase; }
+.mg .fh h2 { font-family: var(--mincho); font-weight: 700; font-size: clamp(24px, 4vw, 40px); line-height: 1.25; margin: 0; letter-spacing: .02em; }
+.mg .lead { font-family: var(--mincho); font-size: clamp(14px, 1.7vw, 16px); line-height: 2; max-width: 46em; }
+
+/* ---------- INSIGHTS ---------- */
+.mg .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.mg .ic { padding: 24px 22px 26px; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mg .ic.hero { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 40px; background: var(--paper2); border-right: 0; padding: clamp(22px, 4vw, 40px); }
+@media (max-width: 640px) { .mg .ic.hero { grid-template-columns: 1fr; } }
+.mg .ic .ik { display: flex; gap: 10px; align-items: baseline; }
+.mg .ic .ik .no { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--red); }
+.mg .ic h3 { font-family: var(--mincho); font-weight: 700; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.45; margin: 0; }
+.mg .ic.hero h3 { font-size: clamp(24px, 3.6vw, 36px); line-height: 1.35; }
+.mg .ic .stat { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.mg .ic .stat .v { font-family: var(--serif); font-style: italic; font-size: clamp(54px, 7vw, 76px); line-height: .9; color: var(--ink); }
+.mg .ic.hero .stat .v { font-size: clamp(96px, 15vw, 168px); color: var(--red); }
+.mg .ic .stat .u { font-family: var(--serif); font-size: 22px; }
+.mg .ic .stat .sl { flex-basis: 100%; font-size: 11.5px; color: var(--ink2); letter-spacing: .04em; }
+.mg .ic .bd { font-family: var(--mincho); font-size: 14px; line-height: 1.95; }
+.mg .ic .bk { font-size: 11px; color: var(--ink2); border-top: 1px dotted var(--rule); padding-top: 8px; line-height: 1.6; }
+.mg .ic .bk::before { content: "BOOKS — "; letter-spacing: .18em; font-weight: 700; color: var(--ink); }
+.mg .ic.next { background: var(--ink); color: var(--paper); grid-column: 1 / -1; border: 0; }
+.mg .ic.next .bd, .mg .ic.next h3 { color: var(--paper); }
+.mg .ic.next .bk { color: color-mix(in srgb, var(--paper) 70%, transparent); border-color: color-mix(in srgb, var(--paper) 30%, transparent); }
+.mg .ic.next .bk::before { color: var(--paper); }
+.mg .ic.next .stat { display: none; }
+.mg .ic.next .no { color: #ff8a6b; }
+
+.mg .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 200px)); gap: clamp(18px, 3vw, 36px); padding: 14px 4px 6px; }
+.mg .pick { display: flex; flex-direction: column; gap: 12px; }
+.mg .pickcv { box-shadow: 8px 10px 0 rgba(0,0,0,.35), inset 5px 0 0 rgba(0,0,0,.14); }
+.mg .pickcv .ill { color: var(--cream); opacity: .92; width: 58%; align-self: center; aspect-ratio: 1; position: relative; }
+.mg .pickcv .ct { --fs: 15px; text-align: center; }
+.mg .pickcv .ca { text-align: center; }
+.mg .pcap { display: flex; gap: 8px; align-items: baseline; }
+.mg .pcap .pn { font-family: var(--serif); font-style: italic; font-size: 20px; color: #ff8a6b; }
+.mg .pcap .pw { font-family: var(--mincho); font-size: 13px; line-height: 1.5; }
+
+/* ---------- DATA PAGES ---------- */
+.mg .kstrip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.mg .ks { padding: 18px 16px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+.mg .ks:last-child { border-right: 0; }
+.mg .ks .v { font-family: var(--serif); font-style: italic; font-size: clamp(48px, 7vw, 72px); line-height: .9; }
+.mg .ks .v small { font-family: var(--mincho); font-style: normal; font-size: 15px; margin-left: 4px; }
+.mg .ks .k { font-size: 11px; letter-spacing: .2em; font-weight: 700; }
+.mg .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(24px, 4vw, 48px); }
+.mg .blk { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mg .blk h3 { font-family: var(--mincho); font-size: 19px; font-weight: 700; margin: 0; display: flex; gap: 10px; align-items: baseline; }
+.mg .blk h3 .e { font-family: var(--sans); font-size: 10px; letter-spacing: .24em; color: var(--red); font-weight: 700; text-transform: uppercase; }
+.mg .cap { font-size: 12px; color: var(--ink2); line-height: 1.7; }
+.mg .box { position: relative; min-height: 240px; }
+.mg svg text { font-family: var(--sans); fill: var(--ink); }
+.mg .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: var(--ink2); }
+.mg .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.mg .pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); border: 1px solid var(--ink); }
+.mg .pipe > div { padding: 16px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; gap: 4px; position: relative; }
+.mg .pipe > div:last-child { border-right: 0; background: var(--ink); color: var(--paper); }
+.mg .pipe .n { font-family: var(--serif); font-style: italic; font-size: 44px; line-height: .9; }
+.mg .pipe .s { font-family: var(--mincho); font-size: 14px; font-weight: 600; }
+.mg .pipe .e { font-size: 9.5px; letter-spacing: .22em; opacity: .7; text-transform: uppercase; }
+.mg .waffle { display: grid; grid-template-columns: repeat(auto-fill, minmax(18px, 1fr)); gap: 4px; }
+.mg .waffle span { aspect-ratio: 1 / 2.6; border-radius: 1px 3px 3px 1px; display: block; box-shadow: inset 2px 0 0 rgba(0,0,0,.15); }
+.mg .waffle span:hover { outline: 2px solid var(--red); }
+.mg .rank { display: flex; flex-direction: column; }
+.mg .rank .row { display: grid; grid-template-columns: 2.4rem auto 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.mg .rank .pos { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1; }
+.mg .rank .row:first-child .pos { color: var(--red); }
+.mg .rank .nm { font-family: var(--mincho); font-weight: 700; font-size: 16px; }
+.mg .rank .lead-dots { border-bottom: 1px dotted var(--ink2); transform: translateY(-4px); }
+.mg .rank .cnt { font-family: var(--serif); font-size: 18px; white-space: nowrap; }
+.mg .rank .cnt b { color: var(--red); font-weight: 400; font-size: 13px; margin-left: 6px; font-family: var(--sans); }
+.mg .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr)); gap: clamp(14px, 2.4vw, 26px) clamp(12px, 2vw, 22px); }
+.mg .gitem { display: flex; flex-direction: column; gap: 8px; }
+.mg .gitem .m { font-size: 10px; letter-spacing: .18em; color: var(--ink2); font-weight: 600; }
+.mg .gitem .gt { font-family: var(--mincho); font-size: 13px; font-weight: 700; line-height: 1.45; }
+.mg .gitem .ga { font-size: 11px; color: var(--ink2); }
+.mg .gitem .cvr { transition: transform .25s; }
+.mg .gitem:hover .cvr { transform: translateY(-4px) rotate(-1deg); }
+.mg .colophon { border-top: 2px solid var(--ink); padding-top: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--ink2); letter-spacing: .08em; }
+.mg .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); color: var(--color-fg); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); max-width: 15rem; opacity: 0; z-index: 20; line-height: 1.5; }
+.mg .tip .t1 { color: var(--cds-text-secondary); }
+.mg .err { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: inherit; height: 100%; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mg .err::before { content: ""; width: .375rem; height: .375rem; border-radius: 50%; background: var(--color-bad); }
+.mg [data-dash-source-state=empty] { color: transparent; }
+.mg [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+@media (prefers-reduced-motion: no-preference) {
+  .mg .pop { animation: mgpop var(--cds-dur-slow) var(--cds-ease-out) both; }
+  @keyframes mgpop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+}
+
+.mg .palbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 6px; margin-bottom: 4px; }
+.mg .palbar .pl { font-size: 10px; letter-spacing: .24em; font-weight: 700; margin-right: 4px; }
+.mg .palbar button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px 6px 8px; border-radius: 999px; border: 1px solid var(--rule); font-size: 12px; background: color-mix(in srgb, var(--color-bg) 40%, transparent); }
+.mg .palbar button[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; font-weight: 700; }
+.mg .palbar .sw { display: inline-flex; }
+.mg .palbar .sw i { width: 11px; height: 11px; border-radius: 50%; margin-left: -3px; border: 1px solid rgba(0,0,0,.12); }
+.mg .palbar .sw i:first-child { margin-left: 0; }
+
+.mg .icol { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mg .icol-r { gap: 14px; justify-content: center; }
+.mg .hrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; }
+.mg .ibadge { width: 78px; height: 78px; flex: none; color: var(--cream); padding: 15px; background-color: var(--ic); background-image: radial-gradient(rgba(255,255,255,.16) 1.2px, transparent 1.3px); background-size: 8px 8px; transform: rotate(-4deg); box-shadow: none; }
+.mg .ibadge.big { width: clamp(96px, 14vw, 136px); height: clamp(96px, 14vw, 136px); padding: 20px; }
+.mg .shp-circle { border-radius: 50%; }
+.mg .shp-octagon { clip-path: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%); transform: none; }
+.mg .shp-hexagon { clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%); transform: none; }
+.mg .shp-arch { border-radius: 50% 50% 6px 6px / 46% 46% 6px 6px; transform: rotate(3deg); }
+.mg .shp-squircle { border-radius: 30%; transform: rotate(6deg); }
+.mg .mv { display: flex; flex-direction: column; gap: 8px; padding: 12px 0 4px; border-top: 1px dotted var(--rule); font-size: 11.5px; color: var(--ink2); }
+.mg .mv .hi { color: var(--red); }
+.mg .mvbar { display: flex; gap: 3px; height: 16px; border-radius: 3px; overflow: hidden; }
+.mg .mvbar i { background: var(--ink); opacity: .22; min-width: 4px; }
+.mg .mvbar i.hi { background: var(--red); opacity: 1; }
+.mg .mv-stack .mvbar i { opacity: 1; }
+.mg .mv-stack .mvbar i:not(.hi) { background: var(--ink); }
+.mg .mvleg { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.mg .mvleg > span { display: inline-flex; align-items: baseline; gap: 5px; }
+.mg .mvn { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--ink); }
+.mg .mvn.hi { color: var(--red); }
+.mg .mvrow { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 3em; gap: 8px; align-items: center; }
+.mg .mvtrack { height: 10px; background: color-mix(in srgb, var(--color-fg) 10%, transparent); border-radius: 5px; overflow: hidden; }
+.mg .mvtrack i { display: block; height: 100%; background: var(--ink); opacity: .45; border-radius: 5px; }
+.mg .mvtrack i.hi { background: var(--red); opacity: 1; }
+.mg .mvrow .mvn { text-align: right; }
+.mg .mvdots { display: flex; flex-wrap: wrap; gap: 6px; }
+.mg .mvdots i { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--ink); opacity: .55; }
+.mg .mvdots i.on { background: var(--red); border-color: var(--red); opacity: 1; }
+.mg .mv-books .mvdots { gap: 4px; }
+.mg .mv-books .mvdots i { width: 12px; height: 32px; border-radius: 1px 3px 3px 1px; }
+.mg .mvk { font-size: 10px; }
+.mg .mvcols { display: flex; align-items: flex-end; gap: 6px; height: 92px; }
+.mg .mvcol { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; min-width: 0; }
+.mg .mvbox { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.mg .mvbox i { width: min(100%, 22px); background: var(--ink); opacity: .3; border-radius: 3px 3px 0 0; }
+.mg .mvcol.hi .mvbox i { background: var(--red); opacity: 1; }
+.mg .mvv { font-family: var(--serif); font-style: italic; font-size: 12.5px; color: var(--ink); }
+.mg .mvcol.hi .mvv { color: var(--red); font-size: 14px; }
+.mg .mvx { font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.mg .mvcap { font-size: 10.5px; }
+.mg .mv-chips { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+.mg .mvchip { display: inline-flex; align-items: baseline; gap: 6px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 4px 14px 4px 8px; }
+.mg .mvw { font-family: var(--mincho); font-weight: 700; font-size: 18px; color: var(--ink); }
+
+/* ===== Casa-style editorial overrides ===== */
+.mg { --paper: color-mix(in srgb, var(--color-bg) 93%, var(--tint)); --paper2: color-mix(in srgb, var(--color-bg) 84%, var(--tint)); --gothic: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", var(--font-anthropic-sans), sans-serif; font-family: var(--sans); }
+.mg .wrap { gap: clamp(64px, 10vw, 128px); }
+.mg .topline { border-top: 1px solid var(--ink); font-weight: 500; }
+.mg .mast { font-family: var(--gothic); font-weight: 900; letter-spacing: -.055em; text-transform: uppercase; font-size: clamp(54px, 13.5vw, 164px); line-height: .86; }
+.mg .mast em { font-style: normal; }
+.mg .mast .iss { font-weight: 500; letter-spacing: .14em; }
+.mg .bigline, .mg .cl .t, .mg .fh h2, .mg .ic h3, .mg .toc .tt, .mg .blk h3, .mg .rank .nm, .mg .gitem .gt, .mg .pipe .s { font-family: var(--mincho); font-weight: 700; letter-spacing: .01em; }
+.mg .bigline { font-size: clamp(26px, 4vw, 42px); line-height: 1.3; }
+.mg .bigline .n77 { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--red); }
+.mg .cl { border-top-width: 1px; }
+.mg .fh { border-bottom: 1px solid var(--ink); }
+
+.mg .fh .fk { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.mg .fh .fk::before { content: ""; width: 9px; height: 9px; background: var(--red); display: inline-block; }
+.mg .fh h2 { font-size: clamp(30px, 5.2vw, 56px); line-height: 1.3; letter-spacing: .01em; font-weight: 700; }
+.mg .toc { border-top: 1px solid var(--ink); }
+.mg .toc h2 { font-family: var(--gothic); font-style: normal; font-weight: 900; text-transform: uppercase; letter-spacing: -.05em; font-size: clamp(40px, 5.6vw, 64px); }
+.mg .toc .pn { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 26px; }
+.mg .lead, .mg .ic .bd { font-family: var(--mincho); font-weight: 400; letter-spacing: .02em; }
+.mg .lead { font-size: clamp(14px, 1.6vw, 16px); line-height: 2.1; color: var(--ink2); }
+.mg .ins { border-top: 1px solid var(--ink); }
+.mg .ic { padding: 30px 26px 32px; }
+.mg .ic .ik .no { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 22px; color: var(--red); }
+.mg .ic h3 { font-size: clamp(18px, 2.1vw, 21px); line-height: 1.5; }
+.mg .ic.hero h3 { font-size: clamp(26px, 3.8vw, 40px); font-weight: 700; letter-spacing: .01em; line-height: 1.35; }
+.mg .ic .stat .v, .mg .ks .v, .mg .pipe .n, .mg .rank .pos, .mg .mvn, .mg .mvv { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.mg .ic .stat .v { font-size: clamp(56px, 7vw, 80px); }
+.mg .ic.hero .stat .v { color: var(--red); font-size: clamp(100px, 15vw, 172px); }
+.mg .ic .stat .u { font-family: var(--serif); font-size: 22px; }
+.mg .ic .bk::before { letter-spacing: .2em; }
+.mg .ks .v small { font-family: var(--mincho); }
+.mg .kstrip { border-top: 1px solid var(--ink); }
+.mg .sticker b { font-family: var(--serif); font-style: italic; font-weight: 400; }
+.mg .ibadge { transform: none; }
+
+/* ===== jump-rate: bigger bigs, smaller smalls ===== */
+.mg .lbl, .mg .fh .fk, .mg .ks .k, .mg .cl .k, .mg .blk h3 .e, .mg .toc .te { font-size: 10px; letter-spacing: .34em; }
+.mg .mast { font-size: clamp(64px, 17vw, 212px); }
+.mg .mast .iss { font-size: clamp(10px, 1.1vw, 12px); }
+.mg .bigline { font-size: clamp(30px, 5.2vw, 54px); line-height: 1.25; }
+.mg .bigline .n77 { font-size: 2.1em; }
+.mg .cl .t { font-size: clamp(14px, 1.6vw, 16px); }
+.mg .toc h2 { font-size: clamp(56px, 8.4vw, 100px); }
+.mg .toc .pn { font-size: clamp(30px, 3.4vw, 40px); }
+.mg .toc .tt { font-size: clamp(15px, 1.8vw, 18px); }
+.mg .fh .fno { font-size: clamp(110px, 17vw, 200px); line-height: .74; }
+.mg .fh h2 { font-size: clamp(32px, 6vw, 72px); line-height: 1.22; }
+.mg .lead { font-size: clamp(13px, 1.4vw, 14.5px); }
+.mg .ic h3 { font-size: clamp(17px, 1.9vw, 19px); }
+.mg .ic.hero h3 { font-size: clamp(30px, 4.8vw, 54px); line-height: 1.28; }
+.mg .ic .stat .v { font-size: clamp(68px, 9vw, 104px); line-height: .85; }
+.mg .ic.hero .stat .v { font-size: clamp(140px, 22vw, 260px); line-height: .8; }
+.mg .ic .stat .sl { font-size: 10.5px; }
+.mg .ic .bd { font-size: 13px; line-height: 2; }
+.mg .ic.hero .bd { font-size: 14.5px; }
+.mg .ic .bk { font-size: 10.5px; }
+.mg .ks .v { font-size: clamp(68px, 11vw, 124px); line-height: .85; }
+.mg .blk h3 { font-size: clamp(19px, 2.3vw, 24px); }
+.mg .cap { font-size: 11px; }
+.mg .rank .row:first-child .pos { font-size: 44px; }
+.mg .rank .row:first-child .nm { font-size: 20px; }
+.mg .pipe > div:last-child .n { font-size: 64px; }
+.mg .sticker { width: 120px; height: 120px; }
+.mg .sticker b { font-size: 50px; }
+
+/* ===== icon + number lockup ===== */
+.mg .hrow { grid-template-columns: 1fr; }
+.mg .srow { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 0; margin-top: 4px; }
+.mg .srow .ibadge { width: 92px; height: 92px; padding: 18px; position: relative; z-index: 0; }
+.mg .srow.big .ibadge { width: clamp(120px, 16vw, 168px); height: clamp(120px, 16vw, 168px); padding: 26px; }
+.mg .srow .stat { position: relative; z-index: 1; margin-left: -22px; padding-bottom: 2px; display: flex; flex-direction: column; gap: 6px; }
+.mg .srow.big .stat { margin-left: -34px; }
+.mg .snum { display: flex; align-items: baseline; gap: 4px; }
+.mg .srow .stat .sl { flex-basis: auto; border-left: 2px solid var(--red); margin-left: 30px; padding-left: 8px; line-height: 1.5; }
+.mg .srow.big .stat .sl { margin-left: 44px; }
+.mg .srow { align-items: center; }
+.mg .srow .stat { margin-left: -16px; }
+.mg .srow.big .stat { margin-left: -26px; }
+.mg .snum .v { line-height: .9; }
+.mg .mvrow { grid-template-columns: 7.5em minmax(0, 1fr) 3.2em; }
+
+/* ===== natural Japanese line breaks ===== */
+.mg .ph { display: inline-block; }
+.mg h1, .mg h2, .mg h3, .mg .bigline, .mg .cl .t, .mg .gt, .mg .tt, .mg .pw { word-break: auto-phrase; text-wrap: pretty; }
+.mg .lead, .mg .bd { text-wrap: pretty; }
+
+/* ===== feature 04 infographic ===== */
+.mg #f4 .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+.mg .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; align-items: end; border-bottom: 2px solid var(--ink); margin-top: 10px; }
+.mg .pcol { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px 14px; text-align: center; }
+.mg .pcol.p1 { order: 2; } .mg .pcol.p2 { order: 1; } .mg .pcol.p3 { order: 3; }
+.mg .shelf2 { display: flex; align-items: flex-end; justify-content: center; gap: 3px; border-bottom: 4px solid color-mix(in srgb, var(--color-fg) 70%, transparent); padding: 0 6px; margin-bottom: 10px; min-height: 30px; }
+.mg .shelf2.big { gap: 4px; padding: 0 10px; }
+.mg .sp { display: block; width: 12px; border-radius: 2px 2px 0 0; background: var(--ink); position: relative; overflow: hidden; box-shadow: inset 2px 0 0 rgba(255,255,255,.18); }
+.mg .shelf2.big .sp { width: 24px; }
+.mg .sp.r2 { opacity: .42; } .mg .sp.r1 { opacity: .2; }
+.mg .sp span { display: none; }
+.mg .shelf2.big .sp span { display: block; writing-mode: vertical-rl; font-family: var(--mincho); font-size: 10px; line-height: 1; color: var(--paper); padding: 6px 0 0; height: 100%; overflow: hidden; white-space: nowrap; text-align: start; margin: 0 auto; }
+.mg .prk { font-family: var(--serif); font-style: italic; font-size: clamp(44px, 6vw, 72px); line-height: .9; }
+.mg .pcol.p1 .prk { color: var(--red); font-size: clamp(60px, 8vw, 96px); }
+.mg .pnm { font-family: var(--mincho); font-weight: 700; font-size: clamp(15px, 1.8vw, 19px); }
+.mg .pct { font-family: var(--serif); font-size: 15px; display: inline-flex; gap: 8px; align-items: baseline; }
+.mg .pct b, .mg .rct b { font-weight: 400; font-style: italic; font-size: 1.5em; }
+.mg .pct em, .mg .rct em { font-style: normal; color: var(--red); font-family: var(--sans); font-size: 12px; font-weight: 700; }
+.mg .restgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 0; border-left: 1px solid var(--rule); margin-top: 18px; }
+.mg .rcard { padding: 12px 12px 10px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+.mg .rtop { display: flex; align-items: baseline; gap: 8px; }
+.mg .rrk { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--ink2); }
+.mg .rnm { font-family: var(--mincho); font-weight: 700; font-size: 14px; }
+.mg .rbot { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.mg .rbot .shelf2 { margin: 0; padding: 0 2px; border-bottom-width: 2px; justify-content: flex-start; }
+.mg .rct { font-family: var(--serif); font-size: 13px; display: inline-flex; gap: 6px; align-items: baseline; }
+.mg .ladder { display: flex; flex-direction: column; gap: 0; border-top: 2px solid var(--ink); margin-top: 6px; }
+.mg .lrow { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 14px; align-items: end; padding: 14px 0 12px; border-bottom: 1px solid var(--rule); }
+.mg .llab { display: flex; flex-direction: column; gap: 2px; }
+.mg .lname { font-size: 11px; letter-spacing: .14em; font-weight: 700; }
+.mg .lnum { display: flex; align-items: baseline; gap: 6px; }
+.mg .lnum b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(40px, 5vw, 56px); line-height: .9; }
+.mg .lnum small { font-size: 11px; color: var(--ink2); }
+.mg .lrow.lr4 .lname, .mg .lrow.lr4 .lnum b { color: var(--red); }
+.mg .lrow.lr4 .lnum b { font-size: clamp(52px, 6.4vw, 72px); }
+.mg .lbooks { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 3px; border-bottom: 3px solid color-mix(in srgb, var(--color-fg) 70%, transparent); padding-bottom: 0; min-height: 30px; }
+.mg .lbooks i { display: block; width: 9px; border-radius: 2px 2px 0 0; box-shadow: inset 2px 0 0 rgba(255,255,255,.18); cursor: default; }
+.mg .lbooks i:hover { outline: 2px solid var(--red); outline-offset: 1px; }
+
+/* ===== authors: go big ===== */
+.mg #f4 .two { grid-template-columns: 1fr; gap: clamp(48px, 7vw, 88px); }
+.mg #f4 .blk:first-child h3 { font-size: clamp(26px, 3.6vw, 40px); }
+.mg .podium { margin-top: 24px; gap: clamp(8px, 2vw, 32px); border-bottom-width: 3px; }
+.mg .shelf2.big { gap: clamp(4px, .6vw, 8px); padding: 0 clamp(8px, 1.4vw, 18px); border-bottom-width: 8px; margin-bottom: 18px; }
+.mg .shelf2.big .sp { width: clamp(26px, 3.6vw, 46px); border-radius: 3px 3px 0 0; box-shadow: inset 4px 0 0 rgba(255,255,255,.18), inset -2px 0 0 rgba(0,0,0,.15); }
+.mg .shelf2.big .sp span { font-size: clamp(11px, 1.3vw, 15px); padding-top: 10px; }
+.mg .prk { font-size: clamp(64px, 10vw, 140px); }
+.mg .pcol.p1 .prk { font-size: clamp(88px, 14vw, 200px); }
+.mg .pnm { font-size: clamp(18px, 2.6vw, 30px); }
+.mg .pcol.p1 .pnm { font-size: clamp(22px, 3.2vw, 38px); }
+.mg .pct { font-size: clamp(16px, 2vw, 22px); }
+.mg .pct em { font-size: clamp(13px, 1.4vw, 16px); }
+.mg .pcol { padding-bottom: 22px; }
+.mg .restgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); margin-top: 28px; }
+.mg .rnm { font-size: 16px; }
+.mg .rrk { font-size: 24px; }
+@media (max-width: 560px) { .mg .shelf2.big .sp span { display: none; } }
+
+/* ===== wide feature cards ===== */
+@media (min-width: 900px) {
+  .mg .ic.wide { grid-column: span 2; background: color-mix(in srgb, var(--paper2) 60%, transparent); }
+  .mg .ic.wide .icol { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 36px; row-gap: 14px; align-content: start; }
+  .mg .ic.wide .ik, .mg .ic.wide .hrow { grid-column: 1 / -1; }
+  .mg .ic.wide .srow { grid-column: 1; grid-row: 3; }
+  .mg .ic.wide .mv { grid-column: 1; grid-row: 4; }
+  .mg .ic.wide .bd { grid-column: 2; grid-row: 3 / span 2; align-self: center; }
+  .mg .ic.wide .bk { grid-column: 1 / -1; }
+}
+.mg .ic.wide h3 { font-size: clamp(22px, 3vw, 34px); line-height: 1.35; }
+.mg .ic.wide .stat .v { font-size: clamp(90px, 12vw, 150px); color: var(--red); }
+.mg .ic.wide .srow .ibadge { width: 116px; height: 116px; padding: 22px; }
+.mg .ic.wide .bd { font-size: 14.5px; }
+
+/* ===== align rows across cards (subgrid) ===== */
+@supports (grid-template-rows: subgrid) {
+  .mg .ins > .ic { grid-row: span 6; }
+  .mg .ins > .ic:not(.hero):not(.wide):not(.next) { display: grid; grid-template-rows: subgrid; row-gap: 14px; align-content: start; }
+  .mg .ins > .ic:not(.hero):not(.wide):not(.next) > .icol { display: contents; }
+  .mg .ins > .ic:not(.hero):not(.wide):not(.next) > .icol > * { align-self: start; min-width: 0; }
+  .mg .ins > .ic:not(.hero):not(.wide):not(.next) .bk { align-self: end; }
+}
+.mg .ins .mv { margin: 0; }
+.mg .ins .mv-bars .mvcols { height: 96px; }
+
+/* ===== hero card fit ===== */
+.mg .ic.hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px); }
+.mg .ic.hero .icol { min-width: 0; overflow: hidden; }
+.mg .ic.hero h3 { font-size: clamp(26px, 3.6vw, 44px); }
+.mg .ic.hero .stat .v { font-size: clamp(100px, 12.5vw, 176px); }
+.mg .ic.hero .srow .ibadge { width: clamp(96px, 11vw, 140px); height: clamp(96px, 11vw, 140px); padding: 22px; }
+.mg .ic.hero .icol-r { overflow: visible; }
+
+/* ===== complementary mini-viz ===== */
+.mg .mvtitles { display: flex; flex-wrap: wrap; gap: 6px; }
+.mg .mvt { display: inline-flex; align-items: baseline; gap: 6px; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 11.5px; color: var(--ink); background: color-mix(in srgb, var(--color-bg) 50%, transparent); }
+.mg .mvt b { font-size: 9.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 6px; border-radius: 999px; background: color-mix(in srgb, var(--color-fg) 12%, transparent); }
+.mg .mvt.hi { border-color: var(--red); }
+.mg .mvt.hi b { background: var(--red); color: var(--paper); }
+.mg .mvrow2 { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 8px; align-items: center; }
+.mg .mvbar2 { height: 24px; }
+.mg .mvbar2 i { position: relative; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+.mg .mvbar2 i em { font-style: normal; font-size: 10px; color: var(--paper); font-weight: 700; opacity: 1; white-space: nowrap; overflow: hidden; }
+.mg .mvbar2 i:not(.hi) em { color: var(--ink); }
+.mg .mvsw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); margin-right: 2px; }
+.mg .mvsw.hi { background: var(--red); }
+
+/* ===== KPI tiles ===== */
+.mg .kstrip.kfx { border: 0; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.mg .kfx .ks { position: relative; overflow: hidden; border: 0; border-radius: 6px; padding: 20px 20px 18px; color: #fbf4e6; min-height: 230px; gap: 8px; }
+.mg .kfx .ks .k { color: #fbf4e6; opacity: .9; }
+.mg .kfx .ks .v { color: #fbf4e6; position: relative; z-index: 1; }
+.mg .kfx .ks .v small { color: #fbf4e6; }
+.mg .kfx .k1 { background: var(--p0, #3f5a8c); }
+.mg .kfx .k2 { background: var(--red, #c8462f); }
+.mg .kfx .k3 { background: var(--p3, #56786f); }
+.mg .kfx .k4 { background: var(--p6, #9c6466); }
+.mg .kfx .ks::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.12) 1.2px, transparent 1.3px); background-size: 9px 9px; pointer-events: none; }
+.mg .kic { position: absolute; right: -10px; top: -6px; width: 112px; height: 112px; color: #fbf4e6; opacity: .16; transform: rotate(-8deg); }
+.mg .kic svg { width: 100%; height: 100%; }
+.mg .kviz { margin-top: auto; position: relative; z-index: 1; }
+.mg .kdots { display: flex; flex-wrap: wrap; gap: 3px; }
+.mg .kdots i { width: 7px; height: 12px; border-radius: 1px 2px 2px 1px; background: #fbf4e6; opacity: .85; }
+.mg .kd-best i { width: 11px; height: 11px; border-radius: 50%; }
+.mg .kd-authors i { width: 8px; height: 8px; border-radius: 50%; opacity: .7; }
+.mg .kbars { display: flex; align-items: flex-end; gap: 4px; height: 46px; }
+.mg .kbars i { flex: 1; background: #fbf4e6; opacity: .85; border-radius: 2px 2px 0 0; min-height: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .mg .kdots i { animation: kpop .4s var(--cds-ease-out) both; }
+  @keyframes kpop { from { opacity: 0; transform: scale(.3); } }
+}
+
+.mg .gnhead { display: flex; align-items: baseline; gap: 14px; margin-top: 12px; }
+.mg .gnt { font-family: var(--mincho); font-weight: 700; font-size: clamp(18px, 2.2vw, 24px); }
+.mg .ins.gn { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+
+/* ===== smartphone ===== */
+.mg { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 640px) {
+  .mg .ic.hero, .mg .ic.wide .icol { grid-template-columns: 1fr; }
+  .mg .ic { padding: 24px 16px 26px; border-right: 0; }
+  .mg .fh { grid-template-columns: 1fr; gap: 4px; }
+  .mg .fh .fno { grid-row: auto; font-size: 76px; line-height: .8; }
+  .mg .fh h2 { font-size: 30px; }
+  .mg .toc .te { display: none; }
+  .mg .toc button { grid-template-columns: 2.8rem 1fr; }
+}
+@media (max-width: 560px) {
+  .mg { padding: 14px 16px 40px; }
+  .mg .wrap { gap: 64px; }
+  .mg .palbar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .mg .palbar button { flex: none; }
+  .mg .topline { font-size: 9px; letter-spacing: .2em; }
+  .mg .mast { font-size: 19vw; }
+  .mg .mast .iss { font-size: 9px; padding-bottom: .6em; }
+  .mg .bigline { font-size: 28px; }
+  .mg .collage { min-height: 0; padding: 4px 10% 70px 2px; }
+  .mg .collage .cvr { --fs: 12px !important; }
+  .mg .sticker { width: 86px; height: 86px; }
+  .mg .sticker b { font-size: 34px; }
+  .mg .sticker span { font-size: 8px; }
+  .mg .toc h2 { font-size: 52px; }
+  .mg .ic.hero h3, .mg .ic.wide h3 { font-size: 26px; }
+  .mg .ic.hero .stat .v, .mg .ic.wide .stat .v { font-size: 104px; }
+  .mg .ic .stat .v { font-size: 72px; }
+  .mg .srow.big .ibadge, .mg .ic.wide .srow .ibadge { width: 96px; height: 96px; padding: 18px; }
+  .mg .srow .ibadge { width: 78px; height: 78px; padding: 15px; }
+  .mg .kstrip.kfx { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mg .kfx .ks { min-height: 170px; padding: 14px 14px 12px; }
+  .mg .kfx .ks .v { font-size: 54px; }
+  .mg .kic { width: 74px; height: 74px; }
+  .mg .kdots i { width: 5px; height: 9px; }
+  .mg .kd-best i { width: 8px; height: 8px; }
+  .mg .kd-authors i { width: 6px; height: 6px; }
+  .mg .podium { gap: 4px; }
+  .mg .pcol { padding: 0 2px 14px; }
+  .mg .shelf2.big { gap: 3px; padding: 0 4px; border-bottom-width: 5px; margin-bottom: 10px; }
+  .mg .shelf2.big .sp { width: 14px; }
+  .mg .prk { font-size: 54px; }
+  .mg .pcol.p1 .prk { font-size: 76px; }
+  .mg .pnm { font-size: 14px; }
+  .mg .pcol.p1 .pnm { font-size: 16px; }
+  .mg .pct { font-size: 13px; }
+  .mg .restgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg .lrow { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 10px; }
+  .mg .lnum b, .mg .lrow.lr4 .lnum b { font-size: 40px; }
+  .mg .lbooks i { width: 7px; }
+  .mg .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mg .pickcv .ct { --fs: 11px; }
+  .mg .mvrow { grid-template-columns: 6.5em minmax(0, 1fr) 3em; }
+  .mg .colophon { flex-direction: column; gap: 4px; }
+}
+
+/* ===== line icons ===== */
+.mg .hic { display: inline-flex; flex: none; align-items: center; justify-content: center; border-radius: 50%; }
+.mg .fh .fk .hic-sec { width: 30px; height: 30px; padding: 6px; background: var(--red); color: var(--paper); margin-right: 2px; }
+.mg .fh .fk:has(.hic-sec)::before { display: none; }
+.mg .toc button { grid-template-columns: 3.2rem 30px 1fr auto; align-items: center; }
+.mg .hic-toc { width: 30px; height: 30px; padding: 6px; border: 1.5px solid var(--ink); color: var(--ink); transition: background .2s, color .2s; }
+.mg .toc button:hover .hic-toc { background: var(--red); border-color: var(--red); color: var(--paper); }
+.mg .hic-blk { width: 34px; height: 34px; padding: 7px; background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red); }
+.mg .blk h3, .mg .gnhead { align-items: center; }
+@media (max-width: 640px) { .mg .toc button { grid-template-columns: 2.8rem 28px 1fr; } .mg .hic-toc { width: 28px; height: 28px; padding: 5px; } }
+
+/* ===== line icons ===== */
+.mg .xi { display: inline-flex; flex: none; width: 1.05em; height: 1.05em; vertical-align: -0.16em; margin-right: .45em; color: var(--red); }
+.mg .xi svg { width: 100%; height: 100%; }
+.mg .gnt { display: inline-flex; align-items: center; gap: 8px; }
+.mg .legend .xi.gx { width: 15px; height: 15px; margin-right: 4px; vertical-align: -3px; }
+</style>
+
+<div class="mg">
+<div class="wrap">
+
+  <!-- COVER -->
+  <section class="cover" id="cover">
+    <div class="palbar" id="palbar"><span class="pl">COLOR</span></div>
+    <div class="topline lbl"><span>Sayaka's Reading Magazine</span><span class="red">Special Issue</span><span>2026 · Oct.</span></div>
+    <h1 class="mast"><span>Books<br>&amp; Me.</span><span class="iss">No. 2026<br>年間読書<br>特大号</span></h1>
+    <div class="cv-body">
+      <div class="lines">
+        <p class="bigline">今年、わたしが<br>読んだ <span class="n77 dash-skeleton" data-source="kpi" data-field="total">—</span> 冊。</p>
+        <div class="cl"><span class="k">第一特集</span><span class="t">わたしの「好み」と「クセ」、<br>データで丸裸にしました。</span></div>
+        <div class="cl"><span class="k">保存版</span><span class="t">Best!! に選んだ <span class="num dash-skeleton" data-source="kpi" data-field="best">—</span> 冊を一挙紹介</span></div>
+        <div class="cl"><span class="k">データで見る</span><span class="t">月ごと、ジャンルごと、作家ごと。<br>1年の読書を解剖。</span></div>
+      </div>
+      <div class="collage" id="collage" data-source="books kpi"></div>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="toc" id="contents">
+    <h2>Contents</h2>
+    <ol id="toc">
+      <li><button data-go="f1"><span class="pn">01</span><span class="tt"><span class="ph">わたしの好み、</span><span class="ph">分析しました</span></span><span class="te">Taste</span></button></li>
+      <li><button data-go="f1b"><span class="pn">01+</span><span class="tt"><span class="ph">本棚から見えた、</span><span class="ph">行動と思考のクセ</span></span><span class="te">Habits</span></button></li>
+      <li><button data-go="f2"><span class="pn">02</span><span class="tt"><span class="ph">数字で見る、</span><span class="ph">今年の読書</span></span><span class="te">Numbers</span></button></li>
+      <li><button data-go="f3"><span class="pn">03</span><span class="tt"><span class="ph">ジャンルと刺さり具合</span></span><span class="te">Genre</span></button></li>
+      <li><button data-go="f4"><span class="pn">04</span><span class="tt"><span class="ph">推し作家と、</span><span class="ph">全冊の評価</span></span><span class="te">Authors</span></button></li>
+      <li><button data-go="f5"><span class="pn">05</span><span class="tt">Best!! 表紙ギャラリー</span><span class="te">Gallery</span></button></li>
+    </ol>
+  </section>
+
+  <!-- FEATURE 1 -->
+  <section class="feat" id="f1">
+    <div class="fh"><span class="fno">01</span><span class="fk red">Taste Analysis</span><h2><span class="ph">自分でも</span><span class="ph">気づかなかった、</span><br><span class="ph">わたしの</span><span class="ph">「好み」の</span><span class="ph">正体。</span></h2></div>
+    <p class="lead">ジャンル、評価、読んだ月、作家。読書キロクを横断して眺めてみると、なんとなく選んでいたはずの本に、はっきりとしたクセが見えてきました。</p>
+    <div class="ins dash-skeleton" id="ins" data-source="insights"></div>
+  </section>
+
+
+  <!-- FEATURE 1b -->
+  <section class="feat" id="f1b">
+    <div class="fh"><span class="fno">01+</span><span class="fk red">Habits &amp; Mind</span><h2><span class="ph">本棚から</span><span class="ph">見えた、</span><br><span class="ph">わたしの</span><span class="ph">行動と</span><span class="ph">思考のクセ。</span></h2></div>
+    <p class="lead">何を読んだかではなく、「どう選び、どう読み、どう記録しているか」。登録した日、期待度、進み具合、読みたいリストの中身まで掘ってみると、本人も気づいていない行動パターンが浮かび上がってきました。</p>
+    <div class="ins dash-skeleton" id="hab" data-source="habits"></div>
+  </section>
+
+  <!-- FEATURE 2 -->
+  <section class="feat" id="f2">
+    <div class="fh"><span class="fno">02</span><span class="fk red">By the Numbers</span><h2><span class="ph">数字で見る、</span><span class="ph">今年の読書。</span></h2></div>
+    <div class="kstrip kfx">
+      <div class="ks k1"><span class="kic" data-ic="books"></span><span class="k">読了</span><span class="v"><span class="dash-skeleton" data-source="kpi" data-field="total">—</span><small>冊</small></span><div class="kviz" data-k="total" data-source="kpi"></div></div>
+      <div class="ks k2"><span class="kic" data-ic="heart"></span><span class="k">Best!!</span><span class="v"><span class="dash-skeleton" data-source="kpi" data-field="best">—</span><small>冊</small></span><div class="kviz" data-k="best" data-source="kpi"></div></div>
+      <div class="ks k3"><span class="kic" data-ic="cal"></span><span class="k">1か月あたり</span><span class="v"><span class="dash-skeleton" data-source="kpi" data-field="per_month">—</span><small>冊</small></span><div class="kviz" data-k="months" data-source="months"></div></div>
+      <div class="ks k4"><span class="kic" data-ic="pen"></span><span class="k">出会った著者</span><span class="v"><span class="dash-skeleton" data-source="kpi" data-field="authors">—</span><small>人</small></span><div class="kviz" data-k="authors" data-source="kpi"></div></div>
+    </div>
+    <div class="blk">
+      <h3>月ごとの読了数 <span class="e">Monthly</span></h3>
+      <p class="cap">棒の色はジャンル。数字の横の ♥ はその月の Best!! の数。</p>
+      <div class="box" id="monthly-chart" data-source="monthly months"></div>
+      <div class="legend" id="cat-legend" data-source="cats"></div>
+    </div>
+    <div class="two">
+      <div class="blk">
+        <h3>ジャンル × 月 <span class="e">Heatmap</span></h3>
+        <p class="cap">丸が大きいほど、その月にそのジャンルを多く読んだ印。</p>
+        <div class="box" id="heat" data-source="monthly"></div>
+      </div>
+      <div class="blk">
+        <h3>いまの本棚 <span class="e">On the Shelf</span></h3>
+        <p class="cap">リストにあるすべての本を、いまの状態で。</p>
+        <div class="pipe dash-skeleton" id="pipe" data-source="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 3 -->
+  <section class="feat" id="f3">
+    <div class="fh"><span class="fno">03</span><span class="fk red">Genre</span><h2><span class="ph">何を読んで、</span><span class="ph">何が刺さったか。</span></h2></div>
+    <div class="two">
+      <div class="blk">
+        <h3>ジャンルの割合 <span class="e">Share</span></h3>
+        <p class="cap">読了した本のジャンル構成。</p>
+        <div class="box" id="donut" data-source="cats"></div>
+      </div>
+      <div class="blk">
+        <h3>ジャンル別 Best!! 率 <span class="e">Hit Rate</span></h3>
+        <p class="cap">そのジャンルのうち、Best!! をつけた本の割合。</p>
+        <div class="box" id="bestrate" data-source="cats"></div>
+      </div>
+    </div>
+    <div class="gnhead"><span class="lbl red">Editor's Note</span><span class="gnt">このグラフから読めること</span></div>
+    <div class="ins gn dash-skeleton" id="gnotes" data-source="genrenotes"></div>
+  </section>
+
+  <!-- FEATURE 4 -->
+  <section class="feat" id="f4">
+    <div class="fh"><span class="fno">04</span><span class="fk red">Authors &amp; Ratings</span><h2><span class="ph">推し作家と、</span><span class="ph">全冊の評価。</span></h2></div>
+    <div class="two">
+      <div class="blk">
+        <h3>推し作家ランキング <span class="e">Top Authors</span></h3>
+        <p class="cap">2冊以上読んだ作家。背表紙1本が1冊で、赤はBest!!、薄いグレーは☆☆。</p>
+        <div class="rank" id="authors" data-source="authors books"></div>
+      </div>
+      <div class="blk">
+        <h3>1冊＝1本の評価マップ <span class="e">Ratings</span></h3>
+        <p class="cap">評価ごとに、読んだ本を背表紙で並べました。1本が1冊。触れると書名が出ます。</p>
+        <div class="legend" id="rate-legend" data-source="ratings"></div>
+        <div class="ladder" id="waffle" data-source="books ratings"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 5 -->
+  <section class="feat" id="f5">
+    <div class="fh"><span class="fno">05</span><span class="fk red">Cover Gallery</span><h2><span class="ph">Best!!&nbsp;</span><span class="ph">表紙ギャラリー。</span></h2></div>
+    <p class="lead">今年、Best!! をつけた本を読んだ順に。表紙の色はジャンルを表しています。</p>
+    <div class="gallery" id="gallery" data-source="books"></div>
+  </section>
+
+  <footer class="colophon"><span>Books &amp; Me. — No.2026</span><span>Data: 📚 2026 読書キロク（Notion）</span><span>Edited by Sayaka &amp; Claude</span></footer>
+</div>
+<div class="tip" id="mg-tip"></div>
+</div>
+
+<script>
+(() => {
+  const CATS = ['📙 小説', '🧘 エッセイ', '👜 ビジネス・実用', 'コミックエッセイ', 'マンガ', '🏠️ 暮らし・生き方', '短歌', 'ノンフィクション'];
+  const PAL = ['#c8462f', '#2f5d8a', '#c99a2e', '#5f8b5a', '#d06d93', '#8a6a4f', '#6b5aa8', '#3f8f8c'];
+  const catColor = (c) => { const i = CATS.indexOf(c); return mg.pal[i < 0 ? 7 : i]; };
+  const plain = (c) => (c || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+  const rateFill = (r) => (r === 4 ? mg.accent() : 'var(--color-fg)');
+  const rateOp = (r) => ({ 4: 1, 3: .9, 2: .45, 1: .2 }[r] || .2);
+  const JP = (mn) => mn + '月';
+  const fmt = d3.format(',');
+  window.mg = { CATS, PAL, pal: PAL.slice(), catColor, plain, rateFill, rateOp, JP, fmt };
+  mg.fns = [];
+  mg.on = (fn) => { mg.fns.push(fn); dash.onData(fn); };
+  mg.accent = () => (getComputedStyle(document.querySelector('.mg')).getPropertyValue('--red').trim() || '#d0452c');
+  const THEMES = [
+    { id: 'kpink', name: '韓国パステル（ピンク）', tint: '#f6e0e9', red: '#6486ec', pal: ['#6486ec', '#e8a8a6', '#4c689b', '#63847d', '#cdaccc', '#f3ce90', '#7c87b8', '#9fd8b8'] },
+    { id: 'kcream', name: '韓国パステル（クリーム）', tint: '#fef9db', red: '#3f5a8c', pal: ['#3f5a8c', '#b86866', '#5f80ad', '#56786f', '#7b74b0', '#a8732f', '#9c6466', '#47876a'] },
+    { id: 'popred', name: 'ポップ朱赤', tint: '#fff3b0', red: '#e83b2b', pal: ['#e83b2b', '#6fc2c6', '#f5c400', '#2b7a8c', '#f28b7d', '#c9a227', '#3d5a80', '#9fd6cf'] },
+    { id: 'french', name: 'コバルト×ピンク', tint: '#f8e4e2', red: '#2554c7', pal: ['#2554c7', '#f08fa8', '#e8452c', '#1d1d1f', '#f2c03d', '#8fa8e0', '#c7586e', '#e3a995'] },
+    { id: 'retrogirly', name: 'レトロガーリー', tint: '#ecded0', red: '#e35440', pal: ['#ce5b41', '#6593c1', '#e2ad60', '#508974', '#f49aaa', '#b0833f', '#b993c8', '#67c1ac'] },
+    { id: 'nordic', name: 'ノルディック', tint: '#cfdde3', red: '#e0703f', pal: ['#2d4c6e', '#7aa3bd', '#d9a54b', '#5f8d7c', '#c98394', '#8b7462', '#7c72a8', '#3b8e93'] },
+    { id: 'pastel', name: 'パステル', tint: '#f3dfe3', red: '#e0607e', pal: ['#e48a8a', '#86a8d6', '#e8c06a', '#8fbf9a', '#d99ac4', '#c2a083', '#a99ad6', '#7fc3c0'] },
+    { id: 'mintchoco', name: 'ミント×ショコラ', tint: '#d6ece2', red: '#6b3e2e', pal: ['#6b3e2e', '#4fa89a', '#e2b84a', '#2f6f6a', '#e8939b', '#a8794f', '#8b8fd1', '#8ccfc0'] },
+    { id: 'lemon', name: '水色×レモン×ボルドー', tint: '#d8e9f3', red: '#8c1c3a', pal: ['#8c1c3a', '#5aa9d6', '#e6cf3f', '#3d8f6b', '#d99bb5', '#7a5c4a', '#4b5fa8', '#93cfc4'] },
+    { id: 'sage', name: 'セージ×テラコッタ', tint: '#dde3d0', red: '#c8643b', pal: ['#c8643b', '#6f8f72', '#e0b25a', '#3e5f5a', '#d89a8a', '#8a6f55', '#7f8fb5', '#a3c29b'] },
+    { id: 'sorbet', name: 'アクア×ラベンダー', tint: '#e0e5f5', red: '#ff6b5a', pal: ['#ff6b5a', '#4fb3c6', '#f0c442', '#59bb8a', '#b49ae0', '#c79a7a', '#6f7fd6', '#93d6cf'] },
+    { id: 'botanical', name: '深緑×空色×オレンジ', tint: '#e2e8d8', red: '#e2762c', pal: ['#1f4d3a', '#78b9d6', '#e2a12c', '#5c8f4a', '#d27a8a', '#8a5a3a', '#3d5a8a', '#a6c9a0'] }
+  ];
+  mg.setTheme = (id) => {
+    const t = THEMES.find((x) => x.id === id) || THEMES[0];
+    const el = document.querySelector('.mg');
+    el.style.setProperty('--tint', t.tint); el.style.setProperty('--red', t.red);
+    mg.pal = t.pal.slice(); mg.theme = t.id;
+    t.pal.forEach((c, k) => el.style.setProperty('--p' + k, c));
+    document.querySelectorAll('.mg .palbar button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === t.id)));
+    mg.fns.forEach((f) => f());
+  };
+  const bar = document.getElementById('palbar');
+  if (bar) THEMES.forEach((t) => {
+    const b = document.createElement('button'); b.dataset.t = t.id; b.setAttribute('aria-pressed', String(t.id === 'kcream'));
+    const sw = document.createElement('span'); sw.className = 'sw';
+    [t.tint, t.red, t.pal[1], t.pal[2], t.pal[3]].forEach((c) => { const i = document.createElement('i'); i.style.background = c; sw.appendChild(i); });
+    b.append(sw, document.createTextNode(t.name));
+    b.addEventListener('click', () => mg.setTheme(t.id));
+    bar.appendChild(b);
+  });
+  mg.setTheme('kcream');
+
+  const tip = document.getElementById('mg-tip');
+  const root = document.querySelector('.mg');
+  mg.show = (ev, a, b) => {
+    tip.textContent = '';
+    const x1 = document.createElement('div'); x1.className = 't1'; x1.textContent = a; tip.appendChild(x1);
+    if (b) { const x2 = document.createElement('div'); x2.textContent = b; tip.appendChild(x2); }
+    const r = root.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14; const y = ev.clientY - r.top + 14;
+    tip.style.opacity = 1;
+    if (x + tip.offsetWidth > r.width - 8) x = ev.clientX - r.left - tip.offsetWidth - 14;
+    tip.style.left = Math.max(4, x) + 'px'; tip.style.top = y + 'px';
+  };
+  mg.hide = () => { tip.style.opacity = 0; };
+  const ST = (cx, cy, r) => { const p = []; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p.push((cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1)); } return '<polygon points="' + p.join(' ') + '" fill="currentColor"/>'; };
+  const SW = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+  const MOTIFS = [
+    ['そして誰もゆとらなくなった', `<path d="M22 10h36M22 70h36" ${SW} stroke-width="3"/><path d="M26 12c0 16 28 18 28 28S26 52 26 68M54 12c0 16-28 18-28 28s28 12 28 28" ${SW} stroke-width="2.5"/><path d="M33 66c2-7 12-7 14 0zM34 22h12l-6 8z" fill="currentColor"/>`],
+    ['イン・ザ・メガチャーチ', `<path d="M18 72l18-34M62 72L44 38" ${SW} stroke-width="5"/><circle cx="37" cy="33" r="5" fill="currentColor"/><circle cx="43" cy="33" r="5" fill="currentColor"/>` + ST(40, 14, 8) + ST(18, 24, 5) + ST(62, 24, 5)],
+    ['スター', `<rect x="12" y="38" width="38" height="26" rx="3" fill="currentColor"/><path d="M50 46l16-8v26l-16-8z" fill="currentColor"/><circle cx="22" cy="28" r="8" ${SW} stroke-width="2.5"/><circle cx="40" cy="28" r="8" ${SW} stroke-width="2.5"/>` + ST(64, 16, 9)],
+    ['壇蜜日記', `<rect x="16" y="12" width="40" height="56" rx="3" ${SW} stroke-width="2.5"/><path d="M24 12v56" ${SW} stroke-width="2"/><path d="M31 26h18M31 34h18M31 42h12" ${SW} stroke-width="2"/><path d="M58 34l9-9 4 4-9 9-6 2z" fill="currentColor"/>`],
+    ['相談の森', `<path d="M12 66l12-30 12 30zM30 66l14-38 14 38z" fill="currentColor"/><path d="M24 66v6M44 66v6" ${SW} stroke-width="3"/><path d="M52 8h18a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H60l-6 6v-6h-2a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" ${SW} stroke-width="2"/>`],
+    ['もはや僕は人間じゃない', `<path d="M22 70V36a18 18 0 0 1 36 0v34l-6-6-6 6-6-6-6 6-6-6z" fill="currentColor"/><circle cx="33" cy="36" r="3.5" style="fill:var(--c)"/><circle cx="47" cy="36" r="3.5" style="fill:var(--c)"/><path d="M34 46c4 3 8 3 12 0" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--c)"/>`],
+    ['死にたい夜にかぎって', `<path d="M54 8a16 16 0 1 0 14 24 12 12 0 1 1-14-24z" fill="currentColor"/><rect x="12" y="38" width="24" height="34" ${SW} stroke-width="2.5"/><path d="M18 46h4M26 46h4M18 54h4M26 54h4M18 62h4" ${SW} stroke-width="2.5"/>` + ST(46, 48, 3) + ST(62, 56, 4) + ST(28, 18, 3)],
+    ['君のクイズ', `<ellipse cx="40" cy="62" rx="26" ry="8" fill="currentColor"/><path d="M24 46v8c0 4 7 6 16 6s16-2 16-6v-8" fill="currentColor"/><ellipse cx="40" cy="46" rx="16" ry="6" ${SW} stroke-width="2.5"/><path d="M40 10v14M26 14l6 10M54 14l-6 10" ${SW} stroke-width="2.5"/>`],
+    ['メス力」LESSON', `<rect x="18" y="44" width="16" height="28" rx="2" fill="currentColor"/><path d="M20 44V30l12-6v20" ${SW} stroke-width="2.5"/><path d="M56 30c-6-8-18-2-12 8l12 12 12-12c6-10-6-16-12-8z" fill="currentColor"/>`],
+    ['看守の流儀', `<circle cx="26" cy="28" r="12" ${SW} stroke-width="4"/><path d="M35 37l29 29M51 53l7-7M58 60l7-7" ${SW} stroke-width="4"/>`],
+    ['自分の頭で考えて動く部下の育て方', `<path d="M24 52h32l-4 20H28z" fill="currentColor"/><path d="M40 52V28" ${SW} stroke-width="3"/><path d="M40 36c-14 0-18-10-18-16 10 0 18 4 18 16zM40 30c0-12 8-18 20-18 0 8-6 18-20 18z" fill="currentColor"/>`],
+    ['蛇にピアス', `<path d="M14 66c10 0 14-8 22-8s12 8 22 0c6-6 0-14-8-14H30c-8 0-12-8-8-14s14-6 18-2" ${SW} stroke-width="5"/><circle cx="44" cy="25" r="5" fill="currentColor"/><path d="M48 25l8-3M48 25l8 3" ${SW} stroke-width="1.6"/><circle cx="64" cy="64" r="4" ${SW} stroke-width="2"/>`],
+    ['離婚しそうな私が結婚を続けている29の理由', `<circle cx="30" cy="48" r="16" ${SW} stroke-width="4"/><circle cx="50" cy="48" r="16" ${SW} stroke-width="4"/><path d="M26 30l4-8 4 8z" fill="currentColor"/><path d="M58 14c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z" fill="currentColor"/>`],
+    ['空飛ぶ広報室', `<path d="M8 42l62-22-14 18 6 20-11-14-15 8z" fill="currentColor"/><path d="M14 68a8 8 0 0 1 8-8 10 10 0 0 1 19 2 6 6 0 0 1 1 12H20a6 6 0 0 1-6-6z" ${SW} stroke-width="2"/>`],
+    ['女王さまの夜食カフェ', `<path d="M26 22l5-14 9 8 9-8 5 14z" fill="currentColor"/><path d="M14 46h52a26 22 0 0 1-52 0z" fill="currentColor"/><path d="M34 40c-2-4 2-6 0-10M46 40c-2-4 2-6 0-10" ${SW} stroke-width="1.8"/>`],
+    ['アイスランド☆TRIP', `<path d="M6 72l20-28 10 12 12-20 24 36z" fill="currentColor"/><path d="M8 24c12-10 24 6 36-4s20-8 28-2M8 34c12-8 24 6 36-2s20-6 28 0" ${SW} stroke-width="2"/>`],
+    ['STRANGE HOUSES', `<path d="M14 40l26-24 26 24v32H14z" ${SW} stroke-width="3"/><rect x="22" y="46" width="10" height="10" fill="currentColor"/><rect x="46" y="54" width="10" height="18" fill="currentColor"/><path d="M32 30l6-6 6 6-6 6z" fill="currentColor"/>`],
+    ['女の国会', `<path d="M22 34a18 16 0 0 1 36 0z" fill="currentColor"/><path d="M40 10v8M16 37h48M14 71h52M18 66h44" ${SW} stroke-width="3"/><path d="M23 42v20M33 42v20M47 42v20M57 42v20" ${SW} stroke-width="4"/><path d="M40 6l7 3-7 3z" fill="currentColor"/>`],
+  ];
+  mg.motif = (title) => { const m = MOTIFS.find(([k]) => (title || '').includes(k)); return m ? '<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">' + m[1] + '</svg>' : null; };
+  mg.err = (el, d) => {
+    el.textContent = '';
+    if (['error', 'connect', 'declined'].includes(d.status)) {
+      el.classList.remove('dash-skeleton');
+      const e = document.createElement('div'); e.className = 'err'; e.textContent = 'Failed to load'; el.appendChild(e);
+    } else el.classList.add('dash-skeleton');
+  };
+  // typographic cover
+  mg.cover = (b, opts = {}) => {
+    const c = document.createElement('div');
+    c.className = 'cvr';
+    c.style.setProperty('--c', catColor(b.cat));
+    const len = [...b.title].length;
+    const ill = mg.motif ? mg.motif(b.title) : null;
+    const vertical = ill ? false : (opts.vertical ?? (len <= 10));
+    if (vertical) c.classList.add('v');
+    const base = opts.size || 15;
+    c.style.setProperty('--fs', (vertical ? base + 2 : len > 24 ? base - 3 : len > 14 ? base - 1 : base + 1) + 'px');
+    const g = document.createElement('span'); g.className = 'cg'; const EN = { '小説': 'Novel', 'エッセイ': 'Essay', 'ビジネス・実用': 'Business', 'コミックエッセイ': 'Comic Essay', 'マンガ': 'Manga', '暮らし・生き方': 'Lifestyle', '短歌': 'Tanka', 'ノンフィクション': 'Nonfiction' }; g.textContent = EN[plain(b.cat)] || plain(b.cat);
+    const t = document.createElement('span'); t.className = 'ct'; t.textContent = b.title;
+    const a = document.createElement('span'); a.className = 'ca'; a.textContent = b.author || '';
+    if (ill) { c.classList.add('has-ill'); c.style.setProperty('--fs', (len > 24 ? base - 4 : len > 14 ? base - 2 : base) + 'px'); const iv = document.createElement('div'); iv.className = 'ill'; iv.innerHTML = ill; c.append(g, iv, t, a); }
+    else c.append(g, t, a);
+    if (Number(b.rank) === 4) { const s = document.createElement('span'); s.className = 'bst'; s.textContent = 'BEST!!'; c.appendChild(s); }
+    c.addEventListener('mousemove', (e) => mg.show(e, JP(Number(b.mn)) + ' · ' + plain(b.cat), b.title + (b.author ? ' / ' + b.author : '')));
+    c.addEventListener('mouseleave', mg.hide);
+    return c;
+  };
+  document.querySelectorAll('.mg [data-go]').forEach((btn) => btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.go); el.scrollIntoView({ behavior: 'smooth' }); dash.setLink(el.id);
+  }));
+})();
+</script>
+
+<script>
+// line icons: TOC, section heads, chart titles, genre legend
+(() => {
+  const P = {
+    book: 'M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h6',
+    cup: 'M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 2v3M14 3v2',
+    briefcase: 'M3 8h18v11H3zM9 8V5h6v3M3 13h18',
+    bubble: 'M4 5h16v10H10l-5 4v-4H4z',
+    manga: 'M3 4h18v16H3zM3 12h9M12 4v16M12 9h9',
+    house: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5',
+    feather: 'M20 4C10 4 6 10 5 19M20 4c0 8-6 12-12 12M9 13h6',
+    magnifier: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+    heart: 'M12 20l-7-7a4.5 4.5 0 0 1 7-5.6A4.5 4.5 0 0 1 19 13z',
+    bulb: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z',
+    bars: 'M4 20V10M10 20V4M16 20v-7M2 20h20',
+    pie: '<circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/>',
+    pen: 'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
+    frame: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    grid: 'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',
+    shelf: 'M3 20h18M5 20V8h3v12M10 20V5h3v15M15 20l2-11 3 .6-2 10.4',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M10 17h4v4h-4zM8 21h8',
+    star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1-4.4-4.3 6.1-.9z'
+  };
+  const svg = (k) => { const inner = P[k] || P.book; return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (inner[0] === '<' ? inner : '<path d="' + inner + '"/>') + '</svg>'; };
+  const icon = (k, cls) => { const e = document.createElement('span'); e.className = 'xi' + (cls ? ' ' + cls : ''); e.innerHTML = svg(k); return e; };
+  const GENRE = { '小説': 'book', 'エッセイ': 'cup', 'ビジネス・実用': 'briefcase', 'コミックエッセイ': 'bubble', 'マンガ': 'manga', '暮らし・生き方': 'house', '短歌': 'feather', 'ノンフィクション': 'magnifier' };
+  mg.gicon = (c) => { const e = icon(GENRE[mg.plain(c)] || 'book', 'gx'); e.style.color = mg.catColor(c); return e; };
+})();
+</script>
+
+
+<script>
+// headline numbers
+mg.on(() => {
+  const k = dash.data('kpi');
+  document.querySelectorAll('.mg [data-source="kpi"][data-field]').forEach((el) => {
+    if (k.status === 'ok' && k.data[0]) { el.classList.remove('dash-skeleton'); el.textContent = mg.fmt(Number(k.data[0][el.dataset.field])); }
+    else { el.textContent = '—'; el.classList.toggle('dash-skeleton', k.status === 'loading'); }
+  });
+});
+</script>
+
+<script>
+// cover collage
+mg.on(() => {
+  const el = document.getElementById('collage');
+  const d = dash.data('books');
+  if (d.status !== 'ok') { mg.err(el, d); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const best = d.data.filter((b) => Number(b.rank) === 4).sort((a, b) => [...a.title].length - [...b.title].length).slice(0, 6);
+  const spots = [[2, 4, -6], [30, 0, 4], [58, 6, -3], [8, 44, 5], [38, 40, -5], [66, 46, 7], [22, 22, 2]];
+  best.forEach((b, i) => {
+    const cv = mg.cover(b, { size: 14 });
+    const [x, y, r] = spots[i];
+    cv.style.left = x + '%'; cv.style.top = y + '%'; cv.style.transform = `rotate(${r}deg)`; cv.style.zIndex = i === 6 ? 4 : 1 + (i % 3);
+    cv.classList.add('pop'); cv.style.animationDelay = (i * 70) + 'ms';
+    el.appendChild(cv);
+  });
+  const st = document.createElement('div'); st.className = 'sticker';
+  const k = dash.data('kpi'); const n = document.createElement('b'); n.setAttribute('data-source', 'kpi'); n.setAttribute('data-field', 'best'); n.textContent = k.status === 'ok' && k.data[0] ? mg.fmt(Number(k.data[0].best)) : '—';
+  const s = document.createElement('span'); s.textContent = 'BEST!! BOOKS';
+  st.append(n, s); el.appendChild(st);
+});
+</script>
+
+
+<script>
+// KPI tiles: icons + mini visuals
+mg.on(() => {
+  const IC = {
+    books: '<svg viewBox="0 0 80 80"><rect x="10" y="22" width="12" height="48" rx="2" fill="currentColor"/><rect x="25" y="14" width="12" height="56" rx="2" fill="currentColor"/><rect x="40" y="26" width="12" height="44" rx="2" fill="currentColor"/><rect x="52" y="20" width="12" height="52" rx="2" fill="currentColor" transform="rotate(14 58 46)"/></svg>',
+    heart: '<svg viewBox="0 0 80 80"><path d="M40 68L14 42C4 30 12 12 27 14c6 1 10 5 13 10 3-5 7-9 13-10 15-2 23 16 13 28z" fill="currentColor"/></svg>',
+    cal: '<svg viewBox="0 0 80 80"><rect x="10" y="18" width="60" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="5"/><path d="M10 32h60M26 10v14M54 10v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="20" y="42" width="10" height="9" fill="currentColor"/><rect x="35" y="42" width="10" height="9" fill="currentColor"/><rect x="50" y="42" width="10" height="9" fill="currentColor"/></svg>',
+    pen: '<svg viewBox="0 0 80 80"><path d="M16 64l6-18 32-32 12 12-32 32z" fill="currentColor"/><path d="M14 66l8-2-6-6z" fill="currentColor"/></svg>'
+  };
+  document.querySelectorAll('.mg .kic').forEach((e) => { if (!e.firstChild) e.innerHTML = IC[e.dataset.ic] || ''; });
+  const k = dash.data('kpi'), m = dash.data('months');
+  const row = k.status === 'ok' ? k.data[0] : null;
+  document.querySelectorAll('.mg .kviz').forEach((box) => {
+    box.textContent = '';
+    const key = box.dataset.k;
+    if (key === 'months') {
+      if (m.status !== 'ok') return;
+      const mons = m.data.map((r) => ({ mn: Number(r.mn), n: Number(r.n) })).sort((a, b) => a.mn - b.mn);
+      const mx = Math.max(...mons.map((r) => r.n)) || 1;
+      const g = document.createElement('div'); g.className = 'kbars';
+      mons.forEach((r) => { const c = document.createElement('i'); c.style.height = (r.n / mx * 100) + '%'; c.title = r.mn + '月 ' + r.n + '冊'; g.appendChild(c); });
+      box.appendChild(g); return;
+    }
+    if (!row) return;
+    const n = Number(row[key === 'authors' ? 'authors' : key]) || 0;
+    const g = document.createElement('div'); g.className = 'kdots kd-' + key;
+    for (let x = 0; x < n; x++) { const d = document.createElement('i'); d.style.animationDelay = (x * 12) + 'ms'; g.appendChild(d); }
+    box.appendChild(g);
+  });
+});
+</script>
+
+
+<script>
+// line icons for section heads, contents and chart titles
+(() => {
+  const P = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const I = {
+    taste: `<path d="M12 3l2.2 5.3L20 9l-4.3 3.8L17 18.5 12 15.6 7 18.5l1.3-5.7L4 9l5.8-.7z" ${P}/>`,
+    habits: `<path d="M9 18c-3 0-5-2.5-5-6a8 8 0 0 1 16 0c0 3.5-2 6-5 6" ${P}/><path d="M9 18v3h6v-3M12 8v4l2 2" ${P}/>`,
+    numbers: `<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" ${P}/>`,
+    genre: `<path d="M12 3a9 9 0 1 0 9 9h-9z" ${P}/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z" ${P}/>`,
+    authors: `<path d="M4 18l2-10 4 4 2-6 2 6 4-4 2 10z" ${P}/><path d="M4 21h16" ${P}/>`,
+    gallery: `<rect x="3" y="4" width="18" height="16" rx="2" ${P}/><path d="M3 16l5-5 4 4 3-3 6 6" ${P}/><circle cx="16" cy="8.5" r="1.5" ${P}/>`,
+    calendar: `<rect x="3" y="5" width="18" height="16" rx="2" ${P}/><path d="M3 10h18M8 3v4M16 3v4" ${P}/>`,
+    grid: `<rect x="3" y="3" width="7" height="7" rx="1" ${P}/><rect x="14" y="3" width="7" height="7" rx="1" ${P}/><rect x="3" y="14" width="7" height="7" rx="1" ${P}/><circle cx="17.5" cy="17.5" r="3.5" ${P}/>`,
+    shelf: `<path d="M5 4v14M9 6v12M13 4v14M17 7l3 11M3 20h18" ${P}/>`,
+    target: `<circle cx="12" cy="12" r="9" ${P}/><circle cx="12" cy="12" r="5" ${P}/><circle cx="12" cy="12" r="1.5" ${P}/>`,
+    stars: `<path d="M8 4l1.5 3.4L13 8l-2.6 2.4.7 3.6L8 12.3 4.9 14l.7-3.6L3 8l3.5-.6zM17 12l1 2.2 2.4.4-1.7 1.7.4 2.4L17 17.6l-2.1 1.1.4-2.4-1.7-1.7 2.4-.4z" ${P}/>`,
+    note: `<path d="M4 4h12l4 4v12H4z" ${P}/><path d="M8 10h8M8 14h8M8 18h5" ${P}/>`
+  };
+  const svg = (k) => '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">' + (I[k] || '') + '</svg>';
+  const SEC = { f1: 'taste', f1b: 'habits', f2: 'numbers', f3: 'genre', f4: 'authors', f5: 'gallery' };
+  Object.entries(SEC).forEach(([id, k]) => {
+    const fk = document.querySelector('#' + id + ' .fh .fk');
+    if (fk && !fk.querySelector('.hic')) { const b = document.createElement('span'); b.className = 'hic hic-sec'; b.innerHTML = svg(k); fk.prepend(b); }
+    const t = document.querySelector('.mg .toc [data-go="' + id + '"] .tt');
+    if (t && !t.parentNode.querySelector('.hic')) { const b = document.createElement('span'); b.className = 'hic hic-toc'; b.innerHTML = svg(k); t.parentNode.insertBefore(b, t); }
+  });
+  const BLK = [['月ごと', 'calendar'], ['ジャンル × 月', 'grid'], ['いまの本棚', 'shelf'], ['ジャンルの割合', 'genre'], ['Best!! 率', 'target'], ['推し作家', 'authors'], ['評価マップ', 'stars']];
+  document.querySelectorAll('.mg .blk h3').forEach((h) => {
+    if (h.querySelector('.hic')) return;
+    const m = BLK.find(([w]) => h.textContent.includes(w)); if (!m) return;
+    const b = document.createElement('span'); b.className = 'hic hic-blk'; b.innerHTML = svg(m[1]); h.prepend(b);
+  });
+  const gn = document.querySelector('.mg .gnhead');
+  if (gn && !gn.querySelector('.hic')) { const b = document.createElement('span'); b.className = 'hic hic-blk'; b.innerHTML = svg('note'); gn.prepend(b); }
+})();
+</script>
+
+<script>
+// next-read picks
+mg.picks = (picks) => {
+      const MOTIF = {
+        moon: '<path d="M44 14a18 18 0 1 0 14 26 14 14 0 1 1-14-26z" fill="currentColor"/><circle cx="20" cy="18" r="1.4" fill="currentColor"/><circle cx="62" cy="12" r="1" fill="currentColor"/><circle cx="66" cy="30" r="1.2" fill="currentColor"/><path d="M22 58h26v6a9 9 0 0 1-9 9h-8a9 9 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M48 61h4a3 3 0 0 1 0 6h-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 52c-2-3 2-4 0-7M37 52c-2-3 2-4 0-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+        piano: '<rect x="8" y="40" width="64" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 40v30M26 40v30M35 40v30M44 40v30M53 40v30M62 40v30" stroke="currentColor" stroke-width="1.4"/><path d="M14 40h6v17h-6zM23 40h6v17h-6zM41 40h6v17h-6zM50 40h6v17h-6zM59 40h6v17h-6z" fill="currentColor"/><path d="M30 12c6 4 14 4 20 0M26 22c8 6 20 6 28 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="22" cy="28" rx="4" ry="3" fill="currentColor"/><ellipse cx="58" cy="20" rx="4" ry="3" fill="currentColor"/><path d="M26 28V14M62 20V8" stroke="currentColor" stroke-width="1.6"/>',
+        frame: '<rect x="10" y="10" width="60" height="62" rx="1" fill="none" stroke="currentColor" stroke-width="3"/><rect x="17" y="17" width="46" height="48" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M17 58l13-16 9 10 8-8 16 14v7H17z" fill="currentColor"/><circle cx="50" cy="28" r="5" fill="currentColor"/>'
+      };
+      const pk = document.createElement('div'); pk.className = 'picks';
+      picks.forEach((b, j) => {
+        const it = document.createElement('div'); it.className = 'pick pop'; it.style.animationDelay = (j * 90) + 'ms';
+        const cv = document.createElement('div'); cv.className = 'cvr pickcv'; cv.style.setProperty('--c', b.color || '#2f5d8a');
+        cv.style.transform = 'rotate(' + [-3, 2, -1][j % 3] + 'deg)';
+        const g = document.createElement('span'); g.className = 'cg'; g.textContent = 'NOVEL';
+        const ill = document.createElement('div'); ill.className = 'ill';
+        ill.innerHTML = '<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">' + (MOTIF[b.motif] || MOTIF.frame) + '</svg>';
+        const t = document.createElement('span'); t.className = 'ct'; t.textContent = b.title;
+        const a = document.createElement('span'); a.className = 'ca'; a.textContent = b.author || '';
+        cv.append(g, ill, t, a);
+        const cap = document.createElement('div'); cap.className = 'pcap';
+        const n = document.createElement('span'); n.className = 'pn'; n.textContent = String(j + 1).padStart(2, '0');
+        const w = document.createElement('span'); w.className = 'pw'; w.textContent = b.why || '';
+        cap.append(n, w);
+        it.append(cv, cap); pk.appendChild(it);
+      });
+      return pk;
+};
+</script>
+
+<script>
+// insights + habits cards with shape-cut illustrations and mini infographics
+(() => {
+  const SW = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const F = 'fill="currentColor"';
+  const ART = {
+    briefcase: `<rect x="12" y="26" width="56" height="38" rx="4" ${SW}/><path d="M30 26v-6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v6M12 42h56" ${SW}/><rect x="36" y="38" width="8" height="8" rx="1" ${F}/>`,
+    bubble: `<path d="M12 18h36a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H28l-10 8v-8h-6a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" ${SW}/><path d="M60 34h6a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v7l-8-7H44a6 6 0 0 1-6-6v-2" ${SW}/><circle cx="22" cy="32" r="2.5" ${F}/><circle cx="30" cy="32" r="2.5" ${F}/><circle cx="38" cy="32" r="2.5" ${F}/>`,
+    stack: `<rect x="14" y="54" width="52" height="12" rx="2" ${F}/><rect x="18" y="40" width="46" height="12" rx="2" ${SW}/><rect x="12" y="26" width="50" height="12" rx="2" ${F}/><path d="M24 26v12M54 40v12" stroke="currentColor" stroke-width="2" style="stroke:var(--ic)"/><path d="M40 8l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" ${F}/>`,
+    magnifier: `<circle cx="34" cy="34" r="18" ${SW}/><path d="M47 47l18 18" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M28 30a7 7 0 0 1 12-2M30 40h0" ${SW}/>`,
+    forkspoon: `<path d="M28 12v20a6 6 0 0 1-12 0V12M22 12v20M22 38v30" ${SW}/><ellipse cx="54" cy="24" rx="9" ry="12" ${SW}/><path d="M54 36v32" ${SW}/>`,
+    suitcase: `<rect x="16" y="28" width="48" height="36" rx="5" ${F}/><path d="M32 28v-8h16v8" ${SW}/><path d="M28 34v24M52 34v24" stroke-width="3" style="stroke:var(--ic)"/><circle cx="24" cy="68" r="3" ${F}/><circle cx="56" cy="68" r="3" ${F}/><path d="M60 10l12-4-4 12-3-5z" ${F}/>`,
+    star: `<path d="M40 8l9 19 21 3-15 15 4 21-19-10-19 10 4-21-15-15 21-3z" ${F}/><circle cx="66" cy="62" r="3" ${F}/><circle cx="14" cy="60" r="2" ${F}/>`,
+    moon: `<path d="M48 10a26 26 0 1 0 22 36 20 20 0 1 1-22-36z" ${F}/><path d="M60 22c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z" ${F}/>`,
+    calendar: `<rect x="12" y="18" width="56" height="50" rx="5" ${SW}/><path d="M12 32h56M26 10v14M54 10v14" ${SW}/><rect x="20" y="40" width="10" height="9" rx="1.5" ${F}/><path d="M36 44h24M20 56h40" ${SW} stroke-width="2.4" opacity=".55"/>`,
+    gift: `<rect x="14" y="34" width="52" height="34" rx="3" ${SW}/><rect x="10" y="24" width="60" height="12" rx="3" ${F}/><path d="M40 24v44" ${SW}/><path d="M40 24c-8-12-20-10-18-2 2 6 18 2 18 2zM40 24c8-12 20-10 18-2-2 6-18 2-18 2z" ${SW}/>`,
+    clock: `<circle cx="40" cy="42" r="26" ${SW}/><path d="M40 26v16l11 8" ${SW}/><path d="M18 14l-8 8M62 14l8 8" ${SW}/>`,
+    openbook: `<path d="M8 22c12-6 22-6 32 2v42c-10-8-20-8-32-2z" ${F}/><path d="M72 22c-12-6-22-6-32 2v42c10-8 20-8 32-2z" ${SW}/><path d="M48 34c6-3 12-3 18 0M48 44c6-3 12-3 18 0" ${SW} stroke-width="2"/>`,
+    cloud: `<path d="M22 50a12 12 0 0 1 2-24 16 16 0 0 1 30-4 12 12 0 0 1 6 28z" ${F}/><circle cx="24" cy="60" r="4" ${F}/><circle cx="16" cy="70" r="2.5" ${F}/><path d="M40 30l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" style="fill:var(--ic)"/>`,
+    globe: `<circle cx="40" cy="40" r="28" ${SW}/><ellipse cx="40" cy="40" rx="12" ry="28" ${SW}/><path d="M12 40h56M18 26h44M18 54h44" ${SW} stroke-width="2.2"/>`,
+    scale: `<path d="M40 12v52M24 68h32M14 24h52" ${SW}/><path d="M14 24L6 42h16zM66 24l-8 18h16z" ${SW} stroke-width="2.4"/><path d="M6 42a8 6 0 0 0 16 0zM58 42a8 6 0 0 0 16 0z" ${F}/><circle cx="40" cy="12" r="4" ${F}/>`,
+    papers: `<rect x="22" y="12" width="38" height="48" rx="3" ${SW} transform="rotate(8 41 36)"/><rect x="18" y="18" width="38" height="48" rx="3" ${F}/><path d="M26 30h22M26 38h22M26 46h14" stroke-width="3" stroke-linecap="round" style="stroke:var(--ic)"/>`
+  };
+  const parseJ = (x) => { if (typeof x !== 'string') return x || null; try { return JSON.parse(x); } catch (e) { return null; } };
+  const SHAPES = ['circle', 'octagon', 'hexagon', 'arch', 'squircle'];
+  const MOT = Object.keys(ART);
+
+  const viz = (v) => {
+    const w = document.createElement('div'); w.className = 'mv mv-' + v.type;
+    const lab = (txt, cls) => { const s = document.createElement('span'); s.className = cls || 'mvl'; s.textContent = txt; return s; };
+    if (v.type === 'split') {
+      const bar = document.createElement('div'); bar.className = 'mvbar';
+      const a = document.createElement('i'); a.style.flex = String(Math.max(v.a, 0.0001)); a.className = 'hi';
+      const b = document.createElement('i'); b.style.flex = String(v.b);
+      bar.append(a, b);
+      const leg = document.createElement('div'); leg.className = 'mvleg';
+      const la = document.createElement('span'); la.append(lab(String(v.a), 'mvn hi'), lab(v.la));
+      const lb = document.createElement('span'); lb.append(lab(String(v.b), 'mvn'), lab(v.lb));
+      leg.append(la, lb); w.append(bar, leg);
+    } else if (v.type === 'compare') {
+      const mx = Math.max(v.a, v.b) || 1;
+      [[v.la, v.a, true], [v.lb, v.b, false]].forEach(([l, n, hi]) => {
+        const row = document.createElement('div'); row.className = 'mvrow';
+        const tr = document.createElement('div'); tr.className = 'mvtrack';
+        const f = document.createElement('i'); f.style.width = (n / mx * 100) + '%'; if (hi) f.className = 'hi';
+        tr.appendChild(f);
+        row.append(lab(l), tr, lab(n + (v.unit || ''), 'mvn' + (hi ? ' hi' : '')));
+        w.appendChild(row);
+      });
+    } else if (v.type === 'dots' || v.type === 'books') {
+      const g = document.createElement('div'); g.className = 'mvdots';
+      for (let k = 0; k < v.n; k++) { const d = document.createElement('i'); if (k < v.on) d.className = 'on'; g.appendChild(d); }
+      const leg = document.createElement('div'); leg.className = 'mvleg';
+      const a = document.createElement('span'); a.append(lab('●', 'mvk hi'), lab(v.lon + ' ' + v.on));
+      const b = document.createElement('span'); b.append(lab('○', 'mvk'), lab(v.loff + ' ' + (v.n - v.on)));
+      leg.append(a, b); w.append(g, leg);
+    } else if (v.type === 'bars') {
+      const mx = Math.max(...v.values) || 1;
+      const g = document.createElement('div'); g.className = 'mvcols';
+      v.values.forEach((n, k) => {
+        const c = document.createElement('div'); c.className = 'mvcol' + (k === v.hi ? ' hi' : '');
+        const val = lab(String(n), 'mvv'); const b = document.createElement('i'); b.style.height = Math.max(n / mx * 100, n ? 6 : 2) + '%';
+        const box = document.createElement('div'); box.className = 'mvbox'; box.appendChild(b);
+        c.append(val, box, lab(v.labels[k], 'mvx')); g.appendChild(c);
+      });
+      w.appendChild(g);
+      if (v.cap) w.appendChild(lab(v.cap, 'mvcap'));
+    } else if (v.type === 'stack') {
+      const tot = v.values.reduce((a, b) => a + b, 0) || 1;
+      const bar = document.createElement('div'); bar.className = 'mvbar';
+      const ops = [.18, .4, .75, 1];
+      v.values.forEach((n, k) => { const i = document.createElement('i'); i.style.flex = String(n); i.style.opacity = ops[k] ?? 1; if (k === v.values.length - 1) i.className = 'hi'; bar.appendChild(i); });
+      const leg = document.createElement('div'); leg.className = 'mvleg';
+      v.labels.forEach((l, k) => { const s = document.createElement('span'); s.append(lab(l + ' ', 'mvl'), lab(String(v.values[k]), 'mvn' + (k === v.labels.length - 1 ? ' hi' : ''))); leg.appendChild(s); });
+      w.append(bar, leg);
+    } else if (v.type === 'titles') {
+      const g = document.createElement('div'); g.className = 'mvtitles';
+      v.items.forEach((it) => { const c = document.createElement('span'); c.className = 'mvt' + (it.b ? ' hi' : ''); const j = document.createElement('b'); j.textContent = it.j; const t = document.createElement('span'); t.textContent = it.t; c.append(j, t); g.appendChild(c); });
+      w.appendChild(g);
+      if (v.cap) w.appendChild(lab(v.cap, 'mvcap'));
+    } else if (v.type === 'stack2') {
+      const mx = Math.max(...v.rows.map((r) => r.values.reduce((a, b) => a + b, 0))) || 1;
+      v.rows.forEach((r) => {
+        const row = document.createElement('div'); row.className = 'mvrow2';
+        const bar = document.createElement('div'); bar.className = 'mvbar mvbar2';
+        const tot = r.values.reduce((a, b) => a + b, 0) || 1;
+        r.values.forEach((n, k) => { const i = document.createElement('i'); i.style.flex = String(n); if (k === v.hi) i.className = 'hi'; else i.style.opacity = k === 0 ? .55 : .25; const p = document.createElement('em'); p.textContent = Math.round(n / tot * 100) + '%'; i.appendChild(p); bar.appendChild(i); });
+        row.append(lab(r.label), bar); w.appendChild(row);
+      });
+      const leg = document.createElement('div'); leg.className = 'mvleg';
+      v.segs.forEach((sg, k) => { const s2 = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'mvsw' + (k === v.hi ? ' hi' : ''); if (k !== v.hi) sw.style.opacity = k === 0 ? .55 : .25; s2.append(sw, lab(sg)); leg.appendChild(s2); });
+      w.appendChild(leg);
+    } else if (v.type === 'chips') {
+      v.items.forEach((it) => { const c = document.createElement('span'); c.className = 'mvchip'; c.append(lab('「' + it.w + '」', 'mvw'), lab('×' + it.n, 'mvn hi')); w.appendChild(c); });
+    }
+    return w;
+  };
+
+  const badge = (r, i, big) => {
+    const ill = { shape: r.shape, motif: r.motif };
+    const b = document.createElement('div');
+    b.className = 'ibadge shp-' + (ill.shape || SHAPES[i % SHAPES.length]) + (big ? ' big' : '');
+    const col = mg.pal[(i + 1) % mg.pal.length];
+    b.style.setProperty('--ic', col);
+    b.innerHTML = '<svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">' + (ART[ill.motif] || ART[MOT[i % MOT.length]]) + '</svg>';
+    return b;
+  };
+
+  const render = (elId, ds, opts = {}) => mg.on(() => {
+    const el = document.getElementById(elId);
+    const d = dash.data(ds);
+    if (d.status !== 'ok') { mg.err(el, d); return; }
+    el.classList.remove('dash-skeleton'); el.textContent = '';
+    d.data.forEach((r, i) => {
+      const c = document.createElement('article');
+      const hero = i === 0 && !opts.nohero, next = r.id === 'next';
+      c.className = 'ic pop' + (hero ? ' hero' : '') + (next ? ' next' : '');
+      c.id = elId + '-' + r.id;
+      if (r.wide === true || r.wide === 'true') c.classList.add('wide');
+      const left = document.createElement('div'); left.className = 'icol';
+      const right = hero ? document.createElement('div') : left;
+      if (hero) right.className = 'icol icol-r';
+      const ik = document.createElement('div'); ik.className = 'ik';
+      const no = document.createElement('span'); no.className = 'no'; no.textContent = r.no;
+      const kk = document.createElement('span'); kk.className = 'lbl'; kk.textContent = r.kicker;
+      ik.append(no, kk);
+      const hrow = document.createElement('div'); hrow.className = 'hrow';
+      const h = document.createElement('h3'); String(r.head || '').split('|').forEach((seg) => { const sp = document.createElement('span'); sp.className = 'ph'; sp.textContent = seg; h.appendChild(sp); });
+      hrow.appendChild(h);
+      const st = document.createElement('div'); st.className = 'stat';
+      const v = document.createElement('span'); v.className = 'v';
+      v.setAttribute('data-source', ds); v.setAttribute('data-field', 'stat'); v.setAttribute('data-where', 'id=' + encodeURIComponent(r.id));
+      v.textContent = r.stat;
+      const u = document.createElement('span'); u.className = 'u'; u.textContent = r.unit;
+      const sl = document.createElement('span'); sl.className = 'sl'; sl.textContent = r.statlabel;
+      const num = document.createElement('div'); num.className = 'snum'; num.append(v, u);
+      st.append(num, sl);
+      const srow = document.createElement('div'); srow.className = 'srow' + (hero ? ' big' : '');
+      if (!next) srow.appendChild(badge(r, i, hero));
+      srow.appendChild(st);
+      const vz = parseJ(r.viz); const mv = vz ? viz(vz) : null;
+      const bd = document.createElement('p'); bd.className = 'bd'; bd.textContent = r.body;
+      const bk = document.createElement('p'); bk.className = 'bk'; bk.textContent = r.books;
+      if (hero) { left.append(ik, hrow, srow); if (mv) left.appendChild(mv); right.append(bd, bk); c.append(left, right); }
+      else { left.append(ik, hrow, srow); if (mv) left.appendChild(mv); left.append(bd, bk); c.append(left); }
+      const pk = parseJ(r.picks);
+      if (Array.isArray(pk) && mg.picks) left.insertBefore(mg.picks(pk), bk);
+      el.appendChild(c);
+    });
+  });
+  render('ins', 'insights');
+  render('hab', 'habits');
+  render('gnotes', 'genrenotes', { nohero: true });
+})();
+</script>
+
+
+
+<script>
+// shelf status
+mg.on(() => {
+  const el = document.getElementById('pipe');
+  const d = dash.data('status');
+  if (d.status !== 'ok') { mg.err(el, d); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const order = [['積読', 'Tsundoku'], ['読みたい', 'Wish List'], ['進行中', 'Reading'], ['読了', 'Finished']];
+  order.forEach(([s, e]) => {
+    const r = d.data.find((x) => x.status === s); if (!r) return;
+    const b = document.createElement('div');
+    const ee = document.createElement('span'); ee.className = 'e'; ee.textContent = e;
+    const n = document.createElement('span'); n.className = 'n';
+    n.setAttribute('data-source', 'status'); n.setAttribute('data-field', 'n'); n.setAttribute('data-where', 'status=' + encodeURIComponent(s));
+    n.textContent = mg.fmt(Number(r.n));
+    const ss = document.createElement('span'); ss.className = 's'; ss.textContent = s;
+    b.append(ee, n, ss); el.appendChild(b);
+  });
+});
+</script>
+
+<script>
+// monthly bars
+mg.on(() => {
+  const el = document.getElementById('monthly-chart'), leg = document.getElementById('cat-legend');
+  const d = dash.data('monthly'), m = dash.data('months');
+  if (d.status !== 'ok' || m.status !== 'ok') { mg.err(el, d.status !== 'ok' ? d : m); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const cats = mg.CATS.filter((c) => d.data.some((r) => r.cat === c)).concat([...new Set(d.data.map((r) => r.cat))].filter((c) => !mg.CATS.includes(c)));
+  leg.textContent = '';
+  cats.forEach((c) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = mg.catColor(c); s.append(mg.gicon ? mg.gicon(c) : i, document.createTextNode(mg.plain(c))); leg.appendChild(s); });
+  const mons = m.data.map((r) => ({ mn: Number(r.mn), n: Number(r.n), best: Number(r.best) })).sort((a, b) => a.mn - b.mn);
+  const W = el.clientWidth || 700, H = 260, mt = 40, mb = 30, ml = 4, mr = 4;
+  const x = d3.scaleBand(mons.map((r) => r.mn), [ml, W - mr]).padding(0.38);
+  const y = d3.scaleLinear([0, d3.max(mons, (r) => r.n) || 1], [H - mb, mt]);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', H - mb + .5).attr('y2', H - mb + .5).attr('stroke', 'var(--color-fg)');
+  const peak = d3.max(mons, (r) => r.n);
+  mons.forEach((mo) => {
+    let acc = 0;
+    cats.forEach((c) => {
+      const row = d.data.find((r) => Number(r.mn) === mo.mn && r.cat === c); if (!row) return;
+      const v = Number(row.n), y0 = y(acc), y1 = y(acc + v); acc += v;
+      svg.append('rect').attr('x', x(mo.mn)).attr('width', x.bandwidth()).attr('y', y1 + 1).attr('height', Math.max(0, y0 - y1 - 2)).attr('fill', mg.catColor(c))
+        .on('mousemove', (e) => mg.show(e, mg.JP(mo.mn) + ' · ' + mg.plain(c), v + ' 冊（月合計 ' + mo.n + ' 冊）')).on('mouseleave', mg.hide);
+    });
+    const cx = x(mo.mn) + x.bandwidth() / 2;
+    svg.append('text').attr('x', cx).attr('y', H - 9).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg)').text(mg.JP(mo.mn));
+    svg.append('text').attr('x', cx).attr('y', y(mo.n) - 8).attr('text-anchor', 'middle').attr('font-size', 18).attr('font-style', 'italic').style('font-family', 'var(--font-anthropic-serif)').style('fill', mo.n === peak ? mg.accent() : 'var(--color-fg)').text(mo.n);
+    if (mo.best) svg.append('text').attr('x', cx).attr('y', y(mo.n) - 27).attr('text-anchor', 'middle').attr('font-size', 10).style('fill', mg.accent()).text('♥' + mo.best);
+    if (mo.n === peak) {
+      const g = svg.append('g').attr('transform', `translate(${Math.min(W - 26, cx + x.bandwidth() / 2 + 22)},${y(mo.n) + 14}) rotate(-10)`);
+      g.append('circle').attr('r', 20).attr('fill', mg.accent());
+      g.append('text').attr('text-anchor', 'middle').attr('dy', '.35em').attr('font-size', 9.5).attr('font-weight', 800).attr('letter-spacing', '.06em').style('fill', '#fbf4e6').text('PEAK');
+    }
+  });
+});
+</script>
+
+<script>
+// heat dots
+mg.on(() => {
+  const el = document.getElementById('heat');
+  const d = dash.data('monthly');
+  if (d.status !== 'ok') { mg.err(el, d); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const cats = mg.CATS.filter((c) => d.data.some((r) => r.cat === c)).concat([...new Set(d.data.map((r) => r.cat))].filter((c) => !mg.CATS.includes(c)));
+  const mns = [...new Set(d.data.map((r) => Number(r.mn)))].sort((a, b) => a - b);
+  const W = el.clientWidth || 420;
+  const svg = d3.select(el).append('svg');
+  const probe = svg.append('text').attr('font-size', 12); let lw = 0;
+  cats.forEach((c) => { probe.text(mg.plain(c)); lw = Math.max(lw, probe.node().getComputedTextLength()); }); probe.remove();
+  const ml = lw + 12, mt = 22, cell = Math.max(16, (W - ml - 2) / mns.length), rowH = 28, H = mt + cats.length * rowH + 2;
+  svg.attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const max = d3.max(d.data, (r) => Number(r.n)) || 1;
+  const rad = d3.scaleSqrt([0, max], [0, Math.min(cell, rowH) / 2 - 1.5]);
+  mns.forEach((mn, j) => svg.append('text').attr('x', ml + j * cell + cell / 2).attr('y', 12).attr('text-anchor', 'middle').attr('font-size', 10.5).style('fill', 'var(--color-fg-muted)').text(mn));
+  cats.forEach((c, i) => {
+    const cy = mt + i * rowH + rowH / 2;
+    svg.append('line').attr('x1', ml).attr('x2', W).attr('y1', cy).attr('y2', cy).style('stroke', 'color-mix(in srgb, var(--color-fg) 14%, transparent)');
+    svg.append('text').attr('x', ml - 10).attr('y', cy).attr('dy', '.32em').attr('text-anchor', 'end').attr('font-size', 12).text(mg.plain(c));
+    mns.forEach((mn, j) => {
+      const row = d.data.find((r) => r.cat === c && Number(r.mn) === mn); if (!row) return;
+      const v = Number(row.n);
+      svg.append('circle').attr('cx', ml + j * cell + cell / 2).attr('cy', cy).attr('r', rad(v)).attr('fill', mg.catColor(c))
+        .on('mousemove', (e) => mg.show(e, mg.JP(mn) + ' · ' + mg.plain(c), v + ' 冊')).on('mouseleave', mg.hide);
+    });
+  });
+});
+</script>
+
+<script>
+// donut + best rate
+mg.on(() => {
+  const el = document.getElementById('donut'), br = document.getElementById('bestrate');
+  const d = dash.data('cats');
+  if (d.status !== 'ok') { mg.err(el, d); mg.err(br, d); return; }
+  [el, br].forEach((e) => { e.classList.remove('dash-skeleton'); e.textContent = ''; });
+  const rows = d.data.map((r) => ({ cat: r.cat, n: Number(r.n), best: Number(r.best) }));
+  const total = d3.sum(rows, (r) => r.n);
+  const W = el.clientWidth || 380, wide = W >= 330, legH = wide ? 0 : rows.length * 24 + 16, H = 260 + legH, CY = 130, R = wide ? Math.min(124, W / 4 + 20) : Math.min(118, W / 2 - 12);
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+  const cx = wide ? R + 4 : W / 2;
+  const g = svg.append('g').attr('transform', `translate(${cx},${CY})`);
+  const arcs = d3.pie().value((r) => r.n).sort(null).padAngle(0.012)(rows);
+  g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(R * 0.72).outerRadius(R)).attr('fill', (a) => mg.catColor(a.data.cat))
+    .on('mousemove', (e, a) => mg.show(e, mg.plain(a.data.cat), a.data.n + ' 冊（' + d3.format('.0%')(a.data.n / total) + '）')).on('mouseleave', mg.hide);
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '.2em').attr('font-size', 46).attr('font-style', 'italic').style('font-family', 'var(--font-anthropic-serif)').text(total);
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '2.3em').attr('font-size', 10).attr('letter-spacing', '.2em').style('fill', 'var(--color-fg-muted)').text('BOOKS');
+  {
+    const lx = wide ? cx + R + 22 : 8, lh = wide ? Math.min(28, (H - 10) / rows.length) : 24;
+    rows.forEach((r, i) => {
+      const yy = wide ? (CY - (rows.length * lh) / 2 + i * lh + lh / 2) : (260 + 8 + i * lh + lh / 2);
+      svg.append('circle').attr('cx', lx + 4).attr('cy', yy).attr('r', 4).attr('fill', mg.catColor(r.cat));
+      svg.append('text').attr('x', lx + 14).attr('y', yy).attr('dy', '.32em').attr('font-size', 12).text(mg.plain(r.cat));
+      svg.append('text').attr('x', W - 2).attr('y', yy).attr('dy', '.32em').attr('text-anchor', 'end').attr('font-size', 13).attr('font-style', 'italic').style('font-family', 'var(--font-anthropic-serif)').text(d3.format('.0%')(r.n / total));
+    });
+  }
+  const rr = rows.slice().sort((a, b) => b.best / b.n - a.best / a.n || b.n - a.n);
+  const BW = br.clientWidth || 380, rowH = 30, BH = rr.length * rowH + 4;
+  const s2 = d3.select(br).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${BW} ${BH}`);
+  const probe = s2.append('text').attr('font-size', 12); let lw = 0;
+  rr.forEach((r) => { probe.text(mg.plain(r.cat)); lw = Math.max(lw, probe.node().getComputedTextLength()); }); probe.remove();
+  const x = d3.scaleLinear([0, d3.max(rr, (r) => r.best / r.n) || 1], [lw + 14, BW - 58]);
+  rr.forEach((r, i) => {
+    const cy = i * rowH + rowH / 2 + 2, rate = r.best / r.n;
+    s2.append('text').attr('x', lw + 4).attr('y', cy).attr('dy', '.32em').attr('text-anchor', 'end').attr('font-size', 12).text(mg.plain(r.cat));
+    s2.append('line').attr('x1', x(0)).attr('x2', BW - 52).attr('y1', cy).attr('y2', cy).style('stroke', 'color-mix(in srgb, var(--color-fg) 16%, transparent)').attr('stroke-dasharray', '2 3');
+    s2.append('line').attr('x1', x(0)).attr('x2', x(rate)).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--color-fg)').attr('stroke-width', 1.5);
+    s2.append('circle').attr('cx', x(rate)).attr('cy', cy).attr('r', rate > 0 ? 6 : 3).attr('fill', rate > 0 ? mg.accent() : 'var(--color-fg-muted)')
+      .on('mousemove', (e) => mg.show(e, mg.plain(r.cat), 'Best!! ' + r.best + ' / ' + r.n + ' 冊')).on('mouseleave', mg.hide);
+    s2.append('text').attr('x', BW - 2).attr('y', cy).attr('dy', '.32em').attr('text-anchor', 'end').attr('font-size', 15).attr('font-style', 'italic').style('font-family', 'var(--font-anthropic-serif)').style('fill', rate > 0 ? 'var(--color-fg)' : 'var(--color-fg-muted)').text(d3.format('.0%')(rate));
+  });
+});
+</script>
+
+<script>
+// authors: podium + shelves
+mg.on(() => {
+  const el = document.getElementById('authors');
+  const d = dash.data('authors'), b = dash.data('books');
+  if (d.status !== 'ok') { mg.err(el, d); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const booksOf = (a) => (b.status === 'ok' ? b.data.filter((x) => x.author === a).sort((x, y) => Number(y.rank) - Number(x.rank)) : []);
+  const spine = (bk, h) => {
+    const s = document.createElement('i'); s.className = 'sp r' + Number(bk.rank || 3);
+    s.style.height = h + 'px';
+    if (Number(bk.rank) === 4) s.style.background = mg.accent();
+    if (bk.title) {
+      const t = document.createElement('span'); t.textContent = bk.title; s.appendChild(t);
+      s.addEventListener('mousemove', (e) => mg.show(e, (bk.label || '') + ' · ' + mg.JP(Number(bk.mn)), bk.title));
+      s.addEventListener('mouseleave', mg.hide);
+    }
+    return s;
+  };
+  const shelf = (a, n, big) => {
+    const sh = document.createElement('div'); sh.className = 'shelf2' + (big ? ' big' : '');
+    const bs = booksOf(a);
+    const list = bs.length ? bs : Array.from({ length: n }, () => ({ rank: 3 }));
+    list.forEach((bk, k) => { const len = [...(bk.title || 'xxxxxxxx')].length; const nw = el.clientWidth < 560; sh.appendChild(spine(bk, (big ? (nw ? 76 : 150) : 44) + Math.min(len, 18) * (big ? (nw ? 2.4 : 5) : 1.2) - (k % 2) * (big ? (nw ? 5 : 10) : 3))); });
+    return sh;
+  };
+  const rows = d.data.slice(0, 10);
+  let pos = 0, prev = null;
+  rows.forEach((r, i) => { if (Number(r.n) !== prev) { pos = i + 1; prev = Number(r.n); } r._pos = pos; });
+  const pod = document.createElement('div'); pod.className = 'podium';
+  rows.slice(0, 3).forEach((r, i) => {
+    const c = document.createElement('div'); c.className = 'pcol pop p' + (i + 1); c.style.animationDelay = (i * 80) + 'ms';
+    const rk = document.createElement('span'); rk.className = 'prk'; rk.textContent = String(r._pos).padStart(2, '0');
+    const nm = document.createElement('span'); nm.className = 'pnm'; nm.textContent = r.author;
+    const ct = document.createElement('span'); ct.className = 'pct';
+    const n = document.createElement('b'); n.setAttribute('data-source', 'authors'); n.setAttribute('data-field', 'n'); n.setAttribute('data-where', 'author=' + encodeURIComponent(r.author)); n.textContent = r.n;
+    ct.append(n, document.createTextNode('冊'));
+    if (Number(r.best)) { const h = document.createElement('em'); h.setAttribute('data-source', 'authors'); h.setAttribute('data-field', 'best'); h.setAttribute('data-where', 'author=' + encodeURIComponent(r.author)); h.textContent = '♥' + r.best; ct.appendChild(h); }
+    c.append(shelf(r.author, Number(r.n), true), rk, nm, ct);
+    pod.appendChild(c);
+  });
+  el.appendChild(pod);
+  const rest = document.createElement('div'); rest.className = 'restgrid';
+  rows.slice(3).forEach((r, i) => {
+    const c = document.createElement('div'); c.className = 'rcard pop'; c.style.animationDelay = (240 + i * 40) + 'ms';
+    const top = document.createElement('div'); top.className = 'rtop';
+    const rk = document.createElement('span'); rk.className = 'rrk'; rk.textContent = String(r._pos).padStart(2, '0');
+    const nm = document.createElement('span'); nm.className = 'rnm'; nm.textContent = r.author;
+    top.append(rk, nm);
+    const bot = document.createElement('div'); bot.className = 'rbot';
+    const ct = document.createElement('span'); ct.className = 'rct';
+    const n = document.createElement('b'); n.setAttribute('data-source', 'authors'); n.setAttribute('data-field', 'n'); n.setAttribute('data-where', 'author=' + encodeURIComponent(r.author)); n.textContent = r.n;
+    ct.append(n, document.createTextNode('冊'));
+    if (Number(r.best)) { const h = document.createElement('em'); h.textContent = '♥' + r.best; ct.appendChild(h); }
+    bot.append(shelf(r.author, Number(r.n), false), ct);
+    c.append(top, bot); rest.appendChild(c);
+  });
+  el.appendChild(rest);
+});
+</script>
+
+<script>
+// ratings ladder
+mg.on(() => {
+  const el = document.getElementById('waffle'), leg = document.getElementById('rate-legend');
+  const d = dash.data('books'), rt = dash.data('ratings');
+  leg.textContent = '';
+  if (d.status !== 'ok' || rt.status !== 'ok') { mg.err(el, d.status !== 'ok' ? d : rt); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  const tot = rt.data.reduce((a, r) => a + Number(r.n), 0) || 1;
+  rt.data.slice().sort((a, b) => Number(b.rank) - Number(a.rank)).forEach((r, i) => {
+    const rank = Number(r.rank);
+    const row = document.createElement('div'); row.className = 'lrow pop lr' + rank; row.style.animationDelay = (i * 80) + 'ms';
+    const lab = document.createElement('div'); lab.className = 'llab';
+    const l1 = document.createElement('span'); l1.className = 'lname'; l1.textContent = r.label;
+    const l2 = document.createElement('span'); l2.className = 'lnum';
+    const n = document.createElement('b'); n.setAttribute('data-source', 'ratings'); n.setAttribute('data-field', 'n'); n.setAttribute('data-where', 'label=' + encodeURIComponent(r.label)); n.textContent = r.n;
+    const pc = document.createElement('small'); pc.textContent = d3.format('.0%')(Number(r.n) / tot);
+    l2.append(n, pc);
+    lab.append(l1, l2);
+    const bar = document.createElement('div'); bar.className = 'lbooks';
+    d.data.filter((bk) => Number(bk.rank) === rank).sort((a, b) => Number(a.mn) - Number(b.mn)).forEach((bk) => {
+      const s = document.createElement('i');
+      s.style.background = rank === 4 ? mg.accent() : 'var(--color-fg)';
+      s.style.opacity = { 4: 1, 3: .88, 2: .42, 1: .2 }[rank];
+      s.style.height = (rank === 4 ? 46 : rank === 3 ? 38 : 30) - ([...bk.title].length % 3) * 3 + 'px';
+      s.addEventListener('mousemove', (e) => mg.show(e, r.label + ' · ' + mg.JP(Number(bk.mn)), bk.title + (bk.author ? ' / ' + bk.author : '')));
+      s.addEventListener('mouseleave', mg.hide);
+      bar.appendChild(s);
+    });
+    row.append(lab, bar); el.appendChild(row);
+  });
+});
+</script>
+
+
+
+
+<script>
+// gallery
+mg.on(() => {
+  const el = document.getElementById('gallery');
+  const d = dash.data('books');
+  if (d.status !== 'ok') { mg.err(el, d); return; }
+  el.classList.remove('dash-skeleton'); el.textContent = '';
+  d.data.filter((b) => Number(b.rank) === 4).sort((a, b) => Number(a.mn) - Number(b.mn)).forEach((b, i) => {
+    const it = document.createElement('div'); it.className = 'gitem pop'; it.style.animationDelay = (i * 30) + 'ms';
+    const m = document.createElement('span'); m.className = 'm'; m.textContent = mg.JP(Number(b.mn)) + ' · ' + mg.plain(b.cat);
+    const t = document.createElement('span'); t.className = 'gt'; t.textContent = b.title;
+    const a = document.createElement('span'); a.className = 'ga'; a.textContent = b.author || '';
+    it.append(mg.cover(b), m, t, a); el.appendChild(it);
+  });
+  const named = document.getElementById(location.hash.slice(1));
+  if (named && !window.mgJumped) { window.mgJumped = true; named.scrollIntoView(); }
+});
+</script>
+
+</div>
+<script>
+// tell a parent page (e.g. an embed) how tall this page is
+(() => { const send = () => { try { parent.postMessage({ type: 'booksandme:height', height: document.documentElement.scrollHeight }, '*'); } catch (e) {} };
+  addEventListener('load', send); addEventListener('resize', send); setTimeout(send, 1500); })();
+</script>
+</body>
+</html>

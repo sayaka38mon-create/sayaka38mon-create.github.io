@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語の試験対策講座くらべ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef3f6; --sheet:#ffffff; --ink:#1f2a44; --mute:#5b6680; --line:#d3dce4;
+  --toeic:#1f7a8c; --toeic-s:#dcefF2; --ielts:#7a3e65; --ielts-s:#f3e4ee;
+  --mark:#f7e24a; --warn:#b4532a; --ok:#2f7d4f;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141a26; --sheet:#1d2533; --ink:#e8edf5; --mute:#a3adc2; --line:#334055;
+  --toeic:#5fb7c8; --toeic-s:#1f3a42; --ielts:#d18ab9; --ielts-s:#3d2636;
+  --mark:#c8b52c; --warn:#e48a62; --ok:#6cc18f; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#141a26; --sheet:#1d2533; --ink:#e8edf5; --mute:#a3adc2; --line:#334055;
+  --toeic:#5fb7c8; --toeic-s:#1f3a42; --ielts:#d18ab9; --ielts-s:#3d2636;
+  --mark:#c8b52c; --warn:#e48a62; --ok:#6cc18f; color-scheme:dark;}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;line-height:1.75;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+header h1{font-size:clamp(1.7rem,6vw,2.4rem);font-weight:900;line-height:1.3;margin:0 0 10px;letter-spacing:.01em}
+header p{color:var(--mute);margin:0 0 6px;max-width:36em}
+.budget{margin:22px 0 8px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.budget b{font-size:1.05rem}
+.legend{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:38px;height:10px;border-radius:5px;background:var(--mark)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);display:flex;gap:8px;padding:14px 0 12px;margin-top:10px}
+.tabs button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--sheet);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"][data-f="toeic"]{border-color:var(--toeic);background:var(--toeic);color:var(--sheet)}
+.tabs button[aria-pressed="true"][data-f="ielts"]{border-color:var(--ielts);background:var(--ielts);color:var(--sheet)}
+.tabs button[aria-pressed="true"][data-f="all"]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.tabs button:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.course{background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:6px 14px 14px 6px;padding:18px 18px 16px;margin:14px 0}
+.course[data-cat="toeic"]{--c:var(--toeic);--cs:var(--toeic-s)}
+.course[data-cat="ielts"]{--c:var(--ielts);--cs:var(--ielts-s)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.course h2{font-size:1.15rem;margin:0;line-height:1.45}
+.pick{font-size:.8rem;font-weight:700;background:var(--mark);color:#1f2a44;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chips span{font-size:.78rem;background:var(--cs);color:var(--ink);padding:2px 10px;border-radius:999px}
+dl.facts{display:grid;grid-template-columns:5.2em 1fr;gap:4px 12px;margin:0 0 12px;font-size:.93rem}
+dl.facts dt{color:var(--mute)}
+dl.facts dd{margin:0}
+.meter{position:relative;height:14px;border-radius:7px;background:var(--line);margin:4px 0 2px;overflow:hidden}
+.meter .zone{position:absolute;top:0;bottom:0;left:83%;width:4px;background:var(--mark);border-radius:2px;z-index:2}
+.meter .bar{position:absolute;top:3px;height:8px;left:0;border-radius:4px;background:var(--c)}
+.meter-l{font-size:.8rem;color:var(--mute);display:flex;justify-content:space-between}
+.na{font-size:.85rem;color:var(--mute);margin:2px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.two h3{font-size:.9rem;margin:0 0 4px}
+.good h3{color:var(--ok)} .bad h3{color:var(--warn)}
+.two ul{margin:0;padding-left:1.1em;font-size:.92rem}
+.ask{margin-top:10px;font-size:.88rem;background:var(--cs);border-radius:8px;padding:8px 12px}
+.plan{background:var(--ink);color:var(--sheet);border-radius:14px;padding:20px;margin:30px 0 14px}
+.plan h2{margin:0 0 10px;font-size:1.2rem}
+.plan table{width:100%;border-collapse:collapse;font-size:.93rem}
+.plan td{padding:6px 8px;border-top:1px solid color-mix(in srgb,var(--sheet) 25%,transparent);vertical-align:top}
+.plan td:first-child{white-space:nowrap;font-weight:700;width:6.5em}
+.note{font-size:.82rem;color:var(--mute);margin-top:20px}
+
+.views{display:flex;gap:0;margin:0 0 4px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;width:max-content}
+.views button{font:inherit;font-weight:700;border:0;background:var(--sheet);color:var(--ink);padding:8px 18px;cursor:pointer}
+.views button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.views button:focus-visible{outline:3px solid var(--mark);outline-offset:-3px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--sheet);margin:12px 0}
+table.cmp{border-collapse:separate;border-spacing:0;font-size:.86rem;min-width:max-content}
+table.cmp th,table.cmp td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;max-width:12em;line-height:1.5}
+table.cmp thead th{position:sticky;top:0;background:var(--sheet);z-index:2;border-bottom:3px solid var(--c);font-size:.88rem}
+table.cmp thead th[data-cat="toeic"]{--c:var(--toeic)} table.cmp thead th[data-cat="ielts"]{--c:var(--ielts)}
+table.cmp tbody th{position:sticky;left:0;background:var(--sheet);z-index:1;color:var(--mute);font-weight:500;white-space:nowrap;border-right:1px solid var(--line)}
+table.cmp thead th:first-child{left:0;z-index:3}
+.k{display:inline-block;font-size:.72rem;font-weight:700;padding:0 7px;border-radius:999px;margin-left:4px;background:var(--mark);color:#1f2a44}
+.g{font-weight:900;font-size:1rem;margin-right:3px}
+.g-o{color:var(--ok)} .g-x{color:var(--warn)} .g-q{color:var(--mute)}
+.over{color:var(--warn);font-weight:700} .in{color:var(--ok);font-weight:700}
+.hint{font-size:.82rem;color:var(--mute);margin:4px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>英語の試験対策講座くらべ</h1>
+  <p>TOEICとIELTSの講座を、料金・日程・いいところ・懸念点で並べました。会話はGABAに決めたので、ここでは試験対策だけ。</p>
+</header>
+
+<div class="budget">
+  <b>英語の予算：年100万円まで（月あたり約8.3万円が上限。3か月ごとに見直し）</b>
+  <div class="legend"><i></i>黄色い線が上限（月約8.3万円）。バーは「月あたりにならした金額」の目安（10万円で端まで）</div>
+</div>
+
+<div class="tabs" role="group" aria-label="表示する講座">
+  <button type="button" data-f="all" aria-pressed="true">すべて</button>
+  <button type="button" data-f="toeic" aria-pressed="false">TOEIC</button>
+  <button type="button" data-f="ielts" aria-pressed="false">IELTS</button>
+</div>
+
+<div class="views" role="group" aria-label="表示の切り替え"><button type="button" data-v="table" aria-pressed="true">比較表</button><button type="button" data-v="cards" aria-pressed="false">くわしく</button></div>
+<section id="tableView"><div class="tablebox"><table class="cmp" id="cmp"></table></div><p class="hint">表は横にスクロールできます。◎＝とても合う ○＝合う △＝いまいち ×＝合わない ？＝要確認</p></section>
+<main id="list" hidden></main>
+
+<section class="plan" style="background:var(--sheet);color:var(--ink);border:2px solid var(--ink)">
+  <h2>体験・相談の予定（12月〜1月）</h2>
+  <table>
+    <tr><td>1</td><td><b>Go! Study</b>：無料相談＋無料スピーキングワークショップ（恵比寿・仕事帰り）</td></tr>
+    <tr><td>2</td><td><b>ブリティッシュ・カウンシル 武蔵小杉校</b>：無料の英語チェック＆受講相談</td></tr>
+    <tr><td>3</td><td><b>ベルリッツ</b>：TOEICオンライングループの無料受講相談</td></tr>
+    <tr><td>4</td><td><b>スタディサプリ</b>：冬休みに7日間の無料体験</td></tr>
+    <tr><td>決める</td><td><b>2月末</b>までに、どこに通うか決める</td></tr>
+  </table>
+  <p style="margin:12px 0 4px;font-weight:700">体験のあとに5段階でメモすること</p>
+  <ul style="margin:0;padding-left:1.2em;font-size:.93rem">
+    <li>雰囲気：また来たいと思えたか</li>
+    <li>形式：グループの刺激があったか、自分が話せた量</li>
+    <li>先生：直し方が具体的だったか</li>
+    <li>続けやすさ：場所・曜日・時間が生活に合うか</li>
+    <li>お金：1年続けても納得できるか</li>
+  </ul>
+  <p style="margin:10px 0 0;font-size:.88rem;color:var(--mute)">どこでも聞くこと：今のレベル（TOEIC 650点）からB2・IELTS 6.5までの予想期間、書くの添削の有無、忙しいときの振替、年間の総額</p>
+</section>
+
+<section class="plan">
+  <h2>今のところのおすすめの流れ</h2>
+  <table>
+    <tr><td>12月</td><td>スタディサプリを1か月お試し。ECCとベルリッツの次回日程を確認</td></tr>
+    <tr><td>1〜3月</td><td>ECCのグループレッスン（最後）＋TOEICの土台づくり</td></tr>
+    <tr><td>4月〜</td><td>GABAで会話と英作文の添削</td></tr>
+    <tr><td>5月ごろ〜</td><td>TOEICは講座に通わず、スタディサプリで文法だけ補う（必要ならベルリッツを1ターム）</td></tr>
+    <tr><td>4月〜 or 夏〜</td><td>IELTSのグループ講座へ（ブリティッシュ・カウンシル武蔵小杉かGo! Study恵比寿）。Go! Studyは無料ワークショップで先に試す</td></tr>
+  </table>
+</section>
+
+<p class="note">料金は2026年11月時点で調べたものです。比較サイトや古い記事の情報も含むので、申し込む前に必ず公式サイトで確認してください。</p>
+</div>
+
+<script>
+const C=[
+ {cat:"toeic",short:"ECC",name:"ECC TOEIC 3カ月集中コース（Standard）",pick:"",chips:["対面","グループ（定員10名）","横浜校"],
+  fmt:"対面・グループ",place:"横浜",len:"授業160分＋休憩10分（160分×10回＝約26.7時間）",when:"日曜14:30〜17:20（1/17〜3/28。初回は欠席）",unit:"167,530円（総額）",
+  group:"◎",write:"×",near:"○",month:67000,
+  cost:"授業料158,400円（160分×10回）＋教材費・諸経費。IPテスト4,760円で前後2回受験",
+  sched:"2027年1/17〜3/28の日曜14:30〜17:20（全10回）。定員10名で残り4枠ほど（11/18時点）",
+  good:["今の教室なので通いやすい","入るのに600〜800点が必要＝レベルが合う","IPテストで伸びが分かる","2ターム申込でスコア保証あり"],
+  bad:["初回1/17は帰国日（成田14:10着）で欠席","3月までは日曜がグループ（11時〜）との2本立て","1回160分は少し長い","TOEICは「書く」がない"],
+  ask:"申込の締め切り（残り4枠ほど）、欠席したときの振替"},
+ {cat:"toeic",short:"ベルリッツ",name:"ベルリッツ TOEIC対策（750点突破コース）",pick:"TOEICならここ",chips:["オンライン","グループ","日本人講師"],
+  fmt:"オンライン・グループ",place:"オンライン",len:"2時間",when:"2027年1月開始。平日クラス・週末クラスあり",unit:"126,060円（総額・税込）",
+  group:"○",write:"×",near:"◎",month:52000,
+  cost:"総額126,060円（税込：授業料99,000円＋入学金16,500円＋教材費10,560円）。2時間×週1回×10週＝20時間。初回に学習プランと毎日の学習カレンダーあり。教材：Mastering TOEIC Skills・公式問題集9",
+  sched:"2027年1月開始。平日と週末にクラスがあり、同じ週の別クラスに振替できる。Zoomで30分の相談も可能（詳細は後日連絡）",
+  good:["1回2時間で希望どおり","総額はECCより約4万円安い（1時間あたり約6,300円で、ECC（約6,300円）と同じ。授業時間はECCのほうが約6.7時間長い）","振替できる","今700点未満の人向けで650点にぴったり"],
+  bad:["オンラインなので周りの空気感は対面より弱め","開講日がまだ未定","人数が集まらないと開講しない可能性"],
+  ask:"Zoom相談で：開講日と1週目の日程（1/11〜16は旅行）、総額の内訳、最少開講人数"},
+ {cat:"toeic",short:"スタディサプリ",name:"スタディサプリ TOEIC対策",pick:"お試し予定",chips:["アプリ","ひとり","スマホ"],
+  fmt:"アプリ・ひとり",place:"どこでも",len:"15分〜",when:"いつでも",unit:"月数千円（要確認）",
+  group:"×",write:"×",near:"◎",month:3500,
+  cost:"月数千円程度（プランによる・要確認）",sched:"いつでも。電車で1日15分から",
+  good:["いちばん安い","スマホで電車でもできる","会員はオンラインでIPテストを受けられる"],
+  bad:["強制力がない（続くかが勝負）","グループの刺激はない"],
+  ask:"無料体験の期間、1か月だけの契約ができるか"},
+ {cat:"toeic",short:"シェーン鹿島田",name:"シェーン英会話 鹿島田校（日本人講師）",pick:"",chips:["対面","個人 or 2〜4人","家から徒歩10分"],
+  fmt:"対面・個人／少人数",place:"鹿島田（徒歩10分）",len:"40〜50分",when:"月謝制で予約",unit:"要確認",
+  group:"△",write:"×",near:"◎",month:null,
+  cost:"月謝制（TOEICの授業の料金は要確認）",sched:"個人40分／少人数50分。1か月単位",
+  good:["家からいちばん近い","月謝制で「数か月だけ」がやりやすい","日本人講師が文法・TOEICを担当"],
+  bad:["1回が短い（2コマ続けられるか要確認）","会話レッスンの体験は「普通」だった"],
+  ask:"TOEIC授業の料金、2コマ連続で受けられるか"},
+ {cat:"ielts",short:"Go! Study",name:"Go! Study IELTSウィークリーグループ",pick:"本命",chips:["対面","グループ（定員8名）","恵比寿駅徒歩1分"],
+  fmt:"対面・グループ（8名まで）",place:"恵比寿（駅1分）",len:"2時間",when:"火曜19:00〜21:00（要確認）",unit:"38,500円／5回",
+  group:"◎",write:"○",near:"○",month:33000,
+  cost:"5回（10時間）38,500円＋テキスト約5,000円、初回のみ入会金最大11,000円",
+  sched:"毎週開講で、いつからでも参加できる",
+  good:["仕事終わりに通える","安い（1時間約3,900円）","エッセイの宿題で書く習慣がつく","テキストが今のレベルに合う"],
+  bad:["開講の曜日・時間は要確認","本業は留学エージェントなので、イギリス留学をすすめられるかも"],
+  ask:"今の開講曜日と時間。まずは無料のIELTSスピーキングワークショップで雰囲気を試す"},
+ {cat:"ielts",short:"BC 武蔵小杉",name:"ブリティッシュ・カウンシル 武蔵小杉校",pick:"近くて質が高い",chips:["対面","グループ","武蔵小杉・飯田橋"],
+  fmt:"対面・グループ",place:"武蔵小杉・飯田橋",len:"要確認",when:"夜・週末のクラスがあるか要確認",unit:"要確認（入学金27,500円）",
+  group:"◎",write:"◎",near:"◎",month:null,
+  cost:"通常クラスは要確認（入学金27,500円）。夏期短期は24時間で116,160円",
+  sched:"夏期短期は平日10:00〜13:00（会社員だと無理）。平日夜・週末のクラスがあるかは要確認",
+  good:["IELTSの運営元で質が高い","武蔵小杉で生活圏","ライティングを毎回添削","講師は全員、英語教育の国際資格あり"],
+  bad:["平日夜・週末に通えるクラスがあるか分からない","料金が分からない"],
+  ask:"無料の英語チェック＆受講相談で、夜・週末のIELTSクラスと料金を聞く"},
+ {cat:"ielts",short:"BC IELTS Coach",name:"ブリティッシュ・カウンシル IELTS Coach",pick:"",chips:["オンライン","グループ＋個人","時間を選べる"],
+  fmt:"オンライン・グループ＋個人",place:"オンライン",len:"要確認",when:"自分で予約",unit:"要確認（3プラン）",
+  group:"○",write:"◎",near:"◎",month:null,
+  cost:"要確認（Express／LITE／Intensiveの3プラン）",sched:"自分で予約。30時間以上のオンライン教材つき",
+  good:["伸ばしたい技能だけ選べる","毎回の授業後に詳しいフィードバック","IELTSの運営元"],
+  bad:["料金が分からない","グループの空気感は対面より弱め"],
+  ask:"プランごとの料金と個人授業の回数、試験申込の特典があるか"},
+ {cat:"ielts",short:"English Innovations",name:"English Innovations 横浜校",pick:"",chips:["対面・オンライン","グループ","横浜駅西口"],
+  fmt:"対面／オンライン・グループ",place:"横浜",len:"2時間半",when:"社会人向けの夜",unit:"月84,095円〜",
+  group:"◎",write:"○",near:"○",month:84000,
+  cost:"IELTSレギュラー（月20時間）月84,095円〜（2026年の比較記事より）＋入学金",sched:"1回2時間30分。社会人向けの夜のクラス",
+  good:["IELTS専門","全部英語の環境","点数保証あり","横浜で通いやすい"],
+  bad:["予算を大きく超える","1回2時間半は少し長い"],
+  ask:"本番前の2〜3か月だけ集中して通う使い方ができるか"},
+ {cat:"ielts",short:"ブラスト",name:"ブラスト英語学院",pick:"",chips:["対面・オンライン","グループ","横浜校あり"],
+  fmt:"対面／オンライン・グループ",place:"横浜",len:"90分",when:"要確認",unit:"176,000円〜／12回",
+  group:"◎",write:"？",near:"○",month:59000,
+  cost:"グループ90分×12回で176,000円〜",sched:"1回90分",
+  good:["1回90分でちょうどいい","横浜校がある"],bad:["予算を超える"],ask:"横浜校の日程と料金"},
+ {cat:"ielts",short:"IELTS TRAINER PRO",name:"IELTS TRAINER PRO",pick:"",chips:["オンライン","個人","専属カウンセラー"],
+  fmt:"オンライン・個人",place:"オンライン",len:"50分",when:"週3回",unit:"月28,800円〜43,200円",
+  group:"×",write:"○",near:"◎",month:36000,
+  cost:"月28,800円〜（50分×週3）、話す・書く強化コース月43,200円〜。入会金11,000円",sched:"オンラインで予約",
+  good:["予算内","話す・書くに強いコースがある","カウンセラーが学習プランを作ってくれる"],
+  bad:["個人レッスンなので周りの刺激はない","1回50分は短め"],
+  ask:"無料体験、書く・話す強化コースの中身"}
+];
+const yen=n=>Math.round(n/1000)/10+'万円';
+const status=m=>m==null?'<span class="g-q">？</span>':m>83000?'<span class="over">オーバー</span>':'<span class="in">予算内</span>';
+const grade=v=>{const cls=v==='◎'||v==='○'?'g-o':v==='×'||v==='△'?'g-x':'g-q';return `<span class="g ${cls}">${v}</span>`};
+const rows=[["形式",c=>c.fmt],["場所",c=>c.place],["1回の時間",c=>c.len],["曜日・時間",c=>c.when],["料金",c=>c.unit],["月あたり",c=>c.month?'約'+yen(c.month):'？'],["予算（年100万）",c=>status(c.month)],["グループの刺激",c=>grade(c.group)],["書くの添削・宿題",c=>grade(c.write)],["通いやすさ",c=>grade(c.near)],["いちばんの強み",c=>c.good[0]],["いちばんの懸念",c=>c.bad[0]]];
+function renderTable(f){
+  const cs=C.filter(c=>f==='all'||c.cat===f);
+  document.getElementById('cmp').innerHTML=`<thead><tr><th></th>${cs.map(c=>`<th data-cat="${c.cat}">${c.short}${c.pick?`<span class="k">${c.pick}</span>`:''}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,fn])=>`<tr><th scope="row">${l}</th>${cs.map(c=>`<td>${fn(c)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+const list=document.getElementById('list');
+list.innerHTML=C.map(c=>{
+  const meter=c.month?`<div class="meter" aria-hidden="true"><div class="zone"></div><div class="bar" style="width:${Math.min(c.month/100000,1)*100}%"></div></div><div class="meter-l"><span>月あたり約${yen(c.month)}</span><span>${c.month>83000?'予算オーバー':'予算内'}</span></div>`:`<p class="na">月あたりの金額：まだ分からない</p>`;
+  return `<article class="course" data-cat="${c.cat}">
+   <div class="head"><h2>${c.name}</h2>${c.pick?`<span class="pick">${c.pick}</span>`:''}</div>
+   <div class="chips">${c.chips.map(x=>`<span>${x}</span>`).join('')}</div>
+   <dl class="facts"><dt>料金</dt><dd>${c.cost}</dd><dt>日程</dt><dd>${c.sched}</dd></dl>
+   ${meter}
+   <div class="two"><div class="good"><h3>いいところ</h3><ul>${c.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="bad"><h3>懸念点</h3><ul>${c.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   <p class="ask">確認すること：${c.ask}</p></article>`}).join('');
+let F='all',V='table';
+const btns=[...document.querySelectorAll('.tabs button')],vbtns=[...document.querySelectorAll('.views button')];
+function apply(){
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===F));
+  vbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===V));
+  document.getElementById('tableView').hidden=V!=='table'; list.hidden=V!=='cards';
+  renderTable(F);
+  document.querySelectorAll('.course').forEach(el=>el.hidden=!(F==='all'||el.dataset.cat===F));
+  const h=F+(V==='cards'?'-cards':''); if(location.hash!=='#'+h) history.replaceState(null,'','#'+h);
+}
+btns.forEach(b=>b.addEventListener('click',()=>{F=b.dataset.f;apply()}));
+vbtns.forEach(b=>b.addEventListener('click',()=>{V=b.dataset.v;apply()}));
+function fromHash(){const h=location.hash.slice(1);const [f,v]=h.split('-');if(['all','toeic','ielts'].includes(f))F=f;V=v==='cards'?'cards':'table';apply()}
+window.addEventListener('hashchange',fromHash); fromHash();
+</script>
+</body>
+</html>

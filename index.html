@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>さやかのサイト集</title>
+<meta name="claude:search" content="自分で作ったWebサイトへのリンクをまとめた目次ページ。図書館のカード目録の引き出しのように、読書・進路・旅のサイトをカードで並べ、押すとそれぞれのサイトが開く。リンク集、ポータル、ブックマーク集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 自分の本棚の目次。静かで、ちょっとうれしい。
+   IDEA: 図書館のカード目録 — 引き出しから、作ったサイトのカードが顔を出している。
+   PICTURE: 開いた引き出しと、色つきの見出しタブのついたカードの束。
+   COLOUR and TYPE: 深いプラムの地、白いカード、カードの赤い罫線。見出しはM PLUS Rounded 1c、本文はNoto Sans JP。
+   LAYOUT: 上に題字と引き出しの絵 → カテゴリごとのカード一覧。スマホは1列。 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#2a1f2d,#f1e9f2);--sub:light-dark(#6e6070,#b8a9ba);--line:light-dark(#eadfe8,#3a2e3d);--plum:light-dark(#4a2545,#2b1630);--card:light-dark(#ffffff,#211826);--rule:#e2453c;--read:#e2453c;--learn:#2f6fd6;--trip:#1f9e8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+a:focus-visible{outline:3px solid var(--learn);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) 0 0}
+.hero h1{margin:0;font:800 clamp(32px,6vw,48px)/1.1 "M PLUS Rounded 1c",sans-serif;text-wrap:balance}
+.hero p{margin:10px 0 0;color:#e7d6e5;max-width:32em}
+.drawer{display:block;width:100%;max-width:760px;height:auto;margin:clamp(20px,4vw,36px) auto 0}
+.peek{transition:transform .25s ease}
+.drawer:hover .peek{transform:translateY(-6px)}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <h1>さやかのサイト集</h1>
+  <p>これまでに作ったサイトの目次です。カードを押すと、そのサイトが開きます。</p>
+  <svg class="drawer" viewBox="0 0 760 250" role="img" aria-label="カード目録の引き出しから、色つきのタブがついたカードが顔を出している絵">
+   <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58b52"/><stop offset="1" stop-color="#9c6431"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b4c24"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient>
+    <g id="cd"><rect x="0" y="0" width="300" height="150" rx="6" fill="#fff"/><rect x="0" y="22" width="300" height="2.5" fill="#e2453c"/><rect x="18" y="40" width="170" height="6" rx="3" fill="#d9cdd8"/><rect x="18" y="56" width="120" height="6" rx="3" fill="#e8dfe7"/></g>
+   </defs>
+   <ellipse cx="380" cy="244" rx="330" ry="8" fill="#000" opacity=".25"/>
+   <g class="peek">
+    <g transform="translate(150 40)"><use href="#cd"/><rect x="200" y="-16" width="70" height="22" rx="5" fill="#1f9e8a"/></g>
+    <g transform="translate(180 62)"><use href="#cd"/><rect x="40" y="-16" width="70" height="22" rx="5" fill="#1f9e8a"/></g>
+    <g transform="translate(210 84)"><use href="#cd"/><rect x="150" y="-16" width="70" height="22" rx="5" fill="#2f6fd6"/></g>
+    <g transform="translate(240 106)"><use href="#cd"/><rect x="60" y="-16" width="70" height="22" rx="5" fill="#2f6fd6"/></g>
+    <g transform="translate(270 128)"><use href="#cd"/><rect x="190" y="-16" width="70" height="22" rx="5" fill="#e2453c"/></g>
+   </g>
+   <path d="M90 150 L670 150 L700 236 L60 236 Z" fill="url(#wood)"/>
+   <path d="M60 236 L90 150 L90 160 L72 236 Z" fill="url(#side)"/>
+   <path d="M700 236 L670 150 L670 160 L688 236 Z" fill="url(#side)"/>
+   <rect x="60" y="150" width="640" height="6" fill="#e0ae7b" opacity=".7"/>
+   <rect x="330" y="180" width="100" height="34" rx="5" fill="#f4ead8" stroke="#7b4c24" stroke-width="3"/>
+   <rect x="345" y="190" width="70" height="4" rx="2" fill="#b9a88f"/>
+   <rect x="345" y="200" width="46" height="4" rx="2" fill="#b9a88f"/>
+   <path d="M362 224 h36 a6 6 0 0 1 -6 8 h-24 a6 6 0 0 1 -6 -8z" fill="#5c3a1c"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+.list{padding:clamp(28px,5vw,56px) 0 64px}
+.grp{margin-top:36px}.grp:first-child{margin-top:0}
+.gh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:800 22px/1.3 "M PLUS Rounded 1c",sans-serif}
+.gh i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.gh small{font:500 14px/1 "Noto Sans JP",sans-serif;color:var(--sub)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:30px 20px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;box-shadow:0 1px 0 var(--line),0 12px 24px -20px rgba(40,10,40,.5);transition:transform .15s ease,box-shadow .15s ease}
+.card::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:var(--rule);opacity:.8}
+.card .tab{position:absolute;top:-1px;right:18px;padding:2px 12px 3px;border-radius:0 0 6px 6px;background:var(--c);color:#fff;font-size:12px;font-weight:700}
+.card h3{margin:6px 0 0;font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif}
+.card .url{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
+.card .go{font-weight:700;color:var(--c);white-space:nowrap}
+.card .dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 30px -20px rgba(40,10,40,.6)}
+.note{margin:40px 0 0;font-size:13px;color:var(--sub)}
+</style>
+<main class="list wrap" id="list" aria-label="サイトの一覧"></main>
+
+<script>
+{
+const CATS=[
+ {id:"read",name:"読む",c:"var(--read)"},
+ {id:"learn",name:"学ぶ・進路",c:"var(--learn)"},
+ {id:"trip",name:"旅する",c:"var(--trip)"}
+];
+const SITES=[
+ {t:"読んだ本リスト 2021–2026",u:"https://sayaka38mon-create.github.io/bookshelf/",d:"12/7",k:"read"},
+ {t:"Books & Me. 2026 読書キロク",u:"https://sayaka38mon-create.github.io/books-and-me/",d:"11/13",k:"read"},
+ {t:"北大 大学院ロードマップ",u:"https://sayaka38mon-create.github.io/hokudai-grad-roadmap/",d:"11/12",k:"learn"},
+ {t:"台湾 大学院ロードマップ",u:"https://sayaka38mon-create.github.io/taiwan-grad-roadmap/",d:"11/26",k:"learn"},
+ {t:"英語の試験対策講座くらべ",u:"https://sayaka38mon-create.github.io/english-courses/",d:"11/28",k:"learn"},
+ {t:"お願い・質問フレーズ帳",u:"https://sayaka38mon-create.github.io/phrases/",d:"11/17",k:"learn"},
+ {t:"台南まちづくり帳",u:"https://sayaka38mon-create.github.io/tainan/",d:"12/9",k:"learn"},
+ {t:"アイスランド旅行 2027",u:"https://sayaka38mon-create.github.io/iceland-2027/",d:"11/30",k:"trip"},
+ {t:"アイスランド装備ノート",u:"https://sayaka38mon-create.github.io/gear-note/",d:"11/15",k:"trip"},
+ {t:"台湾旅行 2026",u:"https://sayaka38mon-create.github.io/taiwan-2026/",d:"11/12",k:"trip"}
+];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const short=u=>u.replace(/^https?:\/\//,"").replace(/\/$/,"");
+const card=(s,g)=>`<a class="card" href="${esc(s.u)}" target="_blank" rel="noopener" style="--c:${g.c}">
+ <span class="tab">${esc(g.name)}</span>
+ <h3>${esc(s.t)}</h3>
+ <span class="url">${esc(short(s.u))}</span>
+ <span class="foot"><span class="dt">${s.d?esc(s.d):""}</span><span class="go">ひらく ↗</span></span></a>`;
+document.getElementById("list").innerHTML=CATS.map(g=>{
+ const items=SITES.filter(s=>s.k===g.id);
+ if(!items.length)return "";
+ return `<section class="grp"><h2 class="gh" style="--c:${g.c}"><i></i>${esc(g.name)}<small>${items.length}件</small></h2><div class="cards">${items.map(s=>card(s,g)).join("")}</div></section>`;
+}).join("")+`<p class="note">ぜんぶで${SITES.length}サイト。新しいサイトを作ったら、ここに足していきます。</p>`;
+}
+</script>
+</body>
+</html>
