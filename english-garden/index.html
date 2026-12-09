@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF3EC; --paper:#FBFCF8; --ink:#22392B; --sub:#5C6F61; --line:#CFDACD;
+  --soil:#8A6B4E; --soil2:#A88466; --stem:#3F7A4A; --leaf:#5E9B5A;
+  --rose:#C8466A; --rose2:#E07C95; --tulip:#E2722F; --tulip2:#F2A65A;
+  --lily:#E8536B; --lily2:#FFD95A; --lily-edge:#B9C9B4; --sun:#E9B321; --sun2:#7A4A1E;
+  --btn:#22392B; --btn-ink:#FBFCF8; --sky:#E3EEF0;
+  --rain:#4F86B5; --cloud:#FFFFFF; --cloud-edge:#C9D6DC; --can:#6F8796; --meadow:#CFE3C2;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16211A; --paper:#1D2A21; --ink:#E6EEE3; --sub:#A9B9AB; --line:#34463A;
+    --soil:#5E4733; --soil2:#7A5D43; --stem:#6FAE77; --leaf:#7DBA73;
+    --lily-edge:#6C7F6E; --sun2:#5A3614; --btn:#E6EEE3; --btn-ink:#16211A; --sky:#1B2B2E;
+    --rain:#7FB0DA; --cloud:#46565A; --cloud-edge:#5C6E72; --can:#8FA6B4; --meadow:#25392B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16211A; --paper:#1D2A21; --ink:#E6EEE3; --sub:#A9B9AB; --line:#34463A;
+  --soil:#5E4733; --soil2:#7A5D43; --stem:#6FAE77; --leaf:#7DBA73;
+  --lily-edge:#6C7F6E; --sun2:#5A3614; --btn:#E6EEE3; --btn-ink:#16211A; --sky:#1B2B2E;
+  --rain:#7FB0DA; --cloud:#46565A; --cloud-edge:#5C6E72; --can:#8FA6B4; --meadow:#25392B;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0;letter-spacing:-.01em}
+.lead{margin:6px 0 0;color:var(--sub);font-size:.95rem}
+.total{font-family:"Fraunces",Georgia,serif;font-size:1rem;color:var(--sub);text-align:right}
+.total b{display:block;font-size:2.4rem;line-height:1;color:var(--ink);font-weight:600}
+.garden{background:linear-gradient(var(--sky) 0%, var(--paper) 55%);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.bed{position:relative;border-top:1px solid var(--line)}
+.bed:first-child{border-top:0}
+.bed svg{display:block;width:100%;height:auto}
+.bed-label{position:absolute;left:14px;top:10px;font-size:.85rem;color:var(--sub);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:2px 10px;border-radius:999px}
+.bed-label strong{color:var(--ink);font-weight:700}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:20px}
+.ctrl{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.ctrl .name{display:flex;align-items:center;gap:8px;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--line)}
+.ctrl .what{font-size:.82rem;color:var(--sub);margin:0}
+.ctrl .row{display:flex;align-items:center;gap:8px;margin-top:auto}
+.count{font-family:"Fraunces",Georgia,serif;font-size:1.5rem;min-width:3ch}
+.count small{font-family:"Zen Maru Gothic",sans-serif;font-size:.75rem;color:var(--sub);margin-left:4px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--btn);padding:6px 14px}
+button.add{background:var(--btn);color:var(--btn-ink);font-weight:700;margin-left:auto}
+button.undo{background:transparent;color:var(--ink);padding:6px 10px}
+button:focus-visible{outline:3px solid var(--tulip);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.next{font-size:.78rem;color:var(--sub)}
+button.add.more{margin-left:0}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.bnav .in{display:flex;gap:4px;width:100%;max-width:560px}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:12px;background:transparent;color:var(--sub);font-size:.74rem;padding:6px 4px}
+.bnav button svg{width:22px;height:22px}
+.bnav button[aria-current="page"]{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--leaf) 18%,transparent)}
+p.status#status{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:11;margin:0;background:var(--ink);color:var(--paper);padding:6px 16px;border-radius:999px;font-size:.85rem;min-height:0;max-width:90vw;text-align:center}
+p.status#status:empty{display:none}
+.quarters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.q{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.8rem;color:var(--sub)}
+.q b{display:block;font-size:.95rem;color:var(--ink)}
+.q.now{border:2px solid var(--ink)}
+.q.done{background:color-mix(in srgb,var(--leaf) 12%,transparent)}
+.qbar{height:6px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 3px}
+.qbar span{display:block;height:100%;background:var(--leaf)}
+.nowbox{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:.88rem}
+.gwrap{position:relative;margin-bottom:22px}
+.mile{position:absolute;top:4px;height:28px;border-left:2px dashed var(--ink)}
+.mile span{position:absolute;top:28px;left:0;transform:translateX(-50%);font-size:.72rem;white-space:nowrap;color:var(--sub)}
+.gauge{display:flex;height:20px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.gauge span{display:block;height:100%}
+.hbig{font-family:"Fraunces",Georgia,serif;font-size:2.4rem;line-height:1;font-weight:600}
+.hrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 18px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.est{font-size:.78rem;margin-top:4px;padding-top:4px;border-top:1px dashed var(--line)}
+.level{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;margin-bottom:18px}
+.level h2{margin:0 0 2px}
+.ladder{position:relative;margin:40px 10px 34px;height:12px;border-radius:999px;background:linear-gradient(90deg,var(--line),var(--leaf))}
+.ladder .seg{position:absolute;top:20px;font-size:.78rem;color:var(--sub);transform:translateX(-50%)}
+.ladder .tick{position:absolute;top:-4px;width:2px;height:20px;background:var(--paper)}
+.gapband{position:absolute;top:0;height:100%;border-radius:999px;background:repeating-linear-gradient(45deg,transparent 0 4px,color-mix(in srgb,var(--rose) 45%,transparent) 4px 8px)}
+.marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:20px;height:20px;border-radius:50%;border:3px solid var(--paper)}
+.marker.cur{background:var(--tulip)}
+.marker.goal{background:var(--rose)}
+.marker.line2{background:var(--stem);width:16px;height:16px}
+.marker.line2 span{bottom:auto;top:20px;font-weight:500;color:var(--sub)}
+.marker span{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--ink)}
+.lv-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;font-size:.88rem}
+.lv-facts b{font-family:"Fraunces",Georgia,serif;font-size:1.15rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.skill{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.skill .top{display:flex;justify-content:space-between;font-weight:700}
+.skill .dots{display:flex;gap:6px;margin:6px 0 4px}
+.skill .dots button{width:22px;height:22px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent}
+.skill .dots button.on{background:var(--leaf);border-color:var(--leaf)}
+.feeds{font-size:.75rem;color:var(--sub)}
+.lv-edit{margin-top:12px;font-size:.85rem}
+.lv-edit summary{cursor:pointer;color:var(--sub)}
+.lv-edit form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.lv-edit input,.lv-edit select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.lv-edit button{background:var(--btn);color:var(--btn-ink);font-weight:700}
+.note{font-size:.75rem;color:var(--sub);margin:8px 0 0}
+.viewtabs{display:flex;gap:6px;margin:0 0 10px}
+.viewtabs button{background:transparent;color:var(--ink);border-color:var(--line)}
+.viewtabs button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:700}
+.tag{font-size:.72rem;font-weight:500;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:auto}
+h2.part{margin:28px 0 4px}
+.part-lead{margin:0;color:var(--sub);font-size:.85rem}
+section.log{margin-top:28px}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.4rem;margin:0 0 8px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+th{font-weight:500;color:var(--sub)}
+.status{font-size:.85rem;color:var(--sub);margin-top:10px;min-height:1.4em}
+.empty{padding:16px;color:var(--sub);text-align:center}
+@keyframes grow{from{transform:scale(.6);opacity:.3}to{transform:scale(1);opacity:1}}
+.pop{transform-box:fill-box;transform-origin:50% 100%;animation:grow .5s ease-out}
+@media (prefers-reduced-motion: reduce){.pop{animation:none}}
+/* ---- look borrowed from Books & Me / 台湾大学院探検 ---- */
+:root{--disp:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP",serif}
+body{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:640px;padding-top:20px}
+header{border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0 12px;align-items:center;margin-bottom:22px}
+h1{font-family:var(--disp);font-weight:700;font-size:2rem;letter-spacing:.02em;line-height:1.2}
+.lead{font-size:.86rem}
+.kicker{font-size:.7rem;letter-spacing:.28em;font-weight:700;color:var(--stem);text-transform:uppercase;margin:0 0 4px}
+h2,h2.part{font-family:var(--disp);font-weight:700;font-size:1.28rem;line-height:1.5;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:-3px;width:5px;height:5px;border-radius:50%;background:var(--leaf)}
+.garden,.level,.ctrl,.table-wrap,.skill,.q,.nowbox{border-radius:6px}
+.level{padding:18px}
+.total b,.hbig,.count,.lv-facts b{font-style:italic}
+.motif{display:block;height:14px;background:radial-gradient(circle,var(--leaf) 0 2.5px,transparent 3px) 0 50%/18px 14px repeat-x;opacity:.55;margin:14px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;background:var(--paper);margin:0 0 14px}
+.kpi{padding:12px 6px;text-align:center;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.kpi:first-child{border-left:0}
+.kpi b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:1.7rem;line-height:1.1;color:var(--stem)}
+.kpi b small{font-family:"Zen Kaku Gothic New",sans-serif;font-style:normal;font-size:.75rem;color:var(--ink);margin-left:2px}
+.kpi span{font-size:.72rem;color:var(--sub)}
+.bnav .in{max-width:640px}
+header{padding:8px 0 10px;margin-bottom:16px}
+header .lead,header .total{display:none}
+h1{font-size:1.6rem}
+.bed .cap{margin:0;padding:6px 14px 10px;font-size:.8rem;color:var(--sub);background:var(--meadow)}
+.gwrap{margin:22px 0 10px}
+.mile{top:-2px;height:34px}
+.mile span{top:-20px}
+.quarters{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.q{padding:8px 8px;font-size:.74rem;line-height:1.5}
+.q b{font-size:.86rem}
+button.cta{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:6px;border:0;background:var(--btn);color:var(--btn-ink);font-weight:700;text-align:left}
+button.cta span:first-child{font-weight:500;font-size:.88rem}
+.bnav .in button{gap:3px;padding:4px 4px 2px;font-size:.72rem;font-weight:700;color:var(--sub)}
+.bnav .in button[aria-current="page"]{background:transparent;color:var(--stem)}
+.bnav .ic{display:grid;place-items:center;width:56px;height:34px;border-radius:999px;transition:background .2s}
+.bnav .ic svg{width:28px;height:28px}
+.bnav .in button[aria-current="page"] .ic{background:color-mix(in srgb,var(--leaf) 24%,transparent)}
+.bnav .in button:not([aria-current="page"]) .ic svg{opacity:.9}
+.skill .dots{gap:8px;margin:8px 0 6px}
+.dw{display:flex;flex-direction:column;align-items:center;gap:2px}
+.dw small{font-size:.62rem;color:var(--sub);line-height:1.2}
+.skill .dots button.tgt{border:2px dashed var(--stem)}
+.skill .dots button.tgt5{border:2px dashed var(--rose)}
+.lvnow{font-size:.82rem;line-height:1.6}
+.howto{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:.88rem;margin:4px 0 14px}
+.howto p{margin:0}
+.tmpl{background:var(--bg);border-radius:6px;padding:10px 12px;font-size:.86rem;border-left:3px solid var(--leaf)}
+button.copy{align-self:flex-start;background:transparent;color:var(--ink);border:1px solid var(--line);font-size:.8rem;padding:4px 14px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px}
+.day.is-today{border:2px solid var(--stem)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dh span{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;color:var(--stem)}
+.dn{font-size:.75rem;color:var(--sub);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:.76rem;background:var(--bg);border-radius:999px;padding:2px 10px}
+.chip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.empty-s{font-size:.8rem;color:var(--sub)}
+details.manual{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+details.manual summary{cursor:pointer;color:var(--sub);font-size:.88rem}
+details.manual h3{font-size:.9rem;margin:16px 0 8px}
+.month{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:8px}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mh b{font-family:var(--disp);font-size:1.15rem}
+button.mnav{background:transparent;color:var(--ink);border:1px solid var(--line);width:40px;height:40px;padding:0;font-size:1.2rem}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;margin-bottom:14px}
+.mstats b{display:block;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:1.5rem;color:var(--stem);line-height:1.1}
+.mstats span{font-size:.7rem;color:var(--sub)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cw{font-size:.66rem;color:var(--sub);text-align:center}
+.cd{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--sub);background:var(--bg)}
+.cd{position:relative}
+.cd .dn2{position:absolute;top:2px;left:5px;font-size:.6rem;line-height:1.2}
+.cd svg{width:78%;height:78%;margin-top:10%}
+.cd.lv1{background:color-mix(in srgb,var(--leaf) 10%,var(--paper))}
+.cd.lv2{background:color-mix(in srgb,var(--leaf) 16%,var(--paper))}
+.cd.lv3{background:color-mix(in srgb,var(--leaf) 24%,var(--paper))}
+.cd.lv4{background:color-mix(in srgb,var(--leaf) 32%,var(--paper))}
+.cd.sum{outline:2px dashed var(--soil2);outline-offset:-2px}
+.cd.td{box-shadow:0 0 0 2px var(--rose)}
+.legend2{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:.68rem;color:var(--sub);margin-top:10px}
+.skill .dots button.fl{width:46px;height:58px;border-radius:8px;border:1.5px solid transparent;background:transparent;padding:2px}
+.skill .dots button.fl svg{width:100%;height:100%;display:block}
+.skill .dots button.fl:not(.on) svg{opacity:.18;filter:grayscale(1)}
+.skill .dots button.fl.past svg{opacity:.45;filter:grayscale(.4)}
+.skill .dots button.fl.on{background:color-mix(in srgb,var(--leaf) 22%,transparent);border:2px solid var(--stem)}
+.skill .dots button.fl.on svg{transform:scale(1.12);transform-origin:50% 100%}
+.fl.tgt + small{color:var(--stem);font-weight:700}
+.fl.tgt5 + small{color:var(--rose);font-weight:700}
+.skill .dots{gap:4px;flex-wrap:nowrap}
+.lvsub{font-family:var(--disp);font-size:1.05rem;margin:24px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.ts{border-bottom:1px dashed var(--line);padding:9px 0}
+.tsh{display:flex;gap:10px;align-items:baseline}
+.tsd{font-size:.74rem;color:var(--sub);min-width:5.6em}
+.tsn{flex:1;font-size:.86rem;line-height:1.5}
+.tss{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:1.25rem;color:var(--stem);white-space:nowrap}
+.lr{display:grid;grid-template-columns:auto minmax(0,1fr) 2.4em auto minmax(0,1fr) 2.4em;gap:6px;align-items:center;margin-top:6px;font-size:.75rem}
+.lrb{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.lrb i{display:block;height:100%}
+.lrl{color:var(--sub);font-weight:700}
+.focus{margin-top:12px;background:var(--bg);border-radius:6px;padding:10px 14px;font-size:.86rem}
+.focus ol{margin:6px 0 0;padding-left:1.3em}
+.wbar{margin-top:6px}
+.mix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mixc{background:var(--bg);border-radius:6px;padding:10px 6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mixc svg{width:40px;height:34px}
+.mixc b{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:600;font-size:1.25rem;color:var(--stem);line-height:1.1}
+.mixc span{font-size:.72rem;color:var(--sub)}
+.wk{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;height:150px;padding-top:18px;border-bottom:1px solid var(--line)}
+.wkc{height:100%;display:flex;align-items:flex-end;justify-content:center}
+.wkb{width:68%;background:var(--leaf);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.wkb.cur{background:var(--stem)}
+.wkb span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:.66rem;color:var(--sub);white-space:nowrap}
+.wkline{position:absolute;left:0;right:0;border-top:1.5px dashed var(--rose);pointer-events:none}
+.wkline span{position:absolute;right:0;top:-16px;font-size:.64rem;color:var(--rose)}
+.wkl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;text-align:center;font-size:.66rem;color:var(--sub);margin-top:4px}
+.wkl .cur{color:var(--stem);font-weight:700}
+.mz{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mz svg{max-width:none}
+:root{--tb:#4E9BD3;--tb2:#86C3EC;--tb3:#3477AE;--rb:#C0313E;--rb2:#E25B61;--rb3:#8E1F2C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--tb:#6FB2E2;--tb2:#A3D3F2;--tb3:#4A8CC2}}
+:root[data-theme="dark"]{--tb:#6FB2E2;--tb2:#A3D3F2;--tb3:#4A8CC2}
+.mzc{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
+.mzc button{width:38px;height:38px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--paper) 88%,transparent);border:1px solid var(--line);color:var(--ink);font-size:1.15rem;font-weight:700;line-height:1}
+.wbar .lrb{margin-top:4px}
+.legend2 i.cd{width:14px;height:14px;aspect-ratio:auto;display:inline-block;vertical-align:-2px}
+.tline{position:relative;display:flex;gap:3px;margin-top:26px}
+.seg{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:.7rem;color:var(--sub);line-height:1.4}
+.seg .sn{font-weight:700;color:var(--ink);font-size:.76rem;white-space:nowrap}
+.seg .sb{height:12px;background:var(--line);border-radius:3px;overflow:hidden}
+.seg .sb span{display:block;height:100%;background:var(--leaf)}
+.seg.pre .sb span{background:var(--sub);opacity:.4}
+.seg.now .sn{color:var(--stem)}
+.seg.now .sb{box-shadow:0 0 0 2px var(--stem)}
+.seg .sm,.seg .sh{white-space:nowrap}
+.today{position:absolute;top:16px;height:26px;width:0;border-left:2px solid var(--rose);pointer-events:none}
+.today span{position:absolute;top:-17px;left:0;transform:translateX(-50%);font-size:.64rem;font-weight:700;color:var(--rose);white-space:nowrap;background:var(--paper);padding:0 3px}
+.lvnow b{color:var(--stem)}
+.idf{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.idf button{border:1px solid var(--line);background:var(--paper);color:var(--sub);border-radius:999px;padding:6px 14px;font:inherit;font-size:.82rem;cursor:pointer}
+.idf button[aria-pressed="true"]{background:var(--stem);border-color:var(--stem);color:var(--paper);font-weight:700}
+.idlist{display:flex;flex-direction:column;gap:10px;padding-bottom:20px}
+.idc{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:6px;padding:12px 14px}
+.idc.used{border-left-color:var(--stem)}
+.idc .ph{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.08rem;line-height:1.4;margin:0}
+.idc .mn{margin:2px 0 6px;font-size:.88rem}
+.idc .ex{margin:0;font-size:.84rem;color:var(--ink);font-style:italic}
+.idc .exj{margin:2px 0 0;font-size:.78rem;color:var(--sub)}
+.idc .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:.74rem;color:var(--sub)}
+.idc .meta button{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:999px;padding:6px 12px;font:inherit;font-size:.76rem;cursor:pointer;min-height:32px}
+.idc.used .meta button{background:transparent;color:var(--stem);border-color:var(--stem);font-weight:700}
+</style>
+<style>button[data-go="level"],button[data-go="idioms"],.page[data-page="level"],.page[data-page="idioms"]{display:none!important}</style></head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="kicker">MY ENGLISH LOG ・ 2026–2027</p>
+      <h1>English Garden</h1>
+      <p class="lead">英語でやりとりするたびに、花がひとつずつ育ちます（5回でひと株）。読んだり聞いたりした時間は、花畑の天気になります。</p>
+    </div>
+    <div class="total"><b id="totalMsgs">0</b>英語のメッセージ</div>
+  </header>
+
+  <div class="page" data-page="time" hidden><section class="level" id="hours" aria-label="200時間までの進み具合"></section></div>
+  <div class="page" data-page="level" hidden><section class="level" id="level" aria-label="いまのレベルと目標"></section></div>
+  <div class="page" data-page="idioms" hidden><section id="idioms" aria-label="熟語帳"></section></div>
+  <div class="page" data-page="garden">
+  <p class="kicker">TODAY'S GARDEN</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="viewtabs" aria-label="表示の切り替え"><button data-view="meadow">お花畑</button><button data-view="beds">花壇ごと</button></div>
+  <div class="garden" id="garden" aria-label="花畑"></div>
+  <button class="cta" data-go="log"><span id="todaySum">今日の記録</span><span>今日の記録を見る →</span></button>
+  </div>
+  <div class="page" data-page="log" hidden>
+
+  <p class="kicker">RECORD</p>
+  <h2 class="part" style="margin-top:0">月ごとの記録</h2>
+  <div id="month"></div>
+  <h2 class="part">今日の記録</h2>
+  <div class="howto">
+    <p><b>記録はClaudeに送るだけ。</b>英語に触れたら、チャットでこんなふうに送ってください。Claudeが時間と花を数えて、ここに書き込みます。Claudeとの英語の時間と花は、書かなくても自動で数えます。</p>
+    <div class="tmpl" id="tmpl">今日の英語の分を記録して。ポッドキャスト30分、ECCの予習20分</div>
+    <button class="copy" data-copy="tmpl">この文をコピー</button>
+  </div>
+  <div id="todayList"></div>
+  <h2 class="part">これまでの記録</h2>
+  <div id="dayList"></div>
+  <details class="manual"><summary>自分で直す・足す（ボタン）</summary>
+    <h3>英語に触れた時間（今日の分）</h3>
+    <div class="controls" id="inputs"></div>
+    <h3>花（今日の分）</h3>
+    <div class="controls" id="controls"></div>
+  </details>
+
+  <section class="log" style="display:none">
+    <h2>日ごとの記録</h2>
+    <div class="table-wrap"><table id="logTable"><thead><tr><th>日付</th><th>メッセージ</th><th>バラ</th><th>チューリップ</th><th>ガーベラ</th><th>ひまわり</th><th>小説(分)</th><th>単語(分)</th><th>Podcast(分)</th><th>宿題(分)</th><th>ECC(分)</th><th>Claude(分)</th><th>会話(分)</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  </div>
+</main>
+<p class="status" id="status" role="status"></p>
+<nav class="bnav" aria-label="ページ"><div class="in">
+  <button data-go="garden"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15v13" stroke="#3F7A4A" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M16 25c-4 0-6.2-2.2-6.6-5.2 3.6 0 6.1 1.6 6.6 5.2z" fill="#5E9B5A"/><path d="M16 22.5c3.5 0 5.6-2 6.1-4.7-3.1 0-5.6 1.5-6.1 4.7z" fill="#7DBA73"/><circle cx="16" cy="6.4" r="3.6" fill="#E07C95"/><circle cx="21" cy="10" r="3.6" fill="#E07C95"/><circle cx="19.1" cy="15.8" r="3.6" fill="#E07C95"/><circle cx="12.9" cy="15.8" r="3.6" fill="#E07C95"/><circle cx="11" cy="10" r="3.6" fill="#E07C95"/><circle cx="16" cy="11.6" r="3.3" fill="#E9B321"/></svg></span>花畑</button>
+  <button data-go="log"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="17" height="23" rx="2.5" fill="#4F86B5"/><rect x="5" y="4" width="4" height="23" rx="2" fill="#3A6E99"/><rect x="11" y="9" width="8" height="2" rx="1" fill="#FBFCF8"/><rect x="11" y="13.5" width="6" height="2" rx="1" fill="#FBFCF8"/><g transform="rotate(40 23 19)"><rect x="20.5" y="8" width="5" height="15" rx="1" fill="#E2722F"/><rect x="20.5" y="8" width="5" height="3.2" rx="1" fill="#C8466A"/><path d="M20.5 23h5l-2.5 4.4z" fill="#F4D7AE"/><path d="M22.3 26.1h1.4L23 27.4z" fill="#22392B"/></g></svg></span>記録</button>
+  <button data-go="time"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="13" y="2.5" width="6" height="3.5" rx="1.3" fill="#E2722F"/><circle cx="16" cy="17.5" r="11" fill="#E9B321"/><circle cx="16" cy="17.5" r="8" fill="#FFF6DA"/><path d="M16 12.5v5.2l3.6 2.2" stroke="#22392B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="16" cy="17.7" r="1.3" fill="#22392B"/></svg></span>時間</button>
+  <button data-go="level"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="19" width="7" height="9" rx="1.4" fill="#A8C9A0"/><rect x="12.5" y="14" width="7" height="14" rx="1.4" fill="#7DBA73"/><rect x="21" y="9" width="7" height="19" rx="1.4" fill="#3F7A4A"/><path d="M24.5 9V2.5" stroke="#22392B" stroke-width="1.6" stroke-linecap="round"/><path d="M24.5 2.5l5 2.1-5 2.1z" fill="#C8466A"/></svg></span>レベル</button>
+  <button data-go="idioms"><span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 28c0-9 3-16 9-21" stroke="#3F7A4A" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M8 28c-1-7 1-13 5-17 1 6-1 12-5 17z" fill="#7DBA73"/><path d="M13 12c-2 0-3 2-2 3.5 1.5 0 2.5-1.5 2-3.5z" fill="#FFFFFF" stroke="#6C7F6E" stroke-width=".9"/><path d="M16.5 9c-2 0-3 2-2 3.5 1.5 0 2.5-1.5 2-3.5z" fill="#FFFFFF" stroke="#6C7F6E" stroke-width=".9"/><path d="M20 6.5c-2 0-3 2-2 3.5 1.5 0 2.5-1.5 2-3.5z" fill="#FFFFFF" stroke="#6C7F6E" stroke-width=".9"/><rect x="18" y="16" width="11" height="12" rx="1.6" fill="#4F86B5"/><rect x="20" y="19" width="7" height="1.6" rx=".8" fill="#FFFFFF"/><rect x="20" y="22.5" width="5" height="1.6" rx=".8" fill="#FFFFFF"/></svg></span>熟語帳</button>
+</div></nav>
+
+<script>
+(function(){
+  var SNAP={"days": [{"id": "2026-08-30", "data": {"date": "2026-08-30", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-09-06", "data": {"date": "2026-09-06", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-09-16", "data": {"date": "2026-09-16", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-09-26", "data": {"date": "2026-09-26", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-09-27", "data": {"date": "2026-09-27", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-09-30", "data": {"date": "2026-09-30", "note": "8/30〜9/30のポッドキャストのまとめ（推定）とStrange Houses（約6時間）", "novel": 360, "podcast": 640}}, {"id": "2026-10-07", "data": {"date": "2026-10-07", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-10-14", "data": {"date": "2026-10-14", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-10-21", "data": {"date": "2026-10-21", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-10-25", "data": {"date": "2026-10-25", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-10-29", "data": {"date": "2026-10-29", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-10-31", "data": {"date": "2026-10-31", "note": "10/1〜11/16のポッドキャストのまとめ（推定）", "podcast": 940}}, {"id": "2026-11-08", "data": {"date": "2026-11-08", "note": "台湾で英語でおしゃべり", "talk": 180}}, {"id": "2026-11-11", "data": {"date": "2026-11-11", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-11-15", "data": {"date": "2026-11-15", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-11-16", "data": {"claude": 165, "date": "2026-11-16", "fluency": 12, "grammar": 35, "idiom": 1, "messages": 30, "vocab": 59}}, {"id": "2026-11-17", "data": {"claude": 100, "date": "2026-11-17", "fluency": 19, "grammar": 26, "idiom": 26, "longest": 38, "messages": 36, "novel": 0, "vocab": 32, "words": 88}}, {"id": "2026-11-18", "data": {"claude": 195, "date": "2026-11-18", "fluency": 24, "grammar": 41, "longest": 17, "messages": 39, "vocab": 27, "words": 315}}, {"id": "2026-11-19", "data": {"claude": 55, "date": "2026-11-19", "fluency": 4, "grammar": 11, "idiom": 0, "longest": 79, "messages": 9, "podcast": 15, "vocab": 6, "words": 162}}, {"id": "2026-11-20", "data": {"claude": 25, "date": "2026-11-20", "fluency": 4, "grammar": 6, "idiom": 0, "longest": 48, "messages": 4, "vocab": 5, "words": 84}}, {"id": "2026-11-22", "data": {"claude": 5, "date": "2026-11-22", "fluency": 1, "grammar": 1, "idiom": 0, "longest": 9, "messages": 1, "note": "NHKラジオ週分（11/9-13週）：ラジオ英会話5/5・ビジネス英語5/5・シンプルイングリッシュ5/5（2周目）・タイムトライアル2/5 まとめ", "podcast": 220, "vocab": 1, "words": 9}}, {"id": "2026-11-24", "data": {"claude": 10, "fluency": 1, "grammar": 3, "idiom": 0, "longest": 8, "messages": 2, "vocab": 1, "words": 15}}, {"id": "2026-11-25", "data": {"claude": 110, "ecc": 100, "eccAuto": true, "fluency": 2, "grammar": 29, "homework": 20, "idiom": 0, "longest": 49, "messages": 12, "vocab": 30, "words": 305}}, {"id": "2026-11-26", "data": {"claude": 5, "fluency": 0, "grammar": 2, "idiom": 0, "longest": 11, "messages": 1, "vocab": 1, "words": 11}}, {"id": "2026-11-27", "data": {"date": "2026-11-27", "note": "NHKラジオ週分（11/16-20週、11/27時点）：ビジネス英語5/5・タイムトライアル5/5・シンプルイングリッシュ4/5・ラジオ英会話3/5 まとめ", "podcast": 190}}, {"id": "2026-11-30", "data": {"date": "2026-11-30", "note": "NHKラジオ4番組（ラジオ英会話15・ビジネス英語15・シンプルイングリッシュ5・タイムトライアル10分）、先週分を均等配分", "podcast": 45}}, {"id": "2026-12-01", "data": {"date": "2026-12-01", "note": "NHKラジオ4番組、先週分を均等配分", "podcast": 45}}, {"id": "2026-12-02", "data": {"date": "2026-12-02", "note": "NHKラジオ4番組、先週分を均等配分", "podcast": 45}}, {"id": "2026-12-03", "data": {"date": "2026-12-03", "note": "NHKラジオ4番組、先週分を均等配分", "podcast": 45}}, {"id": "2026-12-04", "data": {"date": "2026-12-04", "note": "NHKラジオ4番組、先週分を均等配分", "podcast": 45}}, {"id": "2026-12-06", "data": {"date": "2026-12-06", "ecc": 100, "eccAuto": true, "homework": 20}}, {"id": "2026-12-08", "data": {"claude": 80, "fluency": 10, "grammar": 15, "idiom": 0, "longest": 18, "messages": 18, "novel": 0, "talk": 30, "vocab": 13, "vocabStudy": 90, "words": 134}}, {"id": "2026-12-09", "data": {"claude": 10, "fluency": 2, "grammar": 1, "longest": 18, "messages": 2, "vocab": 1, "words": 24}}], "meta": [{"id": "level", "data": {"planStart": "2026-10-01", "quarters": 4, "goalHours": 250, "quarterHours": 125, "quarterTargets": [60, 55, 54, 54], "milestones": [{"hours": 200, "label": "200h：B2ライン"}]}}], "idioms": []};
+  function docObj(id,d){return {id:id,exists:!!d,data:function(){return d?JSON.parse(JSON.stringify(d)):undefined}};}
+  function ro(){return Promise.reject({code:"read-only"});}
+  function coll(name){
+    var rows=(SNAP[name]||[]);
+    var snap={docs:rows.map(function(r){return docObj(r.id,r.data)}),empty:rows.length===0,size:rows.length,metadata:{fromCache:false}};
+    var q={
+      onSnapshot:function(cb){setTimeout(function(){cb(snap)},0);return function(){};},
+      get:function(){return Promise.resolve(snap);},
+      where:function(){return q;},orderBy:function(){return q;},limit:function(){return q;},
+      doc:function(id){return doc(name+"/"+id);},
+      add:ro
+    };
+    return q;
+  }
+  function doc(path){
+    var i=path.lastIndexOf("/"),c=path.slice(0,i),id=path.slice(i+1);
+    var r=(SNAP[c]||[]).filter(function(x){return x.id===id})[0];
+    var s=docObj(id,r&&r.data);s.metadata={fromCache:false};
+    return {id:id,
+      onSnapshot:function(cb){setTimeout(function(){cb(s)},0);return function(){};},
+      get:function(){return Promise.resolve(s);},
+      set:ro,update:ro,delete:ro};
+  }
+  var DB={collection:coll,doc:doc};
+  window.claude={use:function(n){return Promise.resolve(n==="db"?DB:null);}};
+})();
+</script><script>
+const SKILLS=[
+  {key:"vocab",  flower:"rose",  name:"バラ",       skill:"語彙・言い換え", what:"より自然な単語や言い回しに直してもらったとき", color:"var(--rose)"},
+  {key:"grammar",flower:"tulip", name:"チューリップ",skill:"文法",          what:"語順・冠詞・前置詞などを直してもらったとき", color:"var(--tb)"},
+  {key:"idiom",  flower:"lily",  name:"ガーベラ",   skill:"イディオム",    what:"自分の英文でイディオムを使えたとき（教わっただけでは数えない）", color:"var(--lily)"},
+  {key:"fluency",flower:"sun",   name:"ひまわり",   skill:"英語だけで書けた",what:"日本語を混ぜずに、英語だけで送れたとき", color:"var(--sun)"}
+];
+const INPUTS=[
+  {key:"novel",   icon:"📖",name:"英語の小説",   weather:"日差し",what:"英語の本を読んだ時間", color:"var(--sun)"},
+  {key:"vocabStudy",icon:"📚",name:"単語の勉強", weather:"星",    what:"単語帳・単語アプリなどで英単語を勉強した時間", color:"var(--rose2)"},
+  {key:"podcast", icon:"🎧",name:"ポッドキャスト",weather:"雨",    what:"Spotifyで英語のポッドキャストを聞いた時間（ながらもOK）", color:"var(--rain)"},
+  {key:"homework",icon:"✏️",name:"宿題",         weather:"水やり",what:"ECCの予習・宿題の時間（読む・書く。半分ずつ数える）", color:"var(--can)"},
+  {key:"ecc",     icon:"🏫",name:"ECCのレッスン",weather:"肥料",  what:"ECCのレッスンを受けた時間", color:"var(--soil2)"},
+  {key:"claude",  icon:"💬",name:"Claudeとの英語",weather:"花",    what:"英語を書いた・添削を読んだ時間（Claudeが見積もって入れます）", color:"var(--rose)"},
+  {key:"talk",    icon:"🗣️",name:"英語でおしゃべり",weather:"風",what:"友だちや旅先で、英語で話した時間（レッスン以外）", color:"var(--stem)"}
+];
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayMins=d=>INPUTS.reduce((s,it)=>s+Number((d||{})[it.key]||0),0);
+function timelineHTML(qs,cur,t0,L){
+  const start=new Date((L.countFrom||"2026-08-30")+"T00:00:00");
+  const segs=qs.map(q=>({...q,from:q.from||start,pre:!q.from}));
+  const first=segs[0].from, end=segs[segs.length-1].to, span=(end-first)/86400000+1;
+  const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+  let html=`<div class="tline">`;
+  segs.forEach(q=>{
+    const days=(q.to-q.from)/86400000+1, isNow=cur&&q.name===cur.name;
+    const pct=q.target?Math.min(100,q.m/(q.target*60)*100):100;
+    const label=q.pre?`〜${md(q.to)}`:`${q.from.getMonth()+1}–${q.to.getMonth()+1}月`;
+    const hrs=q.target?`${Math.round(q.m/60)}/${q.target}h`:`${Math.round(q.m/60)}h`;
+    html+=`<div class="seg${isNow?" now":""}${q.pre?" pre":""}" style="flex:${days} 1 0"><div class="sn">${q.name}</div><div class="sb"><span style="width:${pct}%"></span></div><div class="sm">${label}</div><div class="sh">${hrs}</div></div>`;
+  });
+  const tp=Math.max(0,Math.min(100,((t0-first)/86400000)/span*100));
+  html+=`<div class="today" style="left:${tp.toFixed(1)}%"><span>今日</span></div></div>`;
+  return html;
+}
+function skillMixHTML(t){
+  const S=[["書く","rose",["claude","homework"]],["聞く","lily",["podcast"]],["話す","tulip",["ecc","talk"]],["読む","sun",["novel","homework","vocabStudy"]]];
+  const hs=S.map(s=>s[2].reduce((a,k)=>a+Number(t[k]||0)*(k==="homework"?.5:1),0)/60), tot=hs.reduce((a,b)=>a+b,0)||1;
+  return `<h3 class="lvsub">技能ごとの時間</h3><div class="mix">${S.map((s,i)=>`<div class="mixc"><svg viewBox="-14 -17 38 32" aria-hidden="true">${bloom(s[1],0,0)}</svg><b>${hs[i].toFixed(1)}h</b><span>${s[0]}・${Math.round(hs[i]/tot*100)}%</span></div>`).join("")}</div>`;
+}
+function weeklyHTML(){
+  const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const mon=new Date(t0); mon.setDate(t0.getDate()-((t0.getDay()+6)%7));
+  const weeks=[];
+  for(let w=7;w>=0;w--){const s=new Date(mon);s.setDate(mon.getDate()-7*w);let m=0;for(let d=0;d<7;d++){const dd=new Date(s);dd.setDate(s.getDate()+d);const rec=days[ymd(dd)];if(rec&&!(rec.note&&rec.note.includes("まとめ")))m+=dayMins(rec)}weeks.push({s,m,cur:w===0})}
+  const max=Math.max(12,...weeks.map(w=>w.m/60))*1.15;
+  return `<h3 class="lvsub">週ごとの時間</h3><div class="wk"><div class="wkline" style="bottom:${(10/max*100).toFixed(1)}%"><span>週10時間</span></div>${weeks.map(w=>`<div class="wkc"><div class="wkb${w.cur?" cur":""}" style="height:${(w.m/60/max*100).toFixed(1)}%">${w.m?`<span>${(w.m/60).toFixed(1)}</span>`:""}</div></div>`).join("")}</div><div class="wkl">${weeks.map(w=>`<span${w.cur?' class="cur"':""}>${w.cur?"今週":`${w.s.getMonth()+1}/${w.s.getDate()}`}</span>`).join("")}</div><p class="note">まとめて入れた推定の分（〜11/16）は除いています。</p>`;
+}
+function addMonths(s,n){const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1+n,d)}
+function hoursHTML(t){
+  const L=level||{}, start=L.planStart||"2026-12-01", nQ=Number(L.quarters||4), qH=Number(L.quarterHours||125), goal=Number(L.goalHours||qH*nQ);
+  const baseM=Number(L.baseHours||0)*60;
+  const s0=addMonths(start,0);
+  const qs=[{name:"助走",from:null,to:new Date(s0.getFullYear(),s0.getMonth(),s0.getDate()-1),target:0,m:0}];
+  for(let i=0;i<nQ;i++){const f=addMonths(start,i*3);qs.push({name:(L.quarterNames||[])[i]||`第${i+1}期`,from:f,to:new Date(f.getFullYear(),f.getMonth()+3,f.getDate()-1),target:Number((L.quarterTargets||[])[i]??qH),m:0})}
+  Object.entries(days).forEach(([id,d])=>{const m=dayMins(d);if(!m)return;const dt=new Date(id+"T00:00:00");for(const q of qs){if((!q.from||dt>=q.from)&&dt<=q.to){q.m+=m;break}}});
+  const mins=INPUTS.reduce((s,it)=>s+Number(t[it.key]||0),0)+baseM, h=mins/60, remain=Math.max(0,goal-h);
+  const now=new Date(), t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const md=d=>`${d.getMonth()+1}/${d.getDate()}`, ym=d=>`${d.getFullYear()}/${d.getMonth()+1}`;
+  const cur=qs.find(q=>(!q.from||t0>=q.from)&&t0<=q.to);
+  let nowbox;
+  if(!cur)nowbox="計画の期間が終わりました。";
+  else if(!cur.from)nowbox=`いまは<b>助走期間</b>です（${md(qs[1].from)}から第1期）。この期間の分も合計に入ります。いま ${fmt(cur.m)}。`;
+  else{const left=Math.round((cur.to-t0)/86400000)+1,need=Math.max(0,cur.target*60-cur.m);
+    nowbox=need?`<b>${cur.name}</b>（${md(cur.from)}〜${md(cur.to)}）：${fmt(cur.m)} / ${cur.target}時間。残り${left}日。<b>1週間あたり約${(need/60/left*7).toFixed(1)}時間</b>のペースで届きます。`:`<b>${cur.name}</b>の${cur.target}時間に届きました。`}
+  const chips=qs.filter(q=>q.target||q.m||q===cur).map(q=>{const isNow=q===cur, done=q.target&&q.m>=q.target*60, range=q.from?`${q.from.getMonth()+1}–${q.to.getMonth()+1}月`:`〜${md(q.to)}`;
+    const bar=q.target?`<div class="qbar"><span style="width:${Math.min(100,q.m/(q.target*60)*100)}%"></span></div>${Math.round(q.m/60)}/${q.target}h`:`<div class="qbar"></div>${Math.round(q.m/60)}h`;
+    return `<div class="q${isNow?" now":""}${done?" done":""}"><b>${q.name}</b>${range}${bar}</div>`}).join("");
+  let seg="";
+  if(baseM)seg+=`<span style="width:${Math.min(100,baseM/60/goal*100)}%;background:var(--sub)"></span>`;
+  INPUTS.forEach(it=>{const m=Number(t[it.key]||0);if(m)seg+=`<span style="width:${Math.min(100,m/60/goal*100)}%;background:${it.color}" title="${it.name} ${fmt(m)}"></span>`});
+  const legend=INPUTS.filter(it=>Number(t[it.key]||0)>0).map(it=>`<span><i style="background:${it.color}"></i>${it.name} ${fmt(t[it.key])}</span>`).join("");
+  const dl=L.deadline?addMonths(L.deadline,0):null;
+  return `<p class="kicker">HOURS</p><h2>目標スコアまで</h2><p class="part-lead">${esc(L.deadlineNote||"").replace(/\n/g,"<br>")}</p>
+    <div class="hrow" style="margin-top:8px"><span class="hbig">${(Math.floor(h*10)/10).toFixed(1)}</span><span>/ ${goal}時間</span><span style="margin-left:auto;color:var(--sub)">あと <b style="color:var(--ink)">${(Math.ceil(remain*10)/10).toFixed(1)}時間</b></span></div>
+    <div class="gwrap"><div class="gauge" role="img" aria-label="${goal}時間のうち${h.toFixed(1)}時間">${seg}</div>${(L.milestones||[]).filter(m=>m.hours<goal).map(m=>`<span class="mile" style="left:${(m.hours/goal*100).toFixed(1)}%"><span>${esc(m.label)}</span></span>`).join("")}</div>
+    <div class="legend">${legend}</div>
+    <div class="nowbox">${nowbox}</div>
+    ${timelineHTML(qs,cur,t0,L)}${skillMixHTML(t)}${weeklyHTML()}`;
+}
+function oldHoursHTML(t){
+  const L=level||{}, goal=Number(L.goalHours||200), baseM=Number(L.baseHours||0)*60;
+  const mins=INPUTS.reduce((s,it)=>s+Number(t[it.key]||0),0)+baseM, h=mins/60;
+  const remain=Math.max(0,goal-h);
+  let seg="";
+  if(baseM)seg+=`<span style="width:${Math.min(100,baseM/60/goal*100)}%;background:var(--sub)" title="これまでの分"></span>`;
+  INPUTS.forEach(it=>{const m=Number(t[it.key]||0);if(m)seg+=`<span style="width:${Math.min(100,m/60/goal*100)}%;background:${it.color}" title="${it.name} ${fmt(m)}"></span>`});
+  let w=0,active=0;const now=new Date();
+  for(let i=0;i<7;i++){const d=days[ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i))];const m=dayMins(d);w+=m;if(m)active++}
+  const perDay=w/7/60;
+  let pace;
+  if(active<3)pace=`ペースの目安は、記録が3日分たまると出ます（いま${active}日）。`;
+  else if(remain<=0)pace=`${goal}時間に届きました。`;
+  else{const n=Math.ceil(remain/perDay),e=new Date(now.getFullYear(),now.getMonth(),now.getDate()+n);pace=`直近7日は1日あたり約${fmt(Math.round(perDay*60))}。このペースだと <b>${e.getFullYear()}年${e.getMonth()+1}月${e.getDate()}日ごろ</b> に届きます。`}
+  const legend=INPUTS.map(it=>`<span><i style="background:${it.color}"></i>${it.name} ${fmt(t[it.key])}</span>`).join("")+(baseM?`<span><i style="background:var(--sub)"></i>これまでの分 ${fmt(baseM)}</span>`:"");
+  return `<h2>${goal}時間まで</h2><p class="part-lead">英語に触れた時間の合計です。${goal}時間は最初の区切り。</p>
+    <div class="hrow" style="margin-top:8px"><span class="hbig">${(Math.floor(h*10)/10).toFixed(1)}</span><span>/ ${goal}時間</span><span style="margin-left:auto;color:var(--sub)">あと <b style="color:var(--ink)">${(Math.ceil(remain*10)/10).toFixed(1)}時間</b></span></div>
+    <div class="gauge" role="img" aria-label="${goal}時間のうち${h.toFixed(1)}時間">${seg}</div>
+    <div class="legend">${legend}</div><p class="note" style="font-size:.85rem">${pace}</p>`;
+}
+const fmt=m=>{m=Number(m||0);if(m<60)return m+"分";const h=Math.floor(m/60),r=m%60;return h+"時間"+(r?r+"分":"")};
+const PER=5, MAXSHOW=14;
+let days={};            // id -> data
+let view=(()=>{try{return localStorage.getItem("eg-view")||"meadow"}catch(e){return "meadow"}})();
+let db=null, busy=false, lastGrow=null;
+
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const totals=()=>{const t={vocab:0,grammar:0,idiom:0,fluency:0,messages:0,novel:0,vocabStudy:0,podcast:0,homework:0,ecc:0,claude:0,talk:0};for(const d of Object.values(days)){for(const k in t)t[k]+=Number(d[k]||0)}return t};
+
+/* ---------- flower drawing (original simple illustrations) ---------- */
+function stemPath(x,base,h){return `<path d="M${x} ${base} C ${x-3} ${base-h*.4}, ${x+3} ${base-h*.7}, ${x} ${base-h}" stroke="var(--stem)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}
+function leaf(x,y,dir,s=1){return `<path d="M${x} ${y} q ${10*dir*s} ${-10*s} ${18*dir*s} ${-4*s} q ${-8*dir*s} ${8*s} ${-18*dir*s} ${4*s}z" fill="var(--leaf)"/>`}
+const PAL=["#FF5D73","#FF8FAB","#FFB347","#FFD23F","#F25C3B","#B388EB","#7E5BEF","#4D96FF","#6CC4F0","#FFFFFF","#FF7AC6","#FF9F6E","#E63946","#FFC2D1"];
+const PAL_TULIP=["#FF5D73","#FFD23F","#4D96FF","#6CC4F0","#FFFFFF","#E63946"];
+const dk=(c,p)=>`color-mix(in srgb,${c} ${p}%,#2a1a2a)`;
+function colorFor(type,seed){ if(type==="tulip")return PAL_TULIP[Math.floor(seed*PAL_TULIP.length)]; return PAL[Math.floor(seed*PAL.length)]; }
+function flatBloom(type,x,top,c){
+  if(type==="rose"){return `<g><circle cx="${x}" cy="${top}" r="11" fill="${c}"/><circle cx="${x+1.5}" cy="${top-1.5}" r="7" fill="${dk(c,82)}"/><circle cx="${x+2}" cy="${top-2}" r="3.4" fill="${dk(c,64)}"/></g>`}
+  if(type==="tulip"){return `<g><path d="M${x-9} ${top-9} L${x-4.5} ${top-4} L${x} ${top-12} L${x+4.5} ${top-4} L${x+9} ${top-9} C ${x+10} ${top+4}, ${x+6} ${top+11}, ${x} ${top+11} C ${x-6} ${top+11}, ${x-10} ${top+4}, ${x-9} ${top-9} Z" fill="${c}"/><path d="M${x} ${top-12} L${x+4.5} ${top-4} C ${x+4} ${top+4}, ${x+2} ${top+10}, ${x} ${top+11} C ${x-2} ${top+10}, ${x-4} ${top+4}, ${x-4.5} ${top-4} Z" fill="${dk(c,84)}"/></g>`}
+  if(type==="lily"){let g="";for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const px=x+Math.cos(a)*9.5,py=top+Math.sin(a)*9.5;g+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="5.6" ry="3.4" transform="rotate(${(a*180/Math.PI).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${c}"/>`}return `<g>${g}<circle cx="${x}" cy="${top}" r="5" fill="${dk(c,72)}"/></g>`}
+  if(type==="sun"){let g="";for(let i=0;i<10;i++){const a=i*Math.PI/5;g+=`<ellipse cx="${x+Math.cos(a)*9.5}" cy="${top+Math.sin(a)*9.5}" rx="5.8" ry="3.2" transform="rotate(${i*36} ${x+Math.cos(a)*9.5} ${top+Math.sin(a)*9.5})" fill="${c}"/>`}return `<g>${g}<circle cx="${x}" cy="${top}" r="6" fill="${c==="#FFD23F"||c==="#FFB347"?"#7A4A1E":"#FFD23F"}"/></g>`}
+}
+function bloom(type,x,top){
+  if(type==="rose"){return `<g><circle cx="${x}" cy="${top}" r="11" fill="var(--rb)"/><circle cx="${x+2}" cy="${top-2}" r="7.5" fill="var(--rb2)"/><path d="M${x-4} ${top} a4.5 4.5 0 1 1 6 3" stroke="var(--rb3)" stroke-width="2" fill="none"/><path d="M${x-9} ${top+6} q9 7 18 0" stroke="var(--rb3)" stroke-width="2.4" fill="none"/></g>`}
+  if(type==="tulip"){return `<g><ellipse cx="${x}" cy="${top-1}" rx="9" ry="12" fill="var(--tb3)"/><path d="M${x+1} ${top+11} C ${x+10} ${top+10}, ${x+11} ${top-4}, ${x+6} ${top-12} C ${x+3} ${top-13}, ${x} ${top-10}, ${x-1} ${top-6} C ${x+2} ${top+1}, ${x+2} ${top+7}, ${x+1} ${top+11} Z" fill="var(--tb)"/><path d="M${x} ${top+11} C ${x-9} ${top+10}, ${x-10} ${top-3}, ${x-5} ${top-11} C ${x-1} ${top-14}, ${x+5} ${top-10}, ${x+5} ${top-3} C ${x+5} ${top+4}, ${x+3} ${top+10}, ${x} ${top+11} Z" fill="var(--tb2)"/><path d="M${x-5} ${top+6} C ${x-7} ${top+1}, ${x-7} ${top-5}, ${x-4} ${top-9}" stroke="#fff" stroke-width="1.4" fill="none" opacity=".45" stroke-linecap="round"/></g>`}
+  if(type==="lily"){let g=`<path d="M${x} ${top+8} Q${x+4} ${top-8} ${x+18} ${top-4}" stroke="var(--stem)" stroke-width="2" fill="none"/>`;
+    [[x+5,top-1],[x+11,top-3],[x+17,top-1]].forEach(([bx,by])=>{g+=`<path d="M${bx-4} ${by+2} Q${bx} ${by-6} ${bx+4} ${by+2} q-2 3 -4 1 q-2 2 -4 -1z" fill="var(--lily)" stroke="var(--lily-edge)" stroke-width="1"/>`});return `<g>${g}</g>`}
+  if(type==="sun"){let g="";for(let i=0;i<12;i++){const a=i*Math.PI/6;g+=`<ellipse cx="${x+Math.cos(a)*10}" cy="${top+Math.sin(a)*10}" rx="5.5" ry="2.8" transform="rotate(${i*30} ${x+Math.cos(a)*10} ${top+Math.sin(a)*10})" fill="var(--sun)"/>`}return `<g>${g}<circle cx="${x}" cy="${top}" r="6.5" fill="var(--sun2)"/></g>`}
+}
+function bud(type,x,top){
+  const c={rose:"var(--rb)",tulip:"var(--tb)",lily:"var(--lily)",sun:"var(--sun)"}[type];
+  return `<ellipse cx="${x}" cy="${top}" rx="4.5" ry="7" fill="${c}" stroke="var(--leaf)" stroke-width="2"/>`;
+}
+function plant(type,x,base,stage,extraClass=""){
+  // stage: 0 seed,1 sprout,2 stem,3 bud,4 half,5 bloom
+  const H=type==="lily"?52:(type==="sun"?70:58);
+  let s="";
+  if(stage===0){s=`<ellipse cx="${x}" cy="${base-2}" rx="4" ry="2.6" fill="var(--soil2)"/>`}
+  else if(stage===1){s=stemPath(x,base,12)+leaf(x,base-8,-1,.6)+leaf(x,base-10,1,.6)}
+  else{
+    const h=stage===2?H*.5:stage===3?H*.75:stage===4?H*.9:H;
+    s=stemPath(x,base,h)+leaf(x,base-h*.35,-1)+leaf(x,base-h*.55,1,.85);
+    if(stage===3)s+=bud(type,x,base-h-4);
+    if(stage===4)s+=`<g transform="translate(${x} ${base-h-6}) scale(.7) translate(${-x} ${-(base-h-6)})">${bloom(type,x,base-h-6)}</g>`;
+    if(stage===5)s+=bloom(type,x,base-h-6);
+  }
+  return `<g class="${extraClass}">${s}</g>`;
+}
+function bedSVG(sk,points){
+  const W=900,Hh=150,base=128;
+  const full=Math.floor(points/PER), rest=points%PER;
+  const shown=Math.min(full,MAXSHOW);
+  let g=`<rect x="0" y="${base}" width="${W}" height="${Hh-base}" fill="var(--soil)"/>`;
+  for(let i=0;i<24;i++){g+=`<circle cx="${(i*37+11)%W}" cy="${base+6+(i*7)%14}" r="1.6" fill="var(--soil2)"/>`}
+  const slots=MAXSHOW+1, step=(W-140)/slots;
+  for(let i=0;i<shown;i++){
+    const x=150+i*step+((i*13)%9-4);
+    const isNew=lastGrow&&lastGrow.key===sk.key&&lastGrow.bloomed&&i===shown-1;
+    g+=plant(sk.flower,x,base,5,isNew?"pop":"");
+  }
+  const x=150+shown*step;
+  const isNew=lastGrow&&lastGrow.key===sk.key&&!lastGrow.bloomed;
+  if(full<MAXSHOW||rest>0)g+=plant(sk.flower,x,base,rest,isNew?"pop":"");
+  if(full>MAXSHOW)g+=`<text x="${W-14}" y="${base-8}" text-anchor="end" font-size="16" fill="var(--sub)">ほか ${full-MAXSHOW} 株</text>`;
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${sk.name}：${full}株が咲いて、次の株は${rest}/${PER}"><title>${sk.name}の花壇</title>${g}</svg>`;
+}
+
+/* ---------- sky (inputs) ---------- */
+function skySVG(td){
+  const W=900,H=135;
+  const n=Number(td.novel||0),v=Number(td.vocabStudy||0),p=Number(td.podcast||0),h=Number(td.homework||0),e=Number(td.ecc||0);
+  let g="";
+  // sun = novel
+  const sx=150,sy=50,k=Math.min(n,120)/120,sr=12+k*12;
+  let rays="";for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=sr+4,r2=sr+8+k*10;rays+=`<line x1="${sx+Math.cos(a)*r1}" y1="${sy+Math.sin(a)*r1}" x2="${sx+Math.cos(a)*r2}" y2="${sy+Math.sin(a)*r2}" stroke="var(--sun)" stroke-width="3" stroke-linecap="round"/>`}
+  g+=`<g opacity="${n?1:0}">${rays}<circle cx="${sx}" cy="${sy}" r="${sr}" fill="var(--sun)"/></g>`;
+  // stars = vocab study
+  const vx=265,vy=40;
+  let stars="";const vn=Math.min(Math.ceil(v/15),6);
+  for(let i=0;i<vn;i++){const a=i*1.15,sx2=vx+Math.cos(a)*22,sy2=vy+Math.sin(a)*13;stars+=`<path d="M${sx2} ${sy2-6} L${sx2+1.8} ${sy2-1.8} L${sx2+6} ${sy2} L${sx2+1.8} ${sy2+1.8} L${sx2} ${sy2+6} L${sx2-1.8} ${sy2+1.8} L${sx2-6} ${sy2} L${sx2-1.8} ${sy2-1.8}z" fill="var(--rose2)"/>`}
+  g+=`<g opacity="${v?1:0}">${stars}</g>`;
+  // cloud + rain = podcast
+  const cx=380,cy=40;
+  let drops="";const dn=Math.min(Math.ceil(p/10),12);
+  for(let i=0;i<dn;i++){const x=cx-32+(i%6)*13,y=68+Math.floor(i/6)*16+(i%2)*5;drops+=`<path d="M${x} ${y} q-4 6 0 9 q4 -3 0 -9z" fill="var(--rain)"/>`}
+  g+=`<g opacity="${p?1:0}"><circle cx="${cx-18}" cy="${cy+6}" r="14" fill="var(--cloud)" stroke="var(--cloud-edge)"/><circle cx="${cx+2}" cy="${cy-4}" r="19" fill="var(--cloud)" stroke="var(--cloud-edge)"/><circle cx="${cx+24}" cy="${cy+6}" r="14" fill="var(--cloud)" stroke="var(--cloud-edge)"/><rect x="${cx-18}" y="${cy+4}" width="42" height="16" fill="var(--cloud)"/><line x1="${cx-30}" y1="${cy+20}" x2="${cx+36}" y2="${cy+20}" stroke="var(--cloud-edge)"/></g>${drops}`;
+  // watering can = homework
+  const wx=600,wy=36;
+  let wd="";const wn=Math.min(Math.ceil(h/10),8);
+  for(let i=0;i<wn;i++){wd+=`<circle cx="${wx+52+(i%3)*5+Math.floor(i/3)*3}" cy="${wy+12+i*7}" r="2.2" fill="var(--rain)"/>`}
+  g+=`<g opacity="${h?1:0}"><rect x="${wx}" y="${wy+8}" width="34" height="28" rx="5" fill="var(--can)"/><path d="M${wx+34} ${wy+18} L${wx+50} ${wy+2}" stroke="var(--can)" stroke-width="5" stroke-linecap="round"/><path d="M${wx+4} ${wy+10} q13 -18 26 0" stroke="var(--can)" stroke-width="3.5" fill="none"/></g>${wd}`;
+  // fertilizer = ecc
+  const fx=810,fy=34;
+  let sp="";const fn=e?Math.min(Math.ceil(e/10),8):0;
+  for(let i=0;i<fn;i++){const a=-Math.PI*.9+i*(Math.PI*.8/Math.max(fn-1,1)),x=fx+Math.cos(a)*34,y=fy+22+Math.sin(a)*30;sp+=`<path d="M${x} ${y-5} L${x+1.5} ${y-1.5} L${x+5} ${y} L${x+1.5} ${y+1.5} L${x} ${y+5} L${x-1.5} ${y+1.5} L${x-5} ${y} L${x-1.5} ${y-1.5}z" fill="var(--sun)"/>`}
+  g+=`<g opacity="${e?1:0}"><path d="M${fx-16} ${fy+6} L${fx+16} ${fy+6} L${fx+20} ${fy+44} L${fx-20} ${fy+44}z" fill="var(--soil2)"/><path d="M${fx-16} ${fy+6} q16 -8 32 0" stroke="var(--soil)" stroke-width="3" fill="none"/><circle cx="${fx}" cy="${fy+26}" r="7" fill="var(--leaf)"/></g>${sp}`;
+  // captions
+  const cap=[[sx,INPUTS[0],n],[vx,INPUTS[1],v],[cx+3,INPUTS[2],p],[wx+25,INPUTS[3],h],[fx,INPUTS[4],e]];
+  cap.forEach(([x,it,m])=>{if(m)g+=`<text x="${x}" y="${H-8}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--sub)">${it.weather} ${fmt(m)}</text>`});
+  if(!n&&!v&&!p&&!h&&!e)g+=`<text x="${W/2-50}" y="62" text-anchor="middle" font-size="24" fill="var(--sub)">今日の空はまだ静か。読んだり聞いたりすると、天気が変わります</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="今日の天気：小説${n}分、単語${v}分、ポッドキャスト${p}分、宿題${h}分、ECC${e}分"><title>今日の天気</title>${g}</svg>`;
+}
+
+/* ---------- level (now -> goal) ---------- */
+let level=null, levelLoaded=false;
+const SKILLSET=[
+  {key:"listening",name:"聞く",feeds:"ポッドキャスト・ECCで伸ばす"},
+  {key:"speaking", name:"話す",feeds:"ECCで伸ばす"},
+  {key:"reading",  name:"読む",feeds:"英語の小説・単語の勉強・ECCの予習で伸ばす"},
+  {key:"writing",  name:"書く",feeds:"Claudeとの英語・ECCの予習で伸ばす"}
+];
+const CEFR=["A2","B1","B2","C1"];
+function toPos(test,s){
+  s=Number(s);
+  const tbl={TOEIC:[[0,0],[225,0],[550,1],[785,2],[945,3],[990,3.3]],IELTS:[[0,0],[3,.3],[4,1],[5.5,2],[7,3],[8.5,4],[9,4]]}[test];
+  if(!tbl||isNaN(s))return null;
+  for(let i=1;i<tbl.length;i++){const[a,pa]=tbl[i-1],[b,pb]=tbl[i];if(s<=b)return Math.max(0,Math.min(4,pa+(s-a)/(b-a||1)*(pb-pa)))}
+  return 4;
+}
+const cefrOf=p=>CEFR[Math.min(3,Math.floor(p))];
+const esc=v=>String(v??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LV=[
+  {cefr:"A2", desc:"かんたんな日常のやりとりならできる"},
+  {cefr:"B1", desc:"身近な話題なら、なんとかできる"},
+  {cefr:"B1+",desc:"慣れた話題ならスムーズにできる"},
+  {cefr:"B2", desc:"初めての話題でも、だいたいできる"},
+  {cefr:"B2+",desc:"複雑な話題も、安定してできる（IELTS 6.5ライン）"}
+];
+const SKF={listening:"lily",speaking:"tulip",reading:"sun",writing:"rose"};
+const STG=["芽","茎","つぼみ","半分咲き","満開"];
+function writeBar(){
+  const vals=Object.values(days), lg=Math.max(0,...vals.map(d=>Number(d.longest||0))), wd=vals.reduce((s,d)=>s+Number(d.words||0),0);
+  return `<div class="wbar"><div class="feeds">いちばん長い英文 <b>${lg}語</b> ／ IELTSライティングは250語以上（書いた合計 ${wd}語）</div><div class="lrb"><i style="width:${Math.min(100,lg/250*100).toFixed(1)}%;background:var(--rose)"></i></div></div>`;
+}
+function testsHTML(L){
+  const ts=(L.tests||[]).slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  if(!ts.length)return "";
+  const rows=ts.map(t=>{const bars=(t.l!=null&&t.r!=null)?`<div class="lr"><span class="lrl">L</span><div class="lrb"><i style="width:${(t.l/495*100).toFixed(1)}%;background:var(--rain)"></i></div><b>${t.l}</b><span class="lrl">R</span><div class="lrb"><i style="width:${(t.r/495*100).toFixed(1)}%;background:var(--tulip)"></i></div><b>${t.r}</b></div>`:"";
+    return `<div class="ts"><div class="tsh"><span class="tsd">${t.date?esc(t.date).replace(/-/g,"/"):"学生時代"}</span><span class="tsn">${esc(t.name)}</span><b class="tss">${esc(t.score)}</b></div>${t.detail?`<div class="feeds">${esc(t.detail)}</div>`:""}${bars}</div>`}).join("");
+  const focus=(L.focus||[]).length?`<div class="focus"><b>伸ばしたいところ</b><ol>${L.focus.map(f=>`<li>${esc(f)}</li>`).join("")}</ol></div>`:"";
+  return `<h3 class="lvsub">これまでのスコア</h3>${rows}${focus}`;
+}
+function renderLevel(){
+  const el=document.getElementById("level");
+  const L=level||{}, c=L.current||{}, gl=L.goal||{}, sk=L.skills||{};
+  const cp=c.score!=null?toPos(c.test,c.score):null, gp=gl.score!=null?toPos(gl.test,gl.score):null;
+  const pct=p=>(p/4*100).toFixed(1)+"%";
+  let ladder=`<div class="ladder">`;
+  CEFR.forEach((n,i)=>{ladder+=`<span class="seg" style="left:${(i*25+12.5)}%">${n}</span>`;if(i)ladder+=`<span class="tick" style="left:${i*25}%"></span>`});
+  if(cp!=null&&gp!=null&&gp>cp)ladder+=`<span class="gapband" style="left:${pct(cp)};width:${((gp-cp)/4*100).toFixed(1)}%"></span>`;
+  if(cp!=null)ladder+=`<span class="marker cur" style="left:${pct(cp)}"><span>いま</span></span>`;
+  {const l2=L.line2, p2=l2&&l2.score!=null?toPos(l2.test,l2.score):null; if(p2!=null)ladder+=`<span class="marker line2" style="left:${pct(p2)}"><span>${esc(l2.label||"ライン1")}</span></span>`;}
+  if(gp!=null)ladder+=`<span class="marker goal" style="left:${pct(gp)}"><span>目標</span></span>`;
+  ladder+=`</div>`;
+  const facts=`<div class="lv-facts">
+    <div>いま：<b>${c.score!=null?esc(c.test)+" "+esc(c.score):"未設定"}</b>${c.date?`（${esc(c.date)}）`:""}${cp!=null?`　≈ ${cefrOf(cp)}`:""}</div>
+    <div>目標：<b>${gl.score!=null?esc(gl.test)+" "+esc(gl.score):"未設定"}</b>${gp!=null?`　≈ ${cefrOf(gp)}`:""}</div>
+    </div>`;
+  const skills=`<p class="note" style="margin-top:14px;font-size:.82rem"><b style="color:var(--stem)">緑の文字</b>＝B2ライン　<b style="color:var(--rose)">ピンクの文字</b>＝IELTS 6.5</p><div class="skills">`+SKILLSET.map(s=>{const v=Number(sk[s.key]||0);
+    let d="";for(let i=1;i<=5;i++)d+=`<span class="dw"><button class="fl${i===v?" on":""}${i<v?" past":""}${i===4?" tgt":""}${i===5?" tgt5":""}" data-skill="${s.key}" data-v="${i}" aria-label="${s.name}を${LV[i-1].cefr}（${STG[i-1]}）にする" ${db?"":"disabled"}><svg viewBox="-26 -96 54 100" aria-hidden="true">${plant(SKF[s.key],0,0,i)}</svg></button><small>${LV[i-1].cefr}</small></span>`;
+    const es=(L.estimates||{})[s.key];
+    const est=es?`<div class="est">Claudeの見立て：<b>${esc(es.cefr)}</b>${es.date?`（${esc(es.date)}）`:""}${es.note?`<br><span class="feeds">${esc(es.note)}</span>`:""}</div>`:"";
+    return `<div class="skill"><div class="top"><span>${s.name}</span><span class="feeds">自己評価</span></div><div class="dots">${d}</div><div class="lvnow">${v?`いま <b>${LV[v-1].cefr}</b>（${STG[v-1]}）：${LV[v-1].desc}`:"丸を押して、いまの段階を選んでください"}</div><div class="feeds">${s.feeds}</div>${s.key==="writing"?writeBar():""}${est}</div>`}).join("")+`</div>`;
+  const edit=`<details class="lv-edit"><summary>スコアを更新する</summary><form id="lvForm">
+    <select name="which"><option value="current">いま</option><option value="goal">目標</option></select>
+    <select name="test"><option>TOEIC</option><option>IELTS</option></select>
+    <input name="score" type="number" step="0.5" min="0" max="990" placeholder="スコア" required style="width:7em">
+    <input name="date" type="month" aria-label="受けた月">
+    <button type="submit" ${db?"":"disabled"}>保存</button></form></details>`;
+  document.getElementById("hours").innerHTML=hoursHTML(totals());
+  el.innerHTML=`<p class="kicker">LEVEL</p><h2>いまのレベルと目標</h2>${levelLoaded||!db?"":'<p class="part-lead">読み込み中…</p>'}${ladder}${facts}${skills}${testsHTML(L)}${edit}
+    
+    <p class="note">花を押すと自己評価を変えられます。</p>`;
+}
+async function saveLevel(next){
+  const prev=level; level=next; renderLevel();
+  try{await db.doc("meta/level").set(next);setStatus("レベルを保存しました。")}catch(err){level=prev;renderLevel();setStatus("レベルを保存できませんでした。")}
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-skill]"); if(!b||!db)return;
+  const L=JSON.parse(JSON.stringify(level||{}));L.skills=L.skills||{};
+  const v=Number(b.dataset.v);L.skills[b.dataset.skill]=(L.skills[b.dataset.skill]===v?v-1:v);
+  saveLevel(L);
+});
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="lvForm")return; e.preventDefault(); if(!db)return;
+  const f=new FormData(e.target), which=f.get("which"), entry={test:f.get("test"),score:Number(f.get("score"))};
+  if(f.get("date"))entry.date=f.get("date");
+  const L=JSON.parse(JSON.stringify(level||{}));L[which]=entry;
+  if(which==="current"){L.history=L.history||[];L.history.push(entry)}
+  saveLevel(L);
+});
+
+/* ---------- meadow (all flowers together) ---------- */
+const rnd=s=>{const x=Math.sin(s*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const ZOOMS=[1,1.6,2.4,3.4];
+let zoomIdx=(()=>{try{const v=Number(localStorage.getItem("eg-zoom"));return v>=0&&v<ZOOMS.length?v:0}catch(e){return 0}})();
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-zoom]"); if(!b||b.disabled)return;
+  const el0=document.getElementById("mz"), ratio=el0&&el0.scrollWidth>el0.clientWidth?(el0.scrollLeft+el0.clientWidth/2)/el0.scrollWidth:.5;
+  zoomIdx=Math.max(0,Math.min(ZOOMS.length-1,zoomIdx+Number(b.dataset.zoom)));
+  try{localStorage.setItem("eg-zoom",String(zoomIdx))}catch(err){}
+  lastGrow=null; render();
+  const el=document.getElementById("mz"); if(el)el.scrollLeft=Math.max(0,ratio*el.scrollWidth-el.clientWidth/2);
+});
+function meadowHTML(t,td){
+  const W=900,H=440, GOAL=Number((((level||{}).milestones||[])[0]||{}).hours||200), HPF=Number((level||{}).hoursPerFlower||2), NF=Math.round(GOAL/HPF);
+  const SPEC=[{f:"rose",name:"書く",fl:"バラ",keys:["claude","homework"]},{f:"lily",name:"聞く",fl:"ガーベラ",keys:["podcast"]},{f:"tulip",name:"話す",fl:"チューリップ",keys:["ecc","talk"]},{f:"sun",name:"読む",fl:"ひまわり",keys:["novel","homework","vocabStudy"]}];
+  const cnt=SPEC.map(s=>Math.floor(s.keys.reduce((a,k)=>a+Number(t[k]||0)*(k==="homework"?.5:1),0)/60/HPF));
+  const pools=SPEC.map((s,i)=>Array(cnt[i]).fill(s.f)), seq=[];
+  while(pools.some(p=>p.length))pools.forEach(p=>{for(let j=0;j<3&&p.length;j++)seq.push(p.pop())});
+  const ROWS=[{b:214,s:.7,w:.31,sh:44},{b:262,s:.9,w:.27,sh:56},{b:320,s:1.12,w:.23,sh:68},{b:392,s:1.4,w:.19,sh:82}];
+  const yAt=(ri,x)=>ROWS[ri].b+Math.sin(x/120+ri*1.7)*6;
+  const slots=[];
+  ROWS.forEach((r,ri)=>{const n=Math.round(NF*r.w);for(let i=0;i<n;i++)slots.push({ri,x:(i+.5)/n*W+(rnd(ri*97+i+.3)-.5)*(W/n*.55),o:rnd(ri*97+i+.91),j:rnd(ri*97+i+.47),c:rnd(ri*131+i*7+.17)})});
+  while(slots.length>NF)slots.pop();
+  const filledN=Math.min(slots.length,seq.length);
+  slots.slice().sort((a,b)=>a.o-b.o).slice(0,filledN).sort((a,b)=>a.ri-b.ri||a.x-b.x).forEach((sl,i)=>{sl.f=seq[i]});
+  const mix=(v,p)=>`color-mix(in srgb,var(${v}) ${p}%,var(--paper))`;
+  let g=`<defs><linearGradient id="egsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--paper)"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#egsky)"/>`;
+  g+=`<svg x="0" y="0" width="900" height="135" viewBox="0 0 900 135">${skySVG(td||{}).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</svg>`;
+  g+=`<path d="M0 158 C 160 126, 320 150, 470 134 S 770 120, 900 146 L900 ${H} L0 ${H}Z" fill="${mix("--leaf",20)}"/>`;
+  g+=`<path d="M0 186 C 210 164, 390 194, 570 172 S 830 166, 900 184 L900 ${H} L0 ${H}Z" fill="${mix("--leaf",32)}"/>`;
+  ROWS.forEach((r,ri)=>{
+    const sh=[58,68,80,92][ri], dark=mix("--stem",sh), light=mix("--leaf",sh);
+    if(ri>0){const pr=ROWS[ri-1];g+=`<rect x="0" y="${(pr.b+pr.s*10).toFixed(1)}" width="${W}" height="${H}" fill="${mix("--leaf",sh-22)}"/>`}
+    slots.filter(sl=>sl.ri===ri).forEach(sl=>{
+      const y=yAt(ri,sl.x), s=r.s, len=r.sh*(.8+sl.j*.4), tx=sl.x+(sl.j-.5)*8*s, ty=y-len;
+      if(sl.f){
+        const k=s*(sl.f==="lily"?1.0:sl.f==="sun"?1.15:1.35);
+        g+=`<path d="M${sl.x.toFixed(1)} ${y.toFixed(1)} Q ${(sl.x+(sl.j-.5)*14*s).toFixed(1)} ${(y-len*.5).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${dark}" stroke-width="${(2.2*s).toFixed(1)}" fill="none" stroke-linecap="round"/>`;
+        g+=`<path d="M${(sl.x).toFixed(1)} ${(y-len*.45).toFixed(1)} q ${(9*s).toFixed(1)} ${(-9*s).toFixed(1)} ${(16*s).toFixed(1)} ${(-3*s).toFixed(1)} q ${(-7*s).toFixed(1)} ${(7*s).toFixed(1)} ${(-16*s).toFixed(1)} ${(3*s).toFixed(1)}z" fill="${light}"/>`;
+        g+=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${k.toFixed(2)}) translate(${(-tx).toFixed(1)} ${(-ty).toFixed(1)})">${flatBloom(sl.f,tx,ty,colorFor(sl.f,sl.c))}</g>`;
+      }
+    });
+    let m="";const step=15*r.s;
+    for(let x=-12;x<W+24;x+=step){const y=yAt(ri,x),rr=(12+rnd(x*.37+ri*3.1)*7)*r.s;m+=`<circle cx="${x.toFixed(1)}" cy="${(y+rr*.5).toFixed(1)}" r="${rr.toFixed(1)}" fill="${rnd(x*.13+ri)>.45?dark:light}"/>`}
+    g+=m;
+  });
+  const n=filledN, done=n>=NF;
+  if(done)g+=`<text x="${W/2}" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="var(--stem)">お花畑が完成しました</text>`;
+  const summary=done?"お花畑が完成しました":`${n} ／ ${NF}本　（${HPF}時間で1本）`;
+  return `<div class="bed"><div class="mz" id="mz"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="お花畑：${summary}" style="width:${ZOOMS[zoomIdx]*100}%"><title>お花畑</title>${g}</svg></div><div class="mzc"><button data-zoom="-1" aria-label="縮小" ${zoomIdx===0?"disabled":""}>−</button><button data-zoom="1" aria-label="拡大" ${zoomIdx===ZOOMS.length-1?"disabled":""}>＋</button></div><p class="cap">${summary}</p></div>`;
+}
+function meadowHTML2(t,td){
+  const W=900,H=440,top=150,bottom=H-12, GOAL=Number((((level||{}).milestones||[])[0]||{}).hours||200), HPF=Number((level||{}).hoursPerFlower||2), NF=Math.round(GOAL/HPF);
+  const SPEC=[{f:"rose",name:"書く",fl:"バラ",keys:["claude","homework"]},{f:"lily",name:"聞く",fl:"ガーベラ",keys:["podcast"]},{f:"tulip",name:"話す",fl:"チューリップ",keys:["ecc","talk"]},{f:"sun",name:"読む",fl:"ひまわり",keys:["novel"]}];
+  const cnt=SPEC.map(s=>Math.floor(s.keys.reduce((a,k)=>a+Number(t[k]||0),0)/60/HPF));
+  let types=[];SPEC.forEach((s,i)=>{for(let j=0;j<cnt[i];j++)types.push(s.f)});
+  types=types.slice(0,NF).map((f,i)=>({f,o:rnd(i*7.13+.21)})).sort((a,b)=>a.o-b.o).map(x=>x.f);
+  const COLS=Math.ceil(Math.sqrt(NF*2.2)),ROWS=Math.ceil(NF/COLS),kk=Math.min(1.6,Math.sqrt(200/NF)),slots=[];
+  for(let i=0;i<NF;i++){const c=i%COLS,r=Math.floor(i/COLS);slots.push({x:(c+.5)/COLS*W+(rnd(i+.3)-.5)*(W/COLS*.6),y:top+16+(r+.5)/ROWS*(bottom-top-16)+(rnd(i+.6)-.5)*12,s:(.5+(r/ROWS)*.6)*kk,o:rnd(i+.91)})}
+  slots.slice().sort((a,b)=>a.o-b.o).forEach((sl,i)=>{sl.f=types[i]||null});
+  slots.sort((a,b)=>a.y-b.y);
+  let g=`<svg x="0" y="0" width="900" height="135" viewBox="0 0 900 135">${skySVG(td||{}).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</svg><path d="M0 ${top-4} C 180 ${top-28}, 360 ${top+6}, 540 ${top-12} S 820 ${top-24}, 900 ${top-6} L900 ${H} L0 ${H}Z" fill="var(--meadow)"/>`;
+  for(let i=0;i<46;i++){const x=rnd(i+.11)*W,y=top+8+rnd(i+.53)*(bottom-top-8);g+=`<path d="M${x} ${y} l-3 -7 M${x} ${y} l0 -9 M${x} ${y} l3 -7" stroke="var(--leaf)" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>`}
+  slots.forEach(sl=>{g+=sl.f?`<g transform="translate(${sl.x.toFixed(1)} ${sl.y.toFixed(1)}) scale(${sl.s.toFixed(3)}) translate(${(-sl.x).toFixed(1)} ${(-sl.y).toFixed(1)})">${plant(sl.f,sl.x,sl.y,5)}</g>`:`<ellipse cx="${sl.x.toFixed(1)}" cy="${(sl.y-1).toFixed(1)}" rx="${(2.4+sl.s*2).toFixed(1)}" ry="${(1.4+sl.s).toFixed(1)}" fill="var(--soil2)" opacity=".4"/>`});
+  const n=types.length, done=n>=NF;
+  const summary=(done?"お花畑が完成しました！　":`${HPF}時間で1本。${GOAL}時間で完成：いま ${n}本 ／ ${NF}本　`)+SPEC.map((s,i)=>`${s.fl}（${s.name}）${cnt[i]}`).join("・");
+  return `<div class="bed"><div class="mz" id="mz"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="お花畑：${summary}" style="width:${ZOOMS[zoomIdx]*100}%"><title>お花畑</title>${g}</svg></div><div class="mzc"><button data-zoom="-1" aria-label="縮小" ${zoomIdx===0?"disabled":""}>−</button><button data-zoom="1" aria-label="拡大" ${zoomIdx===ZOOMS.length-1?"disabled":""}>＋</button></div><p class="cap">${summary}</p></div>`;
+}
+function meadowHTMLOld(t,td){
+  const W=900,H=440,top=150,bottom=H-12;
+  const items=[];
+  SKILLS.forEach((sk,si)=>{
+    const p=t[sk.key],full=Math.floor(p/PER),rest=p%PER;
+    for(let i=0;i<full;i++)items.push({sk,stage:5,seed:si*1000+i+1,isNew:!!(lastGrow&&lastGrow.key===sk.key&&lastGrow.bloomed&&i===full-1)});
+    if(rest>0)items.push({sk,stage:rest,seed:si*1000+777,isNew:!!(lastGrow&&lastGrow.key===sk.key&&!lastGrow.bloomed)});
+  });
+  const n=items.length, boost=n<=6?1.9:n<=15?1.55:n<=40?1.25:1;
+  items.sort((a,b)=>rnd(a.seed+.9)-rnd(b.seed+.9));
+  items.forEach((it,i)=>{const d=rnd(it.seed+.37);
+    if(n<=15){it.x=70+(i+.5)/n*(W-140)+(rnd(it.seed)-.5)*40;it.y=top+(.4+.6*d)*(bottom-top)}
+    else{it.x=28+rnd(it.seed)*(W-56);it.y=top+d*(bottom-top)}
+    it.s=(.55+d*.6)*boost});
+  items.sort((a,b)=>a.y-b.y);
+  let g=`<svg x="0" y="0" width="900" height="135" viewBox="0 0 900 135">${skySVG(td||{}).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")}</svg><path d="M0 ${top-4} C 180 ${top-28}, 360 ${top+6}, 540 ${top-12} S 820 ${top-24}, 900 ${top-6} L900 ${H} L0 ${H}Z" fill="var(--meadow)"/>`;
+  for(let i=0;i<46;i++){const x=rnd(i+.11)*W,y=top+8+rnd(i+.53)*(bottom-top-8);g+=`<path d="M${x} ${y} l-3 -7 M${x} ${y} l0 -9 M${x} ${y} l3 -7" stroke="var(--leaf)" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>`}
+  items.forEach(it=>{g+=`<g transform="translate(${it.x} ${it.y}) scale(${it.s.toFixed(3)}) translate(${-it.x} ${-it.y})">${plant(it.sk.flower,it.x,it.y,it.stage,it.isNew?"pop":"")}</g>`});
+  if(!items.length)g+=`<text x="${W/2}" y="${(top+H)/2}" text-anchor="middle" font-size="18" fill="var(--sub)">英語でやりとりすると、ここに花が咲きます</text>`;
+  const summary=SKILLS.map(sk=>`${sk.name} ${Math.floor(t[sk.key]/PER)}株`).join("・");
+  return `<div class="bed"><div class="mz" id="mz"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="お花畑：${summary}" style="width:${ZOOMS[zoomIdx]*100}%"><title>お花畑</title>${g}</svg></div><div class="mzc"><button data-zoom="-1" aria-label="縮小" ${zoomIdx===0?"disabled":""}>−</button><button data-zoom="1" aria-label="拡大" ${zoomIdx===ZOOMS.length-1?"disabled":""}>＋</button></div><p class="cap">${summary}${zoomIdx>0?"　（横にスクロールできます）":""}</p></div>`;
+}
+
+/* ---------- render ---------- */
+function render(){
+  const t=totals();
+  document.getElementById("totalMsgs").textContent=t.messages;
+  document.getElementById("hours").innerHTML=hoursHTML(t);
+  {const hm=INPUTS.reduce((s,it)=>s+Number(t[it.key]||0),0), bl=SKILLS.reduce((s,sk)=>s+Math.floor(Number(t[sk.key]||0)/PER),0);
+   {const tdd=days[today()]||{}, tf=SKILLS.reduce((s,sk)=>s+Number(tdd[sk.key]||0),0); document.getElementById("todaySum").textContent=`今日：${fmt(dayMins(tdd))}・花 +${tf}`;}
+   {const itemsOf=d=>{const a=INPUTS.filter(it=>Number(d[it.key]||0)>0).map(it=>`<span class="chip"><i style="background:${it.color}"></i>${it.name} ${fmt(d[it.key])}</span>`);const f=SKILLS.reduce((s,sk)=>s+Number(d[sk.key]||0),0);if(f)a.push(`<span class="chip"><i style="background:var(--rose2)"></i>花 +${f}</span>`);if(Number(d.messages||0))a.push(`<span class="chip">英語のメッセージ ${d.messages}通</span>`);if(Number(d.words||0))a.push(`<span class="chip">書いた英語 ${d.words}語${d.longest?`（最長${d.longest}語）`:""}</span>`);return a.join("")};
+    const tid=today(), tdx=days[tid]||{}, ids=Object.keys(days).filter(id=>id!==tid).sort().reverse();
+    document.getElementById("todayList").innerHTML=`<div class="day is-today"><div class="dh"><b>今日 ${tid.slice(5).replace("-","/")}</b><span>${fmt(dayMins(tdx))}</span></div><div class="chips">${itemsOf(tdx)||'<span class="empty-s">まだ記録がありません</span>'}</div></div>`;
+    document.getElementById("dayList").innerHTML=ids.map(id=>{const d=days[id];return `<div class="day"><div class="dh"><b>${id.replace(/-/g,"/")}</b><span>${fmt(dayMins(d))}</span></div>${d.note?`<div class="dn">${esc(d.note)}</div>`:""}<div class="chips">${itemsOf(d)}</div></div>`}).join("")||'<p class="note">まだありません</p>';}
+   document.getElementById("month").innerHTML=monthHTML();
+   document.getElementById("kpis").innerHTML=`<div class="kpi"><b>${(hm/60).toFixed(1)}<small>時間</small></b><span>英語に触れた時間</span></div><div class="kpi"><b>${(()=>{const hp=Number((level||{}).hoursPerFlower||2),nf=Math.round(200/hp);return Math.min(nf,[["claude","homework"],["podcast"],["ecc","talk"],["novel"]].reduce((s,ks)=>s+Math.floor(ks.reduce((a,k)=>a+Number(t[k]||0),0)/60/hp),0))+`<small>/${nf}本</small>`})()}</b><span>お花畑</span></div><div class="kpi"><b>${t.messages}<small>通</small></b><span>英語のメッセージ</span></div>`;}
+  const td=days[today()]||{};
+  document.querySelectorAll(".viewtabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+  const garden=document.getElementById("garden");
+  garden.innerHTML=(view==="meadow"?"":`<div class="bed"><span class="bed-label"><strong>今日の天気</strong>　インプット</span>${skySVG(td)}</div>`)+(view==="meadow"?meadowHTML(t,td):SKILLS.map(sk=>{
+    const p=t[sk.key], full=Math.floor(p/PER);
+    return `<div class="bed"><span class="bed-label"><strong>${sk.name}</strong>　${sk.skill}　${full}株</span>${bedSVG(sk,p)}</div>`;
+  }).join(""));
+  document.getElementById("inputs").innerHTML=INPUTS.map(it=>{
+    const m=Number(td[it.key]||0);
+    return `<div class="ctrl"><div class="name">${it.icon} ${it.name}<span class="tag">${it.weather}</span></div>
+      <p class="what">${it.what}</p>
+      <div class="row"><span class="count">${m}<small>分・今日</small></span>
+      <button class="undo" data-k="${it.key}" data-d="-15" ${m>0?"":"disabled"} aria-label="${it.name}を15分戻す">−15</button>
+      <button class="add" data-k="${it.key}" data-d="15" ${db?"":"disabled"}>＋15</button>
+      <button class="add more" data-k="${it.key}" data-d="30" ${db?"":"disabled"}>＋30</button></div>
+      <span class="next">合計 ${fmt(t[it.key])}</span></div>`;
+  }).join("");
+  document.getElementById("controls").innerHTML=SKILLS.map(sk=>{
+    const p=t[sk.key], rest=PER-(p%PER);
+    return `<div class="ctrl"><div class="name"><span class="dot" style="background:${sk.color}"></span>${sk.name}（${sk.skill}）</div>
+      <p class="what">${sk.what}</p>
+      <div class="row"><span class="count">${p}<small>回</small></span>
+      <button class="undo" data-k="${sk.key}" data-d="-1" ${(td[sk.key]||0)>0?"":"disabled"} aria-label="${sk.name}を1つ戻す">−1</button>
+      <button class="add" data-k="${sk.key}" data-d="1" ${db?"":"disabled"}>＋1</button></div>
+      <span class="next">次の花まで あと${rest}回・今日 ${td[sk.key]||0}回</span></div>`;
+  }).join("")+`<div class="ctrl"><div class="name"><span class="dot" style="background:var(--line)"></span>英語のメッセージ</div>
+      <p class="what">英語を使って送ったメッセージの数（日本語まじりも含む）</p>
+      <div class="row"><span class="count">${td.messages||0}<small>今日</small></span>
+      <button class="undo" data-k="messages" data-d="-1" ${(td.messages||0)>0?"":"disabled"} aria-label="メッセージ数を1つ戻す">−1</button>
+      <button class="add" data-k="messages" data-d="1" ${db?"":"disabled"}>＋1</button></div>
+      <span class="next">合計 ${t.messages}回</span></div>`;
+  const tb=document.querySelector("#logTable tbody");
+  const ids=Object.keys(days).sort().reverse();
+  tb.innerHTML=ids.length?ids.map(id=>{const d=days[id];return `<tr><td>${id.replace(/-/g,"/")}</td><td>${d.messages||0}</td><td>${d.vocab||0}</td><td>${d.grammar||0}</td><td>${d.idiom||0}</td><td>${d.fluency||0}</td><td>${d.novel||0}</td><td>${d.vocabStudy||0}</td><td>${d.podcast||0}</td><td>${d.homework||0}</td><td>${d.ecc||0}</td><td>${d.claude||0}</td><td>${d.talk||0}</td></tr>`}).join("")
+    :`<tr><td colspan="13" class="empty">まだ記録がありません。英語で送ったら「＋1」を押してください。</td></tr>`;
+}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-k]"); if(!b||!db||busy)return;
+  const k=b.dataset.k, d=Number(b.dataset.d), id=today();
+  const cur=days[id]||{};
+  const before=Number(cur[k]||0), after=Math.max(0,before+d);
+  if(after===before)return;
+  busy=true;
+  const tBefore=totals()[k]||0;
+  const next={...cur,[k]:after,date:id};
+  days[id]=next;
+  const sk=SKILLS.find(s=>s.key===k), inp=INPUTS.find(s=>s.key===k);
+  if(sk&&d>0){lastGrow={key:k,bloomed:(tBefore+1)%PER===0}} else lastGrow=null;
+  render();
+  if(inp)setStatus(d>0?`${inp.name}を${d}分記録しました。`:`${inp.name}を${-d}分戻しました。`);
+  else setStatus(d>0?(sk?(lastGrow&&lastGrow.bloomed?`${sk.name}がひと株咲きました。`:`${sk.name}が少し育ちました。`):"メッセージを1つ記録しました。"):"1つ戻しました。");
+  try{await db.doc("days/"+id).set(next)}catch(err){days[id]=cur;render();setStatus("保存できませんでした。もう一度押してください。")}
+  busy=false;
+});
+let statusTimer=null;
+let monthOffset=0;
+function monthHTML(){
+  const now=new Date(), base=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
+  const y=base.getFullYear(), m=base.getMonth(), nd=new Date(y,m+1,0).getDate(), lead=(base.getDay()+6)%7;
+  let cells=["月","火","水","木","金","土","日"].map(w=>`<div class="cw">${w}</div>`).join("");
+  for(let i=0;i<lead;i++)cells+=`<div></div>`;
+  const tot={};INPUTS.forEach(it=>tot[it.key]=0);let tm=0,active=0,fl=0,msgs=0,wd=0;const tid=today();
+  for(let d=1;d<=nd;d++){
+    const id=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`, rec=days[id]||{};
+    const mm=dayMins(rec), f=SKILLS.reduce((s,sk)=>s+Number(rec[sk.key]||0),0);
+    INPUTS.forEach(it=>tot[it.key]+=Number(rec[it.key]||0)); tm+=mm; fl+=f; msgs+=Number(rec.messages||0); wd+=Number(rec.words||0);
+    if(mm||f)active++;
+    const lv=mm===0?(f?1:0):mm<30?1:mm<60?2:mm<120?3:4;
+    cells+=`<div class="cd lv${lv}${(rec.note&&rec.note.includes("まとめ"))?" sum":""}${id===tid?" td":""}" title="${id}：${fmt(mm)}${f?`・花+${f}`:""}${rec.note?"（"+esc(rec.note)+"）":""}"><span class="dn2">${d}</span>${lv?`<svg viewBox="-26 -96 54 100" aria-hidden="true">${plant(["rose","tulip","lily","sun"][d%4],0,0,Math.min(5,lv+1))}</svg>`:""}</div>`;
+  }
+  const chips=INPUTS.filter(it=>tot[it.key]>0).map(it=>`<span class="chip"><i style="background:${it.color}"></i>${it.name} ${fmt(tot[it.key])}</span>`).join("");
+  return `<div class="month"><div class="mh"><button class="mnav" data-mon="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="mnav" data-mon="1" aria-label="次の月" ${monthOffset>=0?"disabled":""}>›</button></div>
+    <div class="mstats"><div><b>${(tm/60).toFixed(1)}</b><span>時間</span></div><div><b>${active}</b><span>記録した日</span></div><div><b>${fl}</b><span>花の＋</span></div><div><b>${wd}</b><span>書いた単語</span></div></div>
+    <div class="cal">${cells}</div>
+    <div class="legend2"><span>英語に触れた時間が長い日ほど咲きます（30分未満：茎 → 2時間以上：満開）</span><span style="margin-left:10px"><i class="cd sum"></i> まとめて入れた日（推定）</span></div>
+    ${chips?`<div class="chips">${chips}</div>`:""}</div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-mon]");if(!b||b.disabled)return;monthOffset=Math.min(0,monthOffset+Number(b.dataset.mon));render();});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-copy]"); if(!b)return;
+  const txt=(document.getElementById(b.dataset.copy)||{}).textContent||"";
+  try{navigator.clipboard.writeText(txt).then(()=>setStatus("コピーしました。チャットに貼り付けて、時間を書き換えてください。"),()=>setStatus("コピーできませんでした。"))}catch(err){setStatus("コピーできませんでした。")}
+});
+function setStatus(t){const el=document.getElementById("status");el.textContent=t;clearTimeout(statusTimer);if(t)statusTimer=setTimeout(()=>{el.textContent=""},4000)}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-view]"); if(!b)return;
+  view=b.dataset.view; try{localStorage.setItem("eg-view",view)}catch(err){}
+  lastGrow=null; render();
+});
+
+render();
+renderLevel();
+const PAGES=["garden","log","time","level","idioms"];
+let idioms={}, idFilter="all", idLoaded=false;
+function renderIdioms(){
+  const el=document.getElementById("idioms"); if(!el)return;
+  const all=Object.entries(idioms).map(([id,d])=>({id,...d})).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))||String(a.phrase||"").localeCompare(String(b.phrase||"")));
+  const used=all.filter(x=>x.used).length;
+  const list=all.filter(x=>idFilter==="all"||(idFilter==="used"?x.used:!x.used));
+  const chip=(k,l)=>`<button data-idf="${k}" aria-pressed="${idFilter===k}">${l}</button>`;
+  const cards=list.map(x=>`<article class="idc${x.used?" used":""}"><p class="ph">${esc(x.phrase)}</p><p class="mn">${esc(x.meaning)}</p>${x.example?`<p class="ex">${esc(x.example)}</p>`:""}${x.exampleJa?`<p class="exj">${esc(x.exampleJa)}</p>`:""}<div class="meta"><span>${esc(String(x.date||"").replace(/-/g,"/"))} に登録</span><button data-iduse="${esc(x.id)}" aria-pressed="${!!x.used}">${x.used?"✔ 使えた":"使えたら押す"}</button></div></article>`).join("");
+  el.innerHTML=`<p class="kicker">IDIOMS</p><h2 style="margin-top:0">熟語帳</h2><p class="part-lead">添削で紹介された熟語がたまっていきます。登録 ${all.length}個・使えた ${used}個。自分の英文で使えたら、すずらんの花が咲きます（花はClaudeが数えます）。</p><div class="idf" role="group" aria-label="絞り込み">${chip("all","すべて")}${chip("todo","まだ使っていない")}${chip("used","使えた")}</div><div class="idlist">${cards||`<p class="part-lead">${idLoaded||!db?"ここに表示する熟語はまだありません。":"読み込み中…"}</p>`}</div>`;
+}
+document.addEventListener("click",async e=>{
+  const f=e.target.closest("button[data-idf]"); if(f){idFilter=f.dataset.idf;renderIdioms();return}
+  const u=e.target.closest("button[data-iduse]"); if(!u||!db)return;
+  const id=u.dataset.iduse, cur=idioms[id]; if(!cur)return;
+  const next={...cur,used:!cur.used,usedDate:!cur.used?ymd(new Date()):null};
+  idioms[id]=next; renderIdioms();
+  try{await db.doc("idioms/"+id).set(next)}catch(err){idioms[id]=cur;renderIdioms();setStatus("保存できませんでした。もう一度押してください。")}
+});
+renderIdioms();
+function showPage(p){
+  if(!PAGES.includes(p))p="garden";
+  document.querySelectorAll(".page").forEach(el=>{el.hidden=el.dataset.page!==p});
+  document.querySelectorAll(".bnav button").forEach(b=>{if(b.dataset.go===p)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-go]"); if(!b)return;
+  if(location.hash!=="#"+b.dataset.go)location.hash=b.dataset.go; else showPage(b.dataset.go);
+});
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1)));
+showPage(location.hash.slice(1));
+(async()=>{
+  const timer=setTimeout(()=>setStatus("記録を読み込めませんでした。ページを開き直してください。"),10000);
+  db=(window.claude&&window.claude.use)?await window.claude.use("db"):null;
+  if(!db){clearTimeout(timer);setStatus("このページでは記録を保存できません。claude.aiで開いてください。");render();return}
+  db.collection("days").onSnapshot(snap=>{
+    clearTimeout(timer);
+    const next={};snap.docs.forEach(d=>{next[d.id]=d.data()||{}});
+    days=next; if(!busy)render(); renderLevel();
+  },err=>{clearTimeout(timer);setStatus("記録を読み込めませんでした（"+err.code+"）。")});
+  db.collection("idioms").onSnapshot(snap=>{
+    const next={};snap.docs.forEach(d=>{next[d.id]=d.data()||{}});
+    idioms=next;idLoaded=true;renderIdioms();
+  },err=>{idLoaded=true;renderIdioms()});
+  db.doc("meta/level").onSnapshot(s=>{
+    let d=null;try{d=(s&&s.exists!==false&&typeof s.data==="function")?s.data():null}catch(e){}
+    level=d||null;levelLoaded=true;renderLevel();
+  },err=>{levelLoaded=true;renderLevel()});
+  render();
+})();
+</script>
+<div style="position:fixed;left:8px;bottom:8px;z-index:9999;font:12px/1.4 system-ui,sans-serif;background:rgba(255,255,255,.9);color:#333;border:1px solid #ccc;border-radius:999px;padding:3px 10px">2026年12月9日時点の記録（閲覧用）</div></body>
+</html>
