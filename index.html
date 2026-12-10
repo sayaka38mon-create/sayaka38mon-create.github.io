@@ -1,120 +1,181 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>さやかのサイト集</title>
-<meta name="claude:search" content="自分で作ったWebサイトへのリンクをまとめた目次ページ。図書館のカード目録の引き出しのように、読書・進路・旅のサイトをカードで並べ、押すとそれぞれのサイトが開く。リンク集、ポータル、ブックマーク集。">
+<meta name="description" content="旅する・学ぶ・読む。自分で作ったサイトを、仕切りのあるお弁当箱みたいに並べた目次です。">
+<meta name="claude:search" content="自分で作ったWebサイトへのリンクをまとめた目次ページ。旅・学び・読書の3つの区画に、イラスト入りのタイルを並べたお弁当箱のようなデザイン。押すとそれぞれのサイトが開く。リンク集、ポータル、旅のしおり。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 自分の本棚の目次。静かで、ちょっとうれしい。
-   IDEA: 図書館のカード目録 — 引き出しから、作ったサイトのカードが顔を出している。
-   PICTURE: 開いた引き出しと、色つきの見出しタブのついたカードの束。
-   COLOUR and TYPE: 深いプラムの地、白いカード、カードの赤い罫線。見出しはM PLUS Rounded 1c、本文はNoto Sans JP。
-   LAYOUT: 上に題字と引き出しの絵 → カテゴリごとのカード一覧。スマホは1列。 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15101a);--ink:light-dark(#2a1f2d,#f1e9f2);--sub:light-dark(#6e6070,#b8a9ba);--line:light-dark(#eadfe8,#3a2e3d);--plum:light-dark(#4a2545,#2b1630);--card:light-dark(#ffffff,#211826);--rule:#e2453c;--read:#e2453c;--learn:#2f6fd6;--trip:#1f9e8a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
-a:focus-visible{outline:3px solid var(--learn);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{
+  --ground:#E4F1F8; --ink:#12243A; --sub:#2E4561; --sky:#7EC3E3; --sun:#F2C14E;
+  --trip:#F6CDBF; --learn:#BFE2F2; --read:#FBE3A1; --coral:#D9735C;
+  --round:'M PLUS Rounded 1c', sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{max-width:1180px;margin:0 auto;padding:48px 24px 72px}
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+
+/* hero */
+.hero{grid-column:1/-1;min-height:230px;background:var(--ink);color:#fff;border-radius:28px;padding:36px 40px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.hero svg.deco{position:absolute;right:-60px;top:-90px;width:320px;height:320px}
+.hero .txt{position:relative;display:flex;flex-direction:column;gap:10px}
+.eyebrow{margin:0;font-size:13px;letter-spacing:.24em;color:var(--sky);font-weight:700}
+h1{margin:0;font-family:var(--round);font-weight:800;font-size:48px;line-height:1.1}
+.lead{margin:0;font-size:16px;line-height:1.8;color:#C9DDEA}
+.chips{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.chips a{padding:8px 16px;border-radius:999px;color:var(--ink);font-size:14px;font-weight:700;transition:transform .2s}
+.chips a:hover{transform:translateY(-2px)}
+
+/* boxes */
+.box{border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+.box.trip{grid-column:1/-1;background:var(--trip)}
+.box.learn{grid-column:span 2;background:var(--learn)}
+.box.read{grid-column:span 1;background:var(--read)}
+.box-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2{margin:0;font-family:var(--round);font-weight:800;font-size:26px}
+.box-head span{font-size:14px;color:var(--sub)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));grid-auto-rows:170px;grid-auto-flow:dense;gap:12px}
+.read .tiles{grid-template-columns:1fr;grid-auto-rows:minmax(170px,1fr);flex:1}
+
+/* tile */
+.tile{background:#fff;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:relative;overflow:hidden;transition:transform .2s ease, box-shadow .2s ease}
+.tile:hover,.tile:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,36,58,.12)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.tile.wide{grid-column:span 2}
+.tile.tall{grid-column:span 2;grid-row:span 2}
+.tile .art svg{display:block;width:100%;height:100%}
+.tile .art{position:absolute;right:12px;top:12px;width:58px;height:58px}
+.tile.wide .art,.tile.tall .art{width:116px;height:87px;right:8px;top:8px}
+.tile.tall .art{width:170px;height:128px;right:14px;top:14px}
+.read .tile .art{width:84px;height:84px}
+.tile h3{margin:0;position:relative;font-family:var(--round);font-weight:800;font-size:16px;line-height:1.3}
+.tile.wide h3,.tile.tall h3{font-size:22px}
+.tile p{margin:0;position:relative;font-size:13px;line-height:1.5;color:var(--sub)}
+.when{position:absolute;top:14px;left:16px;padding:3px 10px;border-radius:999px;background:var(--ground);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.04em}
+.when.next{background:var(--ink);color:#fff}
+
+footer{margin-top:28px;text-align:center;font-size:12px;color:var(--sub)}
+
+@media (max-width:900px){
+  .box.learn,.box.read{grid-column:1/-1}
+  .read .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:160px}
+}
+@media (max-width:600px){
+  .page{padding:20px 14px 56px}
+  .bento{gap:14px}
+  .hero{padding:28px 24px;min-height:200px;border-radius:24px}
+  .hero svg.deco{width:170px;height:170px;right:-62px;top:-72px}
+  h1{font-size:34px}
+  .lead{font-size:14px}
+  .box{padding:18px 14px;border-radius:24px}
+  h2{font-size:22px}
+  .tiles,.read .tiles{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
+  .tile{padding:14px}
+  .tile .art{width:46px;height:46px;right:10px;top:10px}
+  .tile.wide .art,.tile.tall .art{width:96px;height:72px}
+  .tile.tall{grid-row:span 1;grid-column:span 2}
+  .tile.wide h3,.tile.tall h3{font-size:19px}
+  .tile.phone-wide{grid-column:span 2}
+  .read .tile .art{width:46px;height:46px}
+  .tile.tall .art{width:96px;height:72px;right:8px;top:8px}
+  .tile p{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.tile,.chips a{transition:none}}
 </style>
 </head>
 <body>
-
-<style>
-.hero{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) 0 0}
-.hero h1{margin:0;font:800 clamp(32px,6vw,48px)/1.1 "M PLUS Rounded 1c",sans-serif;text-wrap:balance}
-.hero p{margin:10px 0 0;color:#e7d6e5;max-width:32em}
-.drawer{display:block;width:100%;max-width:760px;height:auto;margin:clamp(20px,4vw,36px) auto 0}
-.peek{transition:transform .25s ease}
-.drawer:hover .peek{transform:translateY(-6px)}
-</style>
-<header class="hero">
- <div class="wrap">
-  <h1>さやかのサイト集</h1>
-  <p>これまでに作ったサイトの目次です。カードを押すと、そのサイトが開きます。</p>
-  <svg class="drawer" viewBox="0 0 760 250" role="img" aria-label="カード目録の引き出しから、色つきのタブがついたカードが顔を出している絵">
-   <defs>
-    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58b52"/><stop offset="1" stop-color="#9c6431"/></linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b4c24"/><stop offset="1" stop-color="#8f5a2c"/></linearGradient>
-    <g id="cd"><rect x="0" y="0" width="300" height="150" rx="6" fill="#fff"/><rect x="0" y="22" width="300" height="2.5" fill="#e2453c"/><rect x="18" y="40" width="170" height="6" rx="3" fill="#d9cdd8"/><rect x="18" y="56" width="120" height="6" rx="3" fill="#e8dfe7"/></g>
-   </defs>
-   <ellipse cx="380" cy="244" rx="330" ry="8" fill="#000" opacity=".25"/>
-   <g class="peek">
-    <g transform="translate(150 40)"><use href="#cd"/><rect x="200" y="-16" width="70" height="22" rx="5" fill="#1f9e8a"/></g>
-    <g transform="translate(180 62)"><use href="#cd"/><rect x="40" y="-16" width="70" height="22" rx="5" fill="#1f9e8a"/></g>
-    <g transform="translate(210 84)"><use href="#cd"/><rect x="150" y="-16" width="70" height="22" rx="5" fill="#2f6fd6"/></g>
-    <g transform="translate(240 106)"><use href="#cd"/><rect x="60" y="-16" width="70" height="22" rx="5" fill="#2f6fd6"/></g>
-    <g transform="translate(270 128)"><use href="#cd"/><rect x="190" y="-16" width="70" height="22" rx="5" fill="#e2453c"/></g>
-   </g>
-   <path d="M90 150 L670 150 L700 236 L60 236 Z" fill="url(#wood)"/>
-   <path d="M60 236 L90 150 L90 160 L72 236 Z" fill="url(#side)"/>
-   <path d="M700 236 L670 150 L670 160 L688 236 Z" fill="url(#side)"/>
-   <rect x="60" y="150" width="640" height="6" fill="#e0ae7b" opacity=".7"/>
-   <rect x="330" y="180" width="100" height="34" rx="5" fill="#f4ead8" stroke="#7b4c24" stroke-width="3"/>
-   <rect x="345" y="190" width="70" height="4" rx="2" fill="#b9a88f"/>
-   <rect x="345" y="200" width="46" height="4" rx="2" fill="#b9a88f"/>
-   <path d="M362 224 h36 a6 6 0 0 1 -6 8 h-24 a6 6 0 0 1 -6 -8z" fill="#5c3a1c"/>
-  </svg>
- </div>
-</header>
-
-<style>
-.list{padding:clamp(28px,5vw,56px) 0 64px}
-.grp{margin-top:36px}.grp:first-child{margin-top:0}
-.gh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:800 22px/1.3 "M PLUS Rounded 1c",sans-serif}
-.gh i{width:14px;height:14px;border-radius:4px;background:var(--c)}
-.gh small{font:500 14px/1 "Noto Sans JP",sans-serif;color:var(--sub)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
-.card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:30px 20px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:inherit;text-decoration:none;box-shadow:0 1px 0 var(--line),0 12px 24px -20px rgba(40,10,40,.5);transition:transform .15s ease,box-shadow .15s ease}
-.card::before{content:"";position:absolute;left:0;right:0;top:18px;height:2px;background:var(--rule);opacity:.8}
-.card .tab{position:absolute;top:-1px;right:18px;padding:2px 12px 3px;border-radius:0 0 6px 6px;background:var(--c);color:#fff;font-size:12px;font-weight:700}
-.card h3{margin:6px 0 0;font:800 19px/1.4 "M PLUS Rounded 1c",sans-serif}
-.card .url{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
-.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)}
-.card .go{font-weight:700;color:var(--c);white-space:nowrap}
-.card .dt{font-variant-numeric:tabular-nums;white-space:nowrap}
-.card:hover{transform:translateY(-3px);box-shadow:0 1px 0 var(--line),0 18px 30px -20px rgba(40,10,40,.6)}
-.note{margin:40px 0 0;font-size:13px;color:var(--sub)}
-</style>
-<main class="list wrap" id="list" aria-label="サイトの一覧"></main>
+<main class="page">
+  <div class="bento" id="bento">
+    <header class="hero">
+      <svg class="deco" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="120" fill="#7EC3E3"/><circle cx="150" cy="150" r="72" fill="#12243A"/><circle cx="150" cy="150" r="30" fill="#F2C14E"/></svg>
+      <div class="txt">
+        <p class="eyebrow">SAYAKA'S SITES</p>
+        <h1>さやかのサイト集</h1>
+        <p class="lead">旅する・学ぶ・読む。仕切りで分けた、お弁当箱みたいな目次です。</p>
+      </div>
+      <nav class="chips" id="chips" aria-label="区画へ移動"></nav>
+    </header>
+  </div>
+  <footer>2026年12月10日 更新</footer>
+</main>
 
 <script>
-{
-const CATS=[
- {id:"read",name:"読む",c:"var(--read)"},
- {id:"learn",name:"学ぶ・進路",c:"var(--learn)"},
- {id:"trip",name:"旅する",c:"var(--trip)"}
+const ART = {
+  aurora:'<svg viewBox="0 0 120 90"><circle cx="96" cy="18" r="5" fill="#F2C14E"/><path d="M0 40 Q30 10 60 34 T120 26" stroke="#7FD3B0" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M0 58 Q34 30 64 52 T120 44" stroke="#7EC3E3" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 90 L40 62 L66 80 L84 68 L120 90 Z" fill="#12243A"/></svg>',
+  mitten:'<svg viewBox="0 0 80 80"><path d="M24 70 L24 34 Q24 16 40 16 Q56 16 56 34 L56 70 Z" fill="#D9735C"/><path d="M24 44 Q12 40 14 30 Q20 24 26 34" fill="#D9735C"/><rect x="22" y="62" width="36" height="10" rx="3" fill="#F6CDBF"/></svg>',
+  sunset:'<svg viewBox="0 0 80 80"><circle cx="40" cy="44" r="16" fill="#F2C14E"/><rect x="4" y="44" width="72" height="30" fill="#7EC3E3"/><path d="M10 54 Q20 50 30 54 T50 54 T70 54 M16 64 Q26 60 36 64 T56 64" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 44 L22 32 L34 44 Z" fill="#12243A"/></svg>',
+  pagoda:'<svg viewBox="0 0 80 80"><path d="M14 30 L40 16 L66 30 Z M18 48 L40 36 L62 48 Z M20 66 L40 54 L60 66 Z" fill="#D9735C"/><rect x="30" y="30" width="20" height="6" fill="#12243A"/><rect x="32" y="48" width="16" height="6" fill="#12243A"/><rect x="34" y="66" width="12" height="10" fill="#12243A"/></svg>',
+  temple:'<svg viewBox="0 0 80 80"><path d="M6 34 Q20 30 40 28 Q60 30 74 34 Q78 24 72 20 Q66 28 40 24 Q14 28 8 20 Q2 24 6 34 Z" fill="#D9735C"/><rect x="16" y="34" width="48" height="8" fill="#12243A"/><rect x="20" y="42" width="8" height="28" fill="#D9735C"/><rect x="52" y="42" width="8" height="28" fill="#D9735C"/><rect x="32" y="48" width="16" height="22" rx="2" fill="#F2C14E"/><rect x="10" y="70" width="60" height="4" fill="#12243A"/></svg>',
+  lantern:'<svg viewBox="0 0 80 80"><path d="M40 6 L40 16" stroke="#12243A" stroke-width="3"/><ellipse cx="40" cy="40" rx="20" ry="24" fill="#D9735C"/><path d="M28 22 L52 22 M28 58 L52 58" stroke="#F2C14E" stroke-width="5" stroke-linecap="round"/><path d="M40 64 L40 76" stroke="#F2C14E" stroke-width="3"/></svg>',
+  crane:'<svg viewBox="0 0 80 80"><path d="M8 46 L40 34 L30 58 Z" fill="#3E8FBF"/><path d="M40 34 L72 46 L50 58 Z" fill="#7EC3E3"/><path d="M30 58 L40 34 L50 58 L40 66 Z" fill="#12243A"/><path d="M40 34 L58 14 L54 20 L62 16" stroke="#D9735C" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 58 L14 66" stroke="#12243A" stroke-width="4" stroke-linecap="round"/></svg>',
+  steam:'<svg viewBox="0 0 80 80"><path d="M10 64 Q40 76 70 64 L66 52 L14 52 Z" fill="#7EC3E3"/><path d="M28 44 Q22 34 28 26 Q34 18 28 10 M40 44 Q34 34 40 26 Q46 18 40 10 M52 44 Q46 34 52 26 Q58 18 52 10" stroke="#D9735C" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>',
+  flower:'<svg viewBox="0 0 120 90"><g fill="#F2B8C6"><circle cx="40" cy="30" r="9"/><circle cx="52" cy="38" r="9"/><circle cx="28" cy="38" r="9"/><circle cx="34" cy="50" r="9"/><circle cx="46" cy="50" r="9"/></g><circle cx="40" cy="41" r="6" fill="#F2C14E"/><g fill="#7EC3E3"><circle cx="86" cy="40" r="8"/><circle cx="96" cy="48" r="8"/><circle cx="78" cy="50" r="8"/><circle cx="90" cy="58" r="8"/></g><path d="M0 90 L120 90 L120 80 Q60 70 0 80 Z" fill="#7FBF8F"/></svg>',
+  town:'<svg viewBox="0 0 80 80"><rect x="8" y="34" width="22" height="34" fill="#F6CDBF"/><path d="M6 34 L19 22 L32 34 Z" fill="#D9735C"/><rect x="34" y="24" width="20" height="44" fill="#BFE2F2"/><rect x="58" y="40" width="16" height="28" fill="#FBE3A1"/><rect x="4" y="68" width="72" height="4" fill="#12243A"/></svg>',
+  sprout:'<svg viewBox="0 0 80 80"><path d="M40 72 L40 36" stroke="#12243A" stroke-width="3"/><path d="M40 52 Q22 48 18 30 Q36 34 40 50 Z" fill="#3E8FBF"/><path d="M40 42 Q58 38 62 20 Q44 24 40 40 Z" fill="#7EC3E3"/></svg>',
+  snow:'<svg viewBox="0 0 80 80"><path d="M10 70 L30 40 L42 54 L54 34 L72 70 Z" fill="#3E8FBF"/><path d="M30 40 L36 48 L24 49 Z M54 34 L60 44 L48 44 Z" fill="#FFFFFF"/><circle cx="58" cy="16" r="8" fill="#F2C14E"/></svg>',
+  speech:'<svg viewBox="0 0 80 80"><rect x="8" y="12" width="44" height="30" rx="12" fill="#3E8FBF"/><path d="M18 42 L16 52 L28 42 Z" fill="#3E8FBF"/><rect x="30" y="34" width="42" height="28" rx="12" fill="#BFE2F2"/><path d="M62 62 L64 72 L52 62 Z" fill="#BFE2F2"/></svg>',
+  balance:'<svg viewBox="0 0 80 80"><path d="M40 12 L40 66" stroke="#12243A" stroke-width="3"/><path d="M14 24 L66 24" stroke="#12243A" stroke-width="3"/><path d="M14 24 L6 46 L22 46 Z M66 24 L58 46 L74 46 Z" fill="none" stroke="#3E8FBF" stroke-width="2"/><path d="M4 46 Q14 56 24 46 Z" fill="#3E8FBF"/><path d="M56 46 Q66 56 76 46 Z" fill="#F2C14E"/><rect x="28" y="66" width="24" height="6" rx="2" fill="#12243A"/></svg>',
+  books:'<svg viewBox="0 0 80 80"><rect x="14" y="20" width="14" height="52" rx="3" fill="#E9A93B"/><rect x="32" y="12" width="14" height="60" rx="3" fill="#12243A"/><rect x="50" y="26" width="14" height="46" rx="3" fill="#3E8FBF" transform="rotate(10 57 49)"/></svg>',
+  magazine:'<svg viewBox="0 0 80 80"><rect x="16" y="10" width="46" height="60" rx="4" fill="#E9A93B" transform="rotate(-6 39 40)"/><rect x="24" y="22" width="30" height="20" rx="3" fill="#FFFFFF" transform="rotate(-6 39 32)"/><path d="M24 52 L52 49 M24 60 L46 58" stroke="#12243A" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+
+const BASE = 'https://sayaka38mon-create.github.io/';
+// size: 'wide' = 横2マス, 'tall' = 2×2マス
+const BOXES = [
+  { id:'trip', name:'旅する', note:'これからの旅と、行った旅', chip:'#F6CDBF', items:[
+    { path:'iceland-2027/', art:'aurora', title:'アイスランド旅行 2027', desc:'冬のアイスランド、みんなで6日間', when:'2027.1', next:true, size:'wide' },
+    { path:'gear-note/', art:'mitten', title:'アイスランド装備ノート', desc:'寒さ対策の買い物と分担' },
+    { path:'tokyo-bay/', art:'sunset', title:'東京湾ぐるり', desc:'アクアラインで房総へ、石と夕日の日帰り', when:'2026.12', next:true },
+    { path:'nikko/', art:'pagoda', title:'日光お寺めぐり', desc:'スペーシアXで、お寺と温泉', when:'2027 春', next:true },
+    { path:'taipei-2027/', art:'temple', title:'台北 暮らすつもり旅', desc:'住人のつもりで過ごす、下見の4泊5日', when:'2027 夏', next:true },
+    { path:'taiwan-2026/', art:'lantern', title:'台湾旅行 2026', desc:'台南と台北、ひとり旅', when:'2026.11', size:'wide' },
+    { path:'hiroshima/', art:'crane', title:'広島 旅のしおり', desc:'名建築と名画をめぐる、1泊2日', when:'2026.10' },
+    { path:'kusatsu/', art:'steam', title:'草津湯けむり日帰り', desc:'温泉2つと湯もみショー', when:'2026.10' }
+  ]},
+  { id:'learn', name:'学ぶ', note:'進路と語学', chip:'#BFE2F2', items:[
+    { path:'english-garden/', art:'flower', title:'English Garden', desc:'英語に触れた時間で、花が育つ', size:'tall' },
+    { path:'tainan/', art:'town', title:'台南まちづくり帳', desc:'中国語を聞くと、街ができていく', size:'phone-wide' },
+    { path:'hokudai-grad-roadmap/', art:'snow', title:'北大 大学院ロードマップ', desc:'北大の大学院への道のり' },
+    { path:'taiwan-grad-roadmap/', art:'sprout', title:'台湾 大学院ロードマップ', desc:'台湾の大学院を探検する' },
+    { path:'english-courses/', art:'balance', title:'英語の試験対策講座くらべ', desc:'TOEICとIELTSの講座を比べる' },
+    { path:'phrases/', art:'speech', title:'お願い・質問フレーズ帳', desc:'英語でお願いするときの言い方' }
+  ]},
+  { id:'read', name:'読む', note:'本の記録', chip:'#FBE3A1', items:[
+    { path:'bookshelf/', art:'books', title:'読んだ本リスト 2021–2026', desc:'6年分の読書の記録' },
+    { path:'books-and-me/', art:'magazine', title:'Books & Me. 2026', desc:'今年の読書を、雑誌みたいに' }
+  ]}
 ];
-const SITES=[
- {t:"読んだ本リスト 2021–2026",u:"https://sayaka38mon-create.github.io/bookshelf/",d:"12/7",k:"read"},
- {t:"Books & Me. 2026 読書キロク",u:"https://sayaka38mon-create.github.io/books-and-me/",d:"11/13",k:"read"},
- {t:"北大 大学院ロードマップ",u:"https://sayaka38mon-create.github.io/hokudai-grad-roadmap/",d:"11/12",k:"learn"},
- {t:"台湾 大学院ロードマップ",u:"https://sayaka38mon-create.github.io/taiwan-grad-roadmap/",d:"11/26",k:"learn"},
- {t:"英語の試験対策講座くらべ",u:"https://sayaka38mon-create.github.io/english-courses/",d:"11/28",k:"learn"},
- {t:"お願い・質問フレーズ帳",u:"https://sayaka38mon-create.github.io/phrases/",d:"11/17",k:"learn"},
- {t:"English Garden",u:"https://sayaka38mon-create.github.io/english-garden/",d:"12/9",k:"learn"},
- {t:"台南まちづくり帳",u:"https://sayaka38mon-create.github.io/tainan/",d:"12/9",k:"learn"},
- {t:"アイスランド旅行 2027",u:"https://sayaka38mon-create.github.io/iceland-2027/",d:"11/30",k:"trip"},
- {t:"アイスランド装備ノート",u:"https://sayaka38mon-create.github.io/gear-note/",d:"11/15",k:"trip"},
- {t:"台湾旅行 2026",u:"https://sayaka38mon-create.github.io/taiwan-2026/",d:"11/12",k:"trip"}
-];
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const short=u=>u.replace(/^https?:\/\//,"").replace(/\/$/,"");
-const card=(s,g)=>`<a class="card" href="${esc(s.u)}" target="_blank" rel="noopener" style="--c:${g.c}">
- <span class="tab">${esc(g.name)}</span>
- <h3>${esc(s.t)}</h3>
- <span class="url">${esc(short(s.u))}</span>
- <span class="foot"><span class="dt">${s.d?esc(s.d):""}</span><span class="go">ひらく ↗</span></span></a>`;
-document.getElementById("list").innerHTML=CATS.map(g=>{
- const items=SITES.filter(s=>s.k===g.id);
- if(!items.length)return "";
- return `<section class="grp"><h2 class="gh" style="--c:${g.c}"><i></i>${esc(g.name)}<small>${items.length}件</small></h2><div class="cards">${items.map(s=>card(s,g)).join("")}</div></section>`;
-}).join("")+`<p class="note">ぜんぶで${SITES.length}サイト。新しいサイトを作ったら、ここに足していきます。</p>`;
-}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bento = document.getElementById('bento');
+const chips = document.getElementById('chips');
+
+BOXES.forEach(b => {
+  const chip = document.createElement('a');
+  chip.href = '#' + b.id;
+  chip.style.background = b.chip;
+  chip.textContent = `${b.name} ${b.items.length}`;
+  chips.appendChild(chip);
+
+  const sec = document.createElement('section');
+  sec.className = 'box ' + b.id;
+  sec.id = b.id;
+  sec.setAttribute('aria-labelledby', b.id + '-h');
+  sec.innerHTML = `<div class="box-head"><h2 id="${b.id}-h">${esc(b.name)}</h2><span>${esc(b.note)}</span></div>` +
+    '<div class="tiles">' + b.items.map(t => `
+      <a class="tile${t.size ? ' ' + t.size : ''}" href="${BASE + t.path}">
+        <span class="art" aria-hidden="true">${ART[t.art]}</span>
+        ${t.when ? `<span class="when${t.next ? ' next' : ''}">${esc(t.when)}</span>` : ''}
+        <h3>${esc(t.title)}</h3>
+        <p>${esc(t.desc)}</p>
+      </a>`).join('') + '</div>';
+  bento.appendChild(sec);
+});
 </script>
 </body>
 </html>

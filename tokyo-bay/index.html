@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>東京湾ぐるり旅のしおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday travel booklet for two curious people, same family as the Taiwan and Iceland しおり
+   IDEA a pocket guidebook whose cover is a 房総 poster: 房州石の鑿跡, 東京湾の波, 水仙, 夕日
+   PICTURE poster cover with patterned blobs, then a stylised Tokyo Bay route map, then 図鑑 cards with small flat scenes
+   COLOUR mist ground, bay navy ink, sunset orange, narcissus gold, stone beige; time-of-day colours on the timeline
+   TYPE Shippori Mincho B1 800 for titles and numbers, Zen Kaku Gothic New for text
+   LAYOUT one 640px column like the other しおり, sticky chips on top, fixed bottom nav; same on laptop and phone */
+:root{
+  --bg:#eef3f4;--paper:#ffffff;--ink:#1c2b45;--muted:#5c6a7c;--line:#d7e0e3;
+  --bay:#1f5f8b;--baysoft:#dbe9f1;--sun:#e0602a;--sunsoft:#fbe3d6;--gold:#d9a514;--goldsoft:#f8edc6;--stone:#a99d8a;--stonesoft:#ece6db;--night:#1b2a48;--on:#ffffff;
+  --m1:#1f7fb5;--m1s:#d9ecf6;--m2:#c79205;--m2s:#f7ecc8;--m3:#df5a26;--m3s:#fbe1d5;--m4:#3b4f8f;--m4s:#dfe3f3;
+  --f-disp:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1626;--paper:#172238;--ink:#e9eef5;--muted:#a6b3c4;--line:#2a3955;
+  --bay:#7fb6e0;--baysoft:#1c3150;--sun:#ff8a55;--sunsoft:#47271b;--gold:#f0c547;--goldsoft:#3d3315;--stone:#c9bda9;--stonesoft:#2d2a26;--night:#0a1120;--on:#0e1626;
+  --m1:#6fc0ec;--m1s:#173650;--m2:#f0c547;--m2s:#3d3315;--m3:#ff8a55;--m3s:#47271b;--m4:#a7b5f0;--m4s:#232c52;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1626;--paper:#172238;--ink:#e9eef5;--muted:#a6b3c4;--line:#2a3955;
+  --bay:#7fb6e0;--baysoft:#1c3150;--sun:#ff8a55;--sunsoft:#47271b;--gold:#f0c547;--goldsoft:#3d3315;--stone:#c9bda9;--stonesoft:#2d2a26;--night:#0a1120;--on:#0e1626;
+  --m1:#6fc0ec;--m1s:#173650;--m2:#f0c547;--m2s:#3d3315;--m3:#ff8a55;--m3s:#47271b;--m4:#a7b5f0;--m4s:#232c52;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:max(12px,env(safe-area-inset-top,0px))}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--bay);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* patterns taken from the place */
+.pat-stone{background:repeating-linear-gradient(-58deg,var(--stone) 0 3px,var(--stonesoft) 3px 10px)}
+.pat-wave{background:radial-gradient(circle at 50% 100%,transparent 6px,#9fd0ec 6.5px 8.5px,transparent 9px) 0 0/22px 11px,var(--m1)}
+.pat-nar{background:radial-gradient(circle,#f2c230 0 3.2px,transparent 3.8px) 0 0/16px 16px,radial-gradient(circle,#fff 0 6px,transparent 6.5px) 8px 8px/16px 16px,#fdf6dc}
+.pat-sun{background:repeating-linear-gradient(0deg,#e0602a 0 7px,#f08d4b 7px 10px)}
+.pat-dots{background:radial-gradient(circle,var(--paper) 0 2px,transparent 2.5px) 0 0/12px 12px,var(--night)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;border-radius:22px;background:#2c79a8;isolation:isolate;margin-top:4px}
+.blob{position:absolute;z-index:-1}
+.b-wave{width:120%;height:62%;left:-10%;top:30%;border-radius:46% 54% 42% 58%/58% 44% 56% 42%;transform:rotate(-6deg)}
+.b-stone{width:58%;height:46%;right:-14%;top:-12%;border-radius:40% 60% 62% 38%/50% 46% 54% 50%;transform:rotate(12deg)}
+.b-nar{width:46%;height:30%;left:-12%;top:-8%;border-radius:58% 42% 50% 50%/40% 60% 40% 60%}
+.b-sun{width:40%;height:28%;right:-6%;bottom:-6%;border-radius:50%}
+.b-dots{width:44%;height:24%;left:-14%;bottom:-8%;border-radius:50% 50% 44% 56%/62% 38% 62% 38%;transform:rotate(-12deg)}
+.cover-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:104px 16px 96px 20px;align-items:end}
+.title{font-family:var(--f-disp);font-weight:800;color:var(--ink);font-size:clamp(52px,16vw,92px);line-height:.98;letter-spacing:-.02em;background:#fff;padding:10px 14px 12px;border-radius:14px;width:max-content;max-width:100%;box-shadow:6px 6px 0 var(--night)}
+.title small{display:block;font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.12em;color:#e0602a;margin-bottom:6px}
+.dates{margin-top:14px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:0 10px;background:#fff;border-radius:12px;padding:8px 14px;color:#1c2b45}
+.dates b{font-family:var(--f-disp);font-size:26px;line-height:1.1;font-weight:800}
+.dates span{font-size:11px;font-weight:700}
+.dates i{grid-column:1/-1;height:10px;position:relative}
+.dates i::before{content:"";position:absolute;left:0;right:8px;top:50%;border-top:1.5px solid #1c2b45}
+.dates i::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-left:9px solid #1c2b45;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.vert{writing-mode:vertical-rl;background:#fff;color:#1c2b45;font-family:var(--f-disp);font-weight:800;font-size:17px;letter-spacing:.24em;padding:14px 8px;border-radius:8px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+
+/* top chips */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin:14px -4px 0;padding:8px 4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-right:6px;transition:background .2s,border-color .2s}
+.topnav a[aria-current="true"]{background:var(--baysoft);border-color:var(--bay);color:var(--bay)}
+
+/* sections */
+section{padding-top:44px;scroll-margin-top:60px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh small{display:block;font-size:12px;font-weight:700;color:var(--sun);letter-spacing:.08em}
+.sh h2{font-family:var(--f-disp);font-weight:800;font-size:30px;line-height:1.2}
+.sh .aside{font-size:12px;color:var(--muted);text-align:right}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.lab{font-size:14px;font-weight:800;color:var(--bay);margin:22px 2px 8px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;position:relative;overflow:hidden}
+.stat .n{font-family:var(--f-disp);font-weight:800;font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .n small{font-family:var(--f-body);font-size:14px;font-weight:700;margin-left:2px}
+.stat .l{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.stat::after{content:"";position:absolute;right:-14px;top:-14px;width:46px;height:46px;border-radius:50%}
+.stat:nth-child(1)::after{background:var(--sun)}
+.stat:nth-child(2)::after{background:var(--m1)}
+.stat:nth-child(3)::after{background:var(--gold)}
+.stat:nth-child(4)::after{background:var(--stone)}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat .n{font-size:34px}}
+
+/* route map */
+.map svg{width:100%;height:auto;display:block}
+.m-sea{fill:var(--baysoft)}
+.m-land{fill:var(--stonesoft)}
+.m-aqua{fill:none;stroke:var(--m4);stroke-width:4;stroke-linecap:round}
+.m-road{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7}
+.m-pin{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.m-pin.key{fill:var(--sun);stroke:var(--paper)}
+.m-pin.end{fill:var(--ink);stroke:var(--paper)}
+.m-t{fill:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--stonesoft);stroke-width:3.5px;stroke-linejoin:round}
+.m-ts{fill:var(--muted);font-family:var(--f-body);font-size:10px;paint-order:stroke;stroke:var(--stonesoft);stroke-width:3px}
+.m-sea-t{fill:var(--bay);font-family:var(--f-disp);font-size:15px;font-weight:800;letter-spacing:.3em;opacity:.6}
+.m-n{fill:var(--paper);font-family:var(--f-body);font-size:10px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:20px;height:4px;border-radius:2px}
+
+/* meet card / note */
+.meet{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.meet .side{padding:14px 16px}
+.meet .k{font-size:11px;font-weight:700;color:var(--muted)}
+.meet .v{font-family:var(--f-disp);font-weight:800;font-size:30px;line-height:1.1}
+.meet .s{font-size:12px;color:var(--muted)}
+.meet .mid{color:var(--sun);font-size:22px}
+.meet .r{text-align:right}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:14px;margin-top:10px}
+.note .ic{width:26px;height:26px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.note strong{color:var(--sun)}
+.tbd{display:inline-block;font-size:11px;font-weight:700;color:var(--sun);border:1.5px solid var(--sun);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:500;border-top:1px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+tr.now td{background:var(--goldsoft)}
+
+/* icon timeline */
+.tod{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.tod span{display:inline-flex;align-items:center;gap:6px}
+.tod i{width:10px;height:10px;border-radius:50%}
+.tl{list-style:none;margin:0;padding:0}
+.ti{display:grid;grid-template-columns:50px 34px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:18px}
+.ti::before{content:"";position:absolute;left:78px;top:34px;bottom:0;width:2px;background:color-mix(in srgb,var(--mc) 30%,var(--line))}
+.ti:last-child::before{display:none}
+.ti .t{font-family:var(--f-disp);font-weight:800;font-size:16px;color:var(--mc);text-align:right;padding-top:6px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ms);color:var(--mc);position:relative;z-index:1}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ti.spot .ic{background:var(--mc);color:#fff}
+.ti .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:700;font-size:15.5px;line-height:1.5;padding-top:5px}
+.ti .n{display:block;font-size:13px;color:var(--muted);line-height:1.7;margin-top:3px}
+.ti.spot>div{background:var(--paper);border:1px solid color-mix(in srgb,var(--mc) 35%,var(--line));border-radius:14px;padding:4px 12px 10px;margin-top:-2px}
+.ti.spot .w{font-size:17px}
+.chip-t{font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.6;background:var(--ms);color:var(--mc);white-space:nowrap}
+.go{font-size:12px;white-space:nowrap}
+.mv{display:grid;grid-template-columns:50px 34px minmax(0,1fr);column-gap:12px;position:relative;margin:-10px 0 8px;list-style:none}
+.mv::before{content:"";position:absolute;left:78px;top:-10px;bottom:-8px;width:2px;background:color-mix(in srgb,var(--mc) 30%,var(--line))}
+.mvt{grid-column:3;justify-self:start;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mc);background:var(--ms);padding:2px 10px;border-radius:999px;line-height:1.5}
+.mvt::before{content:"↓"}
+.c1{--mc:var(--m1);--ms:var(--m1s)}.c2{--mc:var(--m2);--ms:var(--m2s)}.c3{--mc:var(--m3);--ms:var(--m3s)}.c4{--mc:var(--m4);--ms:var(--m4s)}
+
+/* zukan */
+.zg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:380px){.zg{grid-template-columns:minmax(0,1fr)}}
+.zc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.zc svg.sc{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.zbadge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;color:var(--ink);background:#fff;padding:2px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(28,43,69,.18);white-space:nowrap}
+.zb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.zk{align-self:flex-start;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--ms);color:var(--mc)}
+.zc h3{font-family:var(--f-disp);font-weight:800;font-size:17px;line-height:1.3;color:var(--ink)}
+.yomi{display:block;font-family:var(--f-body);font-size:10px;font-weight:500;color:var(--muted)}
+.zx{font-size:12.5px;line-height:1.65;flex:1}
+.zm{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px;line-height:1.55}
+.zm b{color:var(--mc)}
+.zc.opt{border-style:dashed}
+
+/* guide talk (accordion) */
+.tips{display:grid;gap:8px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tip summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;cursor:pointer}
+.tip summary::-webkit-details-marker{display:none}
+.tp-t{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:2px;background:var(--ms);color:var(--mc)}
+.tip strong{display:block;font-size:14.5px;line-height:1.5}
+.tip summary span{display:block;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:6px;transition:transform .2s}
+.tip[open] .chev{transform:rotate(-135deg);margin-top:10px}
+.tip[open]{border-color:var(--bay)}
+.tip-body{margin:0 14px;padding:10px 0 14px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75}
+.tip-body h4{font-size:12px;color:var(--sun);margin:10px 0 2px}
+.tip-body h4:first-child{margin-top:0}
+
+/* food stamps */
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:380px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fi{position:relative}
+.fi svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.fwhen{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;background:var(--mc)}
+.stamp{position:absolute;right:8px;top:8px;width:56px;height:56px;border-radius:50%;border:3px solid var(--sun);color:var(--sun);display:grid;place-items:center;transform:rotate(-14deg) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.stamp b{font-family:var(--f-disp);font-size:20px;line-height:1}
+.fc.done .stamp{opacity:.95;transform:rotate(-14deg) scale(1)}
+.fb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.fc h3{font-family:var(--f-disp);font-weight:800;font-size:17px;line-height:1.3}
+.fx{font-size:12.5px;line-height:1.6;flex:1}
+.fp{font-size:11px;color:var(--muted);line-height:1.5}
+.sb{font:inherit;margin-top:8px;border:1.5px dashed var(--sun);background:transparent;color:var(--sun);border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
+.sb .on{display:none}
+.fc.done .sb{background:var(--sun);border-style:solid;color:#fff}
+.fc.done .sb .on{display:inline}.fc.done .sb .off{display:none}
+
+/* checklists */
+.ch{display:flex;align-items:center;gap:12px;margin:22px 2px 8px}
+.ch b{font-size:15px;font-weight:800;color:var(--bay)}
+.ch small{display:block;font-size:12px;color:var(--muted)}
+.ring{width:46px;height:46px;flex:none;margin-left:auto}
+.ring circle{fill:none;stroke-width:5}
+.ring .bgc{stroke:var(--line)}
+.ring .fg2{stroke:var(--sun);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .4s}
+.ring text{fill:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700}
+.check{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;min-height:44px}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid var(--bay);border-radius:6px;margin:3px 0 0;flex:none;display:grid;place-items:center;background:var(--paper)}
+.check input:checked{background:var(--bay)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.check .ct{display:block;font-weight:700;font-size:14px;line-height:1.5}
+.check .cd{display:block;font-size:12px;color:var(--muted);line-height:1.55;margin-top:1px}
+.check input:checked+span .ct{text-decoration:line-through;color:var(--muted)}
+.due{font-size:11px;font-weight:700;color:var(--sun);border:1px solid var(--sun);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.planb{display:grid;gap:8px}
+.pb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.pb i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--night);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+.pb b{display:block;font-size:14px}
+
+.foot{margin-top:40px;text-align:center;font-size:12px;color:var(--muted);padding-bottom:10px}
+.foot .pat-wave{height:8px;border-radius:4px;margin-bottom:12px}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,43,69,.08);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.bnav ul{list-style:none;margin:0 auto;padding:0 4px;max-width:560px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:700;line-height:1.2;min-height:56px}
+.bnav .bi{display:grid;place-items:center;width:44px;height:30px;border-radius:999px;transition:background .2s}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav a[aria-current="true"]{color:var(--bay)}
+.bnav a[aria-current="true"] .bi{background:var(--baysoft)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.cover .blob{animation:float 9s ease-in-out infinite alternate}.b-stone{animation-delay:-3s}.b-sun{animation-delay:-5s}@keyframes float{to{translate:0 -6px}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/><path d="M4 12h16"/></symbol>
+  <symbol id="i-isle" viewBox="0 0 24 24"><path d="M2 15h20"/><path d="M5 15V11h14v4"/><path d="M9 11V8h6v3"/><path d="M3 19c2-1 4 1 6 0s4 1 6 0 4 1 6 0"/></symbol>
+  <symbol id="i-cave" viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12"/><path d="M7 20v-5a2 2 0 0 1 4 0v5"/><path d="M13 20v-5a2 2 0 0 1 4 0v5"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><path d="M5 21V3"/><path d="M19 21V3"/><path d="M10 21V9h4v12"/></symbol>
+  <symbol id="i-pizza" viewBox="0 0 24 24"><path d="M12 21 3 6c6-3 12-3 18 0z"/><circle cx="10" cy="9" r="1"/><circle cx="14" cy="12" r="1"/><circle cx="11.5" cy="15" r="1"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11z"/><path d="M4 13h16"/><path d="M4 17h16"/><path d="M10 20v-4h4v4"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 3 3v4"/><path d="M8 11l3-3 3 2 3 1"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M2 17h20"/><path d="M6 17a6 6 0 0 1 12 0"/><path d="M12 5v2M4.5 9.5 6 11M19.5 9.5 18 11"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8"/><path d="m14 3-2 6M18 4l-3 5"/></symbol>
+  <symbol id="i-torii" viewBox="0 0 24 24"><path d="M3 5h18M5 9h14M7 5v15M17 5v15"/></symbol>
+  <symbol id="i-tower" viewBox="0 0 24 24"><path d="M12 3v18M7 7h10M8 11h8M9 15h6M6 21h12"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15z"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-temple" viewBox="0 0 24 24"><path d="M3 9 12 4l9 5"/><path d="M5 9v11M19 9v11M3 20h18M9 20v-6h6v6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<header class="cover" aria-label="表紙">
+  <div class="blob b-wave pat-wave"></div>
+  <div class="blob b-stone pat-stone"></div>
+  <div class="blob b-nar pat-nar"></div>
+  <div class="blob b-sun pat-sun"></div>
+  <div class="blob b-dots pat-dots"></div>
+  <div class="cover-in">
+    <div>
+      <h1 class="title"><small>12.26 SAT ふたりの日帰り旅</small>東京湾<br>ぐるり</h1>
+      <div class="dates"><b>9:30</b><b>21:00</b><i></i><span>川崎で合流</span><span>川崎で解散</span></div>
+    </div>
+    <p class="vert">石と夕日の小旅行</p>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="もくじ">
+  <a href="#kihon">きほん</a><a href="#plan">タイムスケジュール</a><a href="#zukan">見どころ図鑑</a><a href="#talk">ガイドの話</a><a href="#food">ごはん</a><a href="#junbi">じゅんび</a>
+</nav>
+
+<section id="kihon">
+  <div class="sh"><div><small>きほん</small><h2>旅の数字</h2></div><p class="aside">2026年12月26日（土）</p></div>
+  <div class="stats">
+    <div class="stat"><span class="n">16:33</span><span class="l">日の入り（明鐘岬で見る）</span></div>
+    <div class="stat"><span class="n">約3.5<small>時間</small></span><span class="l">ふたりの車移動（目安）</span></div>
+    <div class="stat"><span class="n">7<small>か所</small></span><span class="l">寄り道（1つずつは短め）</span></div>
+    <div class="stat"><span class="n">400<small>円</small></span><span class="l">帰りのアクアライン（20時以降）</span></div>
+  </div>
+
+  <p class="lab">ルート</p>
+  <div class="panel map">
+    <svg viewBox="0 0 360 420" role="img" aria-label="東京湾のルート図。川崎からアクアラインで海ほたる、木更津へ。房総の西海岸を岩谷観音堂、燈籠坂大師、保田、金谷、明鐘岬と南下して、同じアクアラインで川崎へ戻る。">
+      <rect class="m-sea" width="360" height="420" rx="12"/>
+      <path class="m-land" d="M0 0H124L98 58 84 96 104 142 122 192 132 242 118 300 98 342 70 364 38 336 0 326Z"/>
+      <path class="m-land" d="M206 0H360V420H252L246 382 236 350 230 330 234 300 238 270 240 242 224 226 192 216 210 202 244 182 252 150 236 110 218 60Z"/>
+      <text class="m-sea-t" x="150" y="290" transform="rotate(-90 150 290)">東京湾</text>
+      <path class="m-aqua" d="M92 80 166 112 250 144"/>
+      <path class="m-road" d="M262 150 196 214 248 228 240 254 238 284 232 318 229 338"/>
+      <circle class="m-pin end" cx="92" cy="80" r="8"/>
+      <text class="m-t" x="38" y="72">川崎</text>
+      <text class="m-ts" x="12" y="102">9:30 合流・21:00 解散</text>
+      <circle class="m-pin" cx="166" cy="112" r="7"/>
+      <text class="m-t" x="132" y="140" style="stroke:var(--baysoft)">海ほたる</text>
+      <circle class="m-pin key" cx="262" cy="150" r="8"/><text class="m-n" x="258.5" y="153.5">1</text>
+      <text class="m-t" x="276" y="148">八剱八幡</text>
+      <text class="m-ts" x="276" y="162">木更津</text>
+      <circle class="m-pin key" cx="196" cy="214" r="8"/><text class="m-n" x="192.5" y="217.5">2</text>
+      <text class="m-t" x="132" y="204" style="stroke:var(--baysoft)">富津岬</text>
+      <circle class="m-pin key" cx="248" cy="228" r="8"/><text class="m-n" x="244.5" y="231.5">3</text>
+      <text class="m-t" x="262" y="226">Café GROVE</text>
+      <circle class="m-pin key" cx="240" cy="254" r="8"/><text class="m-n" x="236.5" y="257.5">4</text>
+      <text class="m-t" x="254" y="258">岩谷観音堂</text>
+      <circle class="m-pin key" cx="238" cy="284" r="8"/><text class="m-n" x="234.5" y="287.5">5</text>
+      <text class="m-t" x="254" y="288">燈籠坂大師</text>
+      <circle class="m-pin key" cx="232" cy="318" r="8"/><text class="m-n" x="228.5" y="321.5">6</text>
+      <text class="m-t" x="254" y="320">金谷・日本寺</text>
+      <circle class="m-pin key" cx="229" cy="340" r="8"/><text class="m-n" x="225.5" y="343.5">7</text>
+      <text class="m-t" x="254" y="344">明鐘岬</text>
+      <text class="m-ts" x="100" y="300">三浦半島</text>
+    </svg>
+    <div class="legend"><span><i style="background:var(--m4)"></i>アクアライン（行きも帰りも）</span><span><i style="background:var(--sun)"></i>房総の寄り道</span></div>
+  </div>
+
+  <p class="lab">合流と解散</p>
+  <div class="meet">
+    <div class="side"><span class="k">合流</span><div class="v">9:30</div><span class="s">川崎駅のあたり</span></div>
+    <span class="mid" aria-hidden="true">→</span>
+    <div class="side r"><span class="k">解散</span><div class="v">21:00</div><span class="s">川崎で車を返して</span></div>
+  </div>
+  <div class="note"><span class="ic">車</span><p>電車で川崎に集まって、<strong>川崎で借りて川崎で返す</strong>案。夜の返却に間に合うお店か、カーシェアを使う。<span class="tbd">要相談</span></p></div>
+  <div class="note"><span class="ic">¥</span><p><strong>ETCカード</strong>を忘れずに。アクアラインは現金だと3,140円で、ETCよりかなり高い。</p></div>
+
+  <p class="lab">アクアラインの料金（土日・ETC普通車）</p>
+  <div class="panel" style="padding:8px 14px">
+    <table>
+      <thead><tr><th>上り（木更津→川崎）</th><th style="text-align:right">料金</th></tr></thead>
+      <tbody>
+        <tr><td>13〜19時（混雑時間）</td><td class="n">1,600円</td></tr>
+        <tr><td>19〜20時</td><td class="n">800円</td></tr>
+        <tr class="now"><td>20〜24時　← ここで帰る</td><td class="n">400円</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--muted);margin:6px 0 4px">行きの下り（7時以降）は800円。2027年3月31日まで続く社会実験の料金。</p>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sh"><div><small>12月26日（土）</small><h2>タイムスケジュール</h2></div><p class="aside">車の時間は目安</p></div>
+  <div class="tod"><span><i style="background:var(--m1)"></i>朝</span><span><i style="background:var(--m2)"></i>昼</span><span><i style="background:var(--m3)"></i>夕方</span><span><i style="background:var(--m4)"></i>夜</span></div>
+  <ol class="tl">
+    <li class="ti c1"><span class="t">9:30</span><span class="ic"><svg><use href="#i-car"/></svg></span><div><span class="w">川崎で合流、出発 <span class="tbd">要相談</span></span><span class="n">借りた車で浮島JCTからアクアラインへ。</span></div></li>
+    <li class="mv c1"><span class="mvt">車 約20分</span></li>
+    <li class="ti spot c1"><span class="t">9:50</span><span class="ic"><svg><use href="#i-isle"/></svg></span><div><span class="w">海ほたる <span class="chip-t">朝の景色</span></span><span class="n">展望デッキから東京湾をぐるり。今日は通過点なので20分くらい。</span></div></li>
+    <li class="mv c1"><span class="mvt">車 約25分・木更津の町なかへ</span></li>
+    <li class="ti spot c1"><span class="t">10:35</span><span class="ic"><svg><use href="#i-torii"/></svg></span><div><span class="w">八剱八幡神社 <span class="chip-t">御朱印</span></span><span class="n">木更津の総鎮守。ヤマトタケルが東京湾を渡った言い伝えの神社。25分。<a class="go" href="https://www.google.com/maps/search/?api=1&query=八剱八幡神社%20木更津">地図</a></span></div></li>
+    <li class="mv c1"><span class="mvt">車 約30分</span></li>
+    <li class="ti spot c1"><span class="t">11:30</span><span class="ic"><svg><use href="#i-tower"/></svg></span><div><span class="w">富津岬の展望塔</span><span class="n">東京湾の入口に突き出た岬の先。海の上の要塞跡と、晴れていれば富士山。30分。<a class="go" href="https://www.google.com/maps/search/?api=1&query=富津岬%20明治百年記念展望塔">地図</a></span></div></li>
+    <li class="mv c2"><span class="mvt">車 約20分</span></li>
+    <li class="ti spot c2"><span class="t">12:20</span><span class="ic"><svg><use href="#i-leaf"/></svg></span><div><span class="w">お昼：Café GROVE <span class="chip-t">森のカフェ</span></span><span class="n">森の中の一軒家カフェ。敷地内に小さな美術館も。11〜17時、火・水休み。<a class="go" href="https://www.google.com/maps/search/?api=1&query=Cafe%20GROVE%20富津市亀田">地図</a><br>ほかの候補：保田のPizza GONZO、金谷の漁師料理かなや（<a href="#food">ごはん</a>）</span></div></li>
+    <li class="mv c2"><span class="mvt">車 約15分</span></li>
+    <li class="ti spot c2"><span class="t">13:35</span><span class="ic"><svg><use href="#i-cave"/></svg></span><div><span class="w">岩谷観音堂やぐら群 <span class="chip-t">穴場</span></span><span class="n">崖に14の窟。磨崖仏と五輪塔がびっしり。20分。<a class="go" href="https://www.google.com/maps/search/?api=1&query=岩谷観音堂%20富津市数馬">地図</a></span></div></li>
+    <li class="mv c2"><span class="mvt">車 約10分</span></li>
+    <li class="ti c2"><span class="t">14:05</span><span class="ic"><svg><use href="#i-cut"/></svg></span><div><span class="w">燈籠坂大師の切通し <span class="chip-t">時間があれば</span></span><span class="n">縦長の切通しを歩いて15分。押していたら車窓から。<a class="go" href="https://www.google.com/maps/search/?api=1&query=燈籠坂大師の切通しトンネル">地図</a></span></div></li>
+    <li class="mv c2"><span class="mvt">車 約10分・金谷へ</span></li>
+    <li class="ti spot c2"><span class="t">14:30</span><span class="ic"><svg><use href="#i-temple"/></svg></span><div><span class="w">午後はどちらか</span><span class="n"><b>A　日本寺</b>：ロープウェーで登って、百尺観音と地獄のぞき。ロープウェーは16時までなので、15:50には下りる。<br><b>B　鋸山美術館と石蔵</b>：房州石の建物をじっくり。最終入館16:30。</span></div></li>
+    <li class="mv c3"><span class="mvt">車 約5分</span></li>
+    <li class="ti spot c3"><span class="t">16:05</span><span class="ic"><svg><use href="#i-sun"/></svg></span><div><span class="w">明鐘岬で日の入り <span class="chip-t">16:33</span></span><span class="n">「音楽と珈琲の店 岬」の前の海へ。富士山のシルエットも。<a class="go" href="https://www.google.com/maps/search/?api=1&query=音楽と珈琲の店%20岬">地図</a></span></div></li>
+    <li class="ti c3"><span class="t">17:00</span><span class="ic"><svg><use href="#i-walk"/></svg></span><div><span class="w">夕暮れの金谷さんぽ</span><span class="n">金谷神社の大鏡鉄、港の路地。暗くなるのが早いので明るい道を。</span></div></li>
+    <li class="ti spot c4"><span class="t">18:00</span><span class="ic"><svg><use href="#i-bowl"/></svg></span><div><span class="w">夕ごはん：NON Café/Gallery</span><span class="n">金谷の路地裏の隠れ家。夜は18〜21時、月替わりのパスタ。火曜と第1・第3水曜休み。<a class="go" href="https://www.google.com/maps/search/?api=1&query=NON%20Cafe%20Gallery%20金谷">地図</a></span></div></li>
+    <li class="mv c4"><span class="mvt">車 約45分・20時すぎにアクアライン</span></li>
+    <li class="ti c4"><span class="t">20:40</span><span class="ic"><svg><use href="#i-flag"/></svg></span><div><span class="w">川崎で車を返して解散</span><span class="n">夜の海ほたるにも寄るなら＋30分。</span></div></li>
+  </ol>
+  <div class="note"><span class="ic">!</span><p>寄り道は7か所で、少し多め。疲れたら<strong>燈籠坂</strong>を車窓だけにするか、<strong>八剱八幡神社</strong>を帰り道の別の日に回しても大丈夫です。</p></div>
+</section>
+
+<section id="zukan">
+  <div class="sh"><div><small>見どころ</small><h2>見どころ図鑑</h2></div><p class="aside">回る順に</p></div>
+  <div class="zg">
+    <article class="zc c1">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#cfe5f2"/><path d="M30 60 48 40 56 44 64 40 84 60z" fill="#a3b4c4"/><path d="M0 70h160v50H0z" fill="#3f86b5"/><path d="M0 74h56l40-6h64" fill="none" stroke="#e9eef5" stroke-width="4"/><path d="M60 72h52l6-10H66z" fill="#fff"/><rect x="74" y="54" width="28" height="8" fill="#fff"/><rect x="84" y="46" width="8" height="8" fill="#e0602a"/></svg>
+      <span class="zbadge">朝</span>
+      <div class="zb"><span class="zk">展望</span><h3>海ほたる<span class="yomi">うみほたる</span></h3>
+      <p class="zx">東京湾のまん中の人工島。今日は朝の景色を見るだけの、通過点の担当。</p>
+      <p class="zm"><b>見方</b>　5階の展望デッキへ。ごはんはここではなく房総で。</p></div>
+    </article>
+    <article class="zc c1">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#eef3f4"/><path d="M0 100h160v20H0z" fill="#c9bda9"/><path d="M40 100V62h80v38z" fill="#7a5a3a"/><path d="M28 64 80 36l52 28z" fill="#3a3f48"/><path d="M24 66h112" stroke="#2a2e35" stroke-width="4"/><rect x="70" y="74" width="20" height="26" fill="#d9a514"/><g fill="#b23a28"><rect x="6" y="40" width="28" height="5"/><rect x="10" y="46" width="4" height="54"/><rect x="26" y="46" width="4" height="54"/></g></svg>
+      <span class="zbadge">1</span>
+      <div class="zb"><span class="zk">神社</span><h3>八剱八幡神社<span class="yomi">やつるぎはちまんじんじゃ</span></h3>
+      <p class="zx">木更津の総鎮守で「八幡さま」と呼ばれる神社。祭神は誉田別命、日本武尊など5柱。源頼朝が鎌倉幕府をひらくときに神領を寄進したと伝わります。拝殿の天井は、狩野派の技法で描かれた162枚の装飾画で飾られています。</p>
+      <p class="zm"><b>見方</b>　拝殿の天井画に注目。御朱印は書き入れを待つ間に境内を回れます。<br>木更津駅から徒歩5分ほど／駐車場あり</p></div>
+    </article>
+    <article class="zc c1">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dbe9f1"/><path d="M20 70 46 46 54 50 62 46 88 70z" fill="#a3b4c4"/><path d="M0 70h160v50H0z" fill="#3f86b5"/><path d="M90 120 112 70h12l12 50z" fill="#e8dcc2"/><g fill="#5d6670"><rect x="104" y="40" width="26" height="6"/><rect x="108" y="52" width="22" height="6"/><rect x="112" y="64" width="18" height="6"/><rect x="117" y="40" width="4" height="40"/></g><rect x="30" y="80" width="14" height="5" fill="#5d6670"/><rect x="58" y="86" width="10" height="4" fill="#5d6670"/></svg>
+      <span class="zbadge">2</span>
+      <div class="zb"><span class="zk">展望・地形</span><h3>富津岬の展望塔<span class="yomi">めいじひゃくねんきねんてんぼうとう</span></h3>
+      <p class="zx">東京湾に5kmほど突き出した砂の岬の先端に建つ、五葉松をかたどった展望塔。1971年の完成で、関東の富士見百景にも選ばれています。目の前の海には、明治から大正に首都を守るために造られた海の上の要塞「第一・第二海堡」が浮かびます。</p>
+      <p class="zm"><b>見方</b>　最上階で、海堡ふたつのあいだに富士山が見えるか探す。対岸の観音崎までは約7km。</p></div>
+    </article>
+    <article class="zc c2">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#e9dfcd"/><path d="M0 34h160V120H0z" fill="#c9b898"/><path d="M0 34h160v8H0z" fill="#b5a27f"/><g fill="#5c4b36"><path d="M14 92V70a10 10 0 0 1 20 0v22z"/><path d="M44 92V66a12 12 0 0 1 24 0v26z"/><path d="M80 92V70a10 10 0 0 1 20 0v22z"/><path d="M110 92V66a12 12 0 0 1 24 0v26z"/></g><g fill="#efe5d3"><rect x="52" y="76" width="8" height="12" rx="3"/><rect x="118" y="76" width="8" height="12" rx="3"/></g><path d="M0 92h160v28H0z" fill="#8aa06a"/><path d="M124 30l14-10 14 10v8h-28z" fill="#9a3b2a"/></svg>
+      <span class="zbadge">4</span>
+      <div class="zb"><span class="zk">史跡・穴場</span><h3>岩谷観音堂やぐら群<span class="yomi">いわやかんのんどう</span></h3>
+      <p class="zx">古墳時代の横穴を、中世から江戸時代にかけて掘り直した14の窟。壁に磨崖仏や五輪塔が彫られています。奈良時代の僧・行基が一夜で彫ったという言い伝えも。</p>
+      <p class="zm"><b>見方</b>　窟をひとつずつのぞいて、最後に崖の中腹の観音堂へ。湊川を見下ろす場所で、昔は舟で参ったそう。<br>駐車5台・無料</p></div>
+    </article>
+    <article class="zc c2">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#4a5560"/><path d="M58 0h44v120H58z" fill="#f3dca0"/><path d="M58 0h10v120H58z" fill="#e2c27b"/><g stroke="#3a434c" stroke-width="2"><path d="M8 20l40 12M8 44l40 12M8 68l40 12M112 26l40-10M112 50l40-10M112 74l40-10"/></g><path d="M70 120l10-34 10 34z" fill="#c3562f"/><rect x="74" y="78" width="12" height="10" fill="#c3562f"/></svg>
+      <span class="zbadge">5</span>
+      <div class="zb"><span class="zk">切通し</span><h3>燈籠坂大師の切通し<span class="yomi">とうろうざかだいし</span></h3>
+      <p class="zx">奥行き約100m・高さ約10mの縦長のトンネル。明治から大正に掘られ、昭和のはじめに地元の人たちが今の深さまで切り下げました。昭和18年までは房総を南下する幹線道路だったそう。</p>
+      <p class="zm"><b>見方</b>　大師堂まで歩いてから振り返ると、細長い光の筋がきれい。<br>駐車8台ほど</p></div>
+    </article>
+    <article class="zc c2">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dbe9f1"/><path d="M0 120V70l18-22 10 12 12-24 10 14 14-26 12 18 14-22 12 16 16-20 12 18 14-14 16 22V120z" fill="#5d6670"/><path d="M60 120V50h24v70z" fill="#7c8590"/><path d="M66 112V70a6 6 0 0 1 12 0v42z" fill="#c9bda9"/><path d="M112 54h30v4h-30z" fill="#e0602a"/><path d="M0 108h160v12H0z" fill="#3f86b5"/></svg>
+      <span class="zbadge">6-A</span>
+      <div class="zb"><span class="zk">お寺・絶景</span><h3>日本寺<span class="yomi">けんこんざん にほんじ</span></h3>
+      <p class="zx">鋸山の南側の斜面が境内の、約1300年前に開かれたとされるお寺。石切場の岩壁に彫られた高さ約30mの百尺観音と、真下100mの崖から突き出た「地獄のぞき」が見どころ。鋸山のギザギザ自体が房州石の石切りの跡です。</p>
+      <p class="zm"><b>見方</b>　ロープウェー山頂駅 → 西口管理所 → 地獄のぞき → 百尺観音 → 戻ってロープウェー。<br>拝観700円・ロープウェー往復1,200円／冬は16時まで</p></div>
+    </article>
+    <article class="zc c2">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dbe9f1"/><path d="M0 96h160v24H0z" fill="#b9a98d"/><path d="M34 96V52l46-22 46 22v44z" fill="#d9c8a6"/><g stroke="#bda97f" stroke-width="2"><path d="M34 62h92M34 72h92M34 82h92"/><path d="M58 52v10M90 62v10M62 72v10M100 82v10M76 82v10"/></g><path d="M28 54l52-28 52 28" fill="none" stroke="#5a4a3a" stroke-width="6" stroke-linejoin="round"/><rect x="70" y="74" width="20" height="22" fill="#5a4a3a"/></svg>
+      <span class="zbadge">6-B</span>
+      <div class="zb"><span class="zk">建築・美術館</span><h3>鋸山美術館と石蔵<span class="yomi">のこぎりやまびじゅつかん</span></h3>
+      <p class="zx">建物に鋸山の房州石を使った美術館。別館「石蔵」は、桜目（さくらめ）と呼ばれる房州石で建てた築100年超えの蔵で、国の登録有形文化財です。</p>
+      <p class="zm"><b>見方</b>　本館の企画展から石蔵へ。壁の石の表情を近くで。<br>10:00〜17:00（最終16:30）／火曜・年末年始休み</p></div>
+    </article>
+    <article class="zc c3">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#f6c58f"/><path d="M0 0h160v60H0z" fill="#f2a46a"/><path d="M20 70 50 44 58 48 66 44 96 70z" fill="#a78aa0" opacity=".7"/><circle cx="104" cy="70" r="14" fill="#fff0c9"/><path d="M0 70h160v50H0z" fill="#2f6f98"/><g fill="#ffd9a0" opacity=".7"><rect x="88" y="78" width="30" height="2" rx="1"/><rect x="94" y="86" width="20" height="2" rx="1"/><rect x="98" y="94" width="12" height="2" rx="1"/></g><path d="M0 92q30-14 54 0v28H0z" fill="#3d3a38"/><rect x="12" y="70" width="26" height="16" fill="#efe3cf"/><path d="M8 72l17-10 17 10z" fill="#7a3b2a"/></svg>
+      <span class="zbadge">7</span>
+      <div class="zb"><span class="zk">夕日</span><h3>明鐘岬<span class="yomi">みょうがねみさき</span></h3>
+      <p class="zx">岬の先に立つ「音楽と珈琲の店 岬」は、小説『虹の岬の喫茶店』のモデル。窓とテラスが西を向いていて、夕日が正面に沈みます。</p>
+      <p class="zm"><b>見方</b>　16:33の日の入りの少し前に着いて、海を見る。お店の営業日はInstagramで確認。</p></div>
+    </article>
+    <article class="zc c3">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#eef3f4"/><path d="M0 100h160v20H0z" fill="#c9bda9"/><g fill="#b23a28"><rect x="40" y="38" width="80" height="8" rx="2"/><rect x="34" y="30" width="92" height="8" rx="3"/><rect x="50" y="46" width="7" height="54"/><rect x="103" y="46" width="7" height="54"/></g><circle cx="80" cy="76" r="16" fill="#6b6f76"/><circle cx="80" cy="76" r="9" fill="#8d9198"/></svg>
+      <span class="zbadge">夕暮れ</span>
+      <div class="zb"><span class="zk">神社</span><h3>金谷神社と大鏡鉄<span class="yomi">かなやじんじゃ・おおかがみてつ</span></h3>
+      <p class="zx">1469年に海から引き上げられたという、巨大な円盤形の鉄が祀られています。鉄の神さま「鉄尊権現」として信仰されてきました。県の有形文化財です。</p>
+      <p class="zm"><b>見方</b>　夕ごはん前の金谷さんぽで。境内自由。</p></div>
+    </article>
+    <article class="zc c2 opt">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#e4efd9"/><g stroke="#5f8a4a" stroke-width="3"><path d="M40 120V60M80 120V50M120 120V64"/></g><g fill="#fff"><circle cx="40" cy="56" r="14"/><circle cx="80" cy="46" r="14"/><circle cx="120" cy="60" r="14"/></g><g fill="#f2c230"><circle cx="40" cy="56" r="6"/><circle cx="80" cy="46" r="6"/><circle cx="120" cy="60" r="6"/></g></svg>
+      <span class="zbadge">今回はパス</span>
+      <div class="zb"><span class="zk">花の道</span><h3>江月水仙ロード<span class="yomi">えづきすいせんろーど</span></h3>
+      <p class="zx">鋸南町は日本三大水仙群生地のひとつ。12月中旬から1月末が見頃で、片道30〜40分の散歩道。保田でお昼にした日はこちらも。</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="talk">
+  <div class="sh"><div><small>ふたりで考える</small><h2>ガイドの話</h2></div><p class="aside">タップで開く</p></div>
+  <p style="font-size:13.5px;color:var(--muted);margin:-6px 2px 12px">今日のテーマは「東京湾は、隔てる海か、つなぐ海か」。</p>
+  <div class="tips">
+    <details class="tip c1"><summary><span class="tp-t">八剱八幡</span><div><strong>ヤマトタケルは、なぜ海で足止めされた？</strong><span>朝いちばんの神社で</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><h4>言い伝え</h4><p>日本書紀や社伝では、日本武尊が東へ向かう途中、相模（神奈川）から今の東京湾を渡ろうとして暴風雨にあいます。妃の弟橘媛が海に身を投げて海の神をしずめた、という話が伝わっています。</p><h4>考えてみたい</h4><p>さっき車で15分で渡った海を、昔の人はどう感じていたのか。アクアラインのすぐ後に聞くと、距離の感じ方がまったく違って面白いです。</p></div></details>
+    <details class="tip c1"><summary><span class="tp-t">富津岬</span><div><strong>東京湾の「入口」はどこ？</strong><span>砂の岬と海の要塞</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><h4>手がかり</h4><p>富津岬と対岸の観音崎を結ぶ線が、内側の東京湾と外側の浦賀水道の境とされています。岬は、2方向からの潮の流れが運んだ砂でできた砂嘴（さし）。</p><p>目の前の第一海堡は明治23年、第二海堡は大正3年に完成した、首都を守るための人工島の要塞です。</p><h4>考えてみたい</h4><p>ここは「守る」ために閉じた海。やぐらや水仙の話では「運ぶ」ために開いた海。同じ東京湾の二つの顔です。</p></div></details>
+    <details class="tip c2"><summary><span class="tp-t">岩谷観音堂</span><div><strong>鎌倉の「やぐら」が、なぜ房総に？</strong><span>海を渡ってきた文化</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>やぐらは、中世の鎌倉で流行した横穴式のお墓。三浦半島にも多く、海をはさんだ富津や館山にもあります。鎌倉と房総が、海の道でつながっていたことがわかります。陸路より海路のほうが近かった時代の名残です。</p></div></details>
+    <details class="tip c2"><summary><span class="tp-t">房州石</span><div><strong>石切場の石は、どこへ行った？</strong><span>切通し・石蔵・鋸山をつなぐ</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>鋸山の房州石は、室町時代から建築や土木の材料として切り出され、採掘が終わったのは1982年。燈籠坂の切通しの岩肌、美術館の石蔵、日本寺の百尺観音の岩壁。同じ山の石が、道・建物・仏さまと、ちがう形で残っています。</p></div></details>
+    <details class="tip c4"><summary><span class="tp-t">渋滞</span><div><strong>なぜ20時すぎに帰るの？</strong><span>料金と混雑のこと</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>土日のアクアラインは、朝の下りと夕方の上りが混みやすい道です。上りは13〜19時が1,600円、20時以降は400円。夕ごはんをゆっくり食べてから渡れば、混雑のピークも料金のピークも避けやすくなります。</p><h4>年末の予報</h4><p>NEXCOの予測（12月1日発表）では、26日の房総の高速道路に10km以上の渋滞は出ていません。ただ、5〜9kmの渋滞は予測に載らないので、当日の朝に確認を。</p></div></details>
+  </div>
+</section>
+
+<section id="food">
+  <div class="sh"><div><small>ごはん</small><h2>食べたらスタンプ</h2></div><p class="aside">タップで記録</p></div>
+  <p class="lab" style="margin-top:0">お昼（どれか1つ）</p>
+  <div class="fg">
+    <article class="fc c2" data-id="g1">
+      <div class="fi"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#cfe3c4"/><g fill="#4f7a43"><circle cx="20" cy="40" r="26"/><circle cx="140" cy="36" r="28"/><circle cx="76" cy="22" r="22"/></g><path d="M44 104V66l36-22 36 22v38z" fill="#f2ead9"/><path d="M38 68l42-26 42 26" fill="none" stroke="#6b4a33" stroke-width="5"/><rect x="72" y="80" width="16" height="24" fill="#6b4a33"/><path d="M0 104h160v16H0z" fill="#8aa06a"/></svg><span class="fwhen">お昼・本命</span><span class="stamp"><b>済</b></span></div>
+      <div class="fb"><h3>Café GROVE</h3><p class="fx">森に囲まれた一軒家カフェ。人気はスパイスで仕上げたアジアごはんとGROVEカレー。敷地内に小さな美術館も。</p><p class="fp">富津市亀田／11〜17時／火・水曜休み（臨時休業あり）／細い道なので地図を確認</p><button class="sb" type="button"><span class="off">食べたらタップ</span><span class="on">食べた！</span></button></div>
+    </article>
+    <article class="fc c2" data-id="g2">
+      <div class="fi"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#efe4d0"/><path d="M30 100V60a50 40 0 0 1 100 0v40z" fill="#b5a27f"/><path d="M58 100V76a22 18 0 0 1 44 0v24z" fill="#3a2b20"/><circle cx="80" cy="88" r="9" fill="#f08d4b"/><g stroke="#9a8866" stroke-width="2"><path d="M40 70h80M36 84h88"/></g></svg><span class="fwhen">お昼・候補</span><span class="stamp"><b>済</b></span></div>
+      <div class="fb"><h3>Pizza GONZO</h3><p class="fx">鋸山の房州石で手作りした石窯で焼くピザ。</p><p class="fp">道の駅 保田小学校内／11:00〜15:00（L.O.14:30）／水曜休み／予約不可</p><button class="sb" type="button"><span class="off">食べたらタップ</span><span class="on">食べた！</span></button></div>
+    </article>
+    <article class="fc c2" data-id="g3">
+      <div class="fi"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#cfe5f2"/><path d="M60 64 80 44 100 64z" fill="#a3b4c4"/><path d="M0 64h160v56H0z" fill="#3f86b5"/><rect x="16" y="72" width="128" height="34" fill="#f2ead9"/><path d="M10 74h140" stroke="#6b4a33" stroke-width="5"/><g fill="#9fd0ec"><rect x="26" y="80" width="22" height="14"/><rect x="56" y="80" width="22" height="14"/><rect x="86" y="80" width="22" height="14"/><rect x="116" y="80" width="18" height="14"/></g></svg><span class="fwhen">お昼・候補</span><span class="stamp"><b>済</b></span></div>
+      <div class="fb"><h3>漁師料理 かなや</h3><p class="fx">生け簀から出す漁師料理の大きな食堂。店内から富士山が見えるのが自慢。</p><p class="fp">金谷／10〜18時／火曜休み／年末は12/31・1/1休み／駐車場230台</p><button class="sb" type="button"><span class="off">食べたらタップ</span><span class="on">食べた！</span></button></div>
+    </article>
+  </div>
+  <p class="lab">夕ごはん</p>
+  <div class="fg">
+    <article class="fc c4" data-id="d1">
+      <div class="fi"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#1b2a48"/><path d="M0 92h160v28H0z" fill="#2f4a6e"/><rect x="40" y="44" width="80" height="48" fill="#e8dcc2"/><path d="M34 46l46-22 46 22" fill="none" stroke="#5a4a3a" stroke-width="5"/><rect x="54" y="58" width="20" height="16" fill="#ffd56a"/><rect x="86" y="58" width="20" height="16" fill="#ffd56a"/><rect x="70" y="76" width="20" height="16" fill="#5a4a3a"/></svg><span class="fwhen">夜・本命</span><span class="stamp"><b>済</b></span></div>
+      <div class="fb"><h3>NON Café/Gallery</h3><p class="fx">金谷の港町の路地裏の隠れ家。月替わりのパスタと手作りスイーツ。隣にギャラリーも。</p><p class="fp">金谷／11〜16時・18〜21時／火曜と第1・第3水曜休み</p><button class="sb" type="button"><span class="off">食べたらタップ</span><span class="on">食べた！</span></button></div>
+    </article>
+    <article class="fc c4" data-id="d2">
+      <div class="fi"><svg viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dbe9f1"/><ellipse cx="80" cy="78" rx="54" ry="22" fill="#fff"/><ellipse cx="80" cy="74" rx="40" ry="14" fill="#c9442b"/><path d="M50 72q30-14 60 0" fill="none" stroke="#e8735a" stroke-width="3"/><circle cx="108" cy="70" r="3" fill="#1c2b45"/></svg><span class="fwhen">夜・候補</span><span class="stamp"><b>済</b></span></div>
+      <div class="fb"><h3>漁協直営食堂 ばんや</h3><p class="fx">保田漁協の直営。名物は大きなかき揚げと金目鯛の姿煮。</p><p class="fp">保田／土日祝 L.O.18:45／駐車場200台</p><button class="sb" type="button"><span class="off">食べたらタップ</span><span class="on">食べた！</span></button></div>
+    </article>
+  </div>
+</section>
+
+<section id="junbi">
+  <div class="sh"><div><small>じゅんび</small><h2>確認リスト</h2></div></div>
+  <div class="ch"><div><b>決めること・確かめること</b><small>前日までに</small></div>
+    <svg class="ring" viewBox="0 0 46 46" data-ring="pre"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg2" cx="23" cy="23" r="19"/><text x="23" y="27" text-anchor="middle">0/6</text></svg></div>
+  <ul class="check" data-list="pre">
+    <li><label><input type="checkbox" id="p1"><span><span class="ct">車の借り方<span class="due">要相談</span></span><span class="cd">川崎で借りて川崎で返す案。夜21時ごろに返せるか</span></span></label></li>
+    <li><label><input type="checkbox" id="p2"><span><span class="ct">ETCカード</span><span class="cd">レンタカーならETC車載器つきの車にする</span></span></label></li>
+    <li><label><input type="checkbox" id="p3"><span><span class="ct">お店の年末営業を確認<span class="due">1週間前</span></span><span class="cd">GROVE・NON・岬・GONZO・かなや・美術館</span></span></label></li>
+    <li><label><input type="checkbox" id="p4"><span><span class="ct">天気と風<span class="due">前日</span></span><span class="cd">夕日が見えるか、海ほたるで寒すぎないか</span></span></label></li>
+    <li><label><input type="checkbox" id="p5"><span><span class="ct">渋滞情報<span class="due">当日朝</span></span><span class="cd">アクアラインと館山道</span></span></label></li>
+    <li><label><input type="checkbox" id="p6"><span><span class="ct">ルートをGoogleマップで確認</span><span class="cd">車の時間はすべて目安なので</span></span></label></li>
+  </ul>
+  <div class="ch"><div><b>持ちもの</b><small>当日の朝に</small></div>
+    <svg class="ring" viewBox="0 0 46 46" data-ring="bag"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg2" cx="23" cy="23" r="19"/><text x="23" y="27" text-anchor="middle">0/6</text></svg></div>
+  <ul class="check" data-list="bag">
+    <li><label><input type="checkbox" id="b1"><span><span class="ct">歩きやすい靴</span><span class="cd">やぐらの石段、日本寺の階段</span></span></label></li>
+    <li><label><input type="checkbox" id="b2"><span><span class="ct">防寒を一枚多めに</span><span class="cd">夕方の岬と夜の帰り道</span></span></label></li>
+    <li><label><input type="checkbox" id="b3"><span><span class="ct">御朱印帳</span></span></label></li>
+    <li><label><input type="checkbox" id="b4"><span><span class="ct">現金</span><span class="cd">拝観料・ロープウェー・小さなお店用</span></span></label></li>
+    <li><label><input type="checkbox" id="b5"><span><span class="ct">運転免許証・ETCカード</span></span></label></li>
+    <li><label><input type="checkbox" id="b6"><span><span class="ct">車で聴くポッドキャスト</span></span></label></li>
+  </ul>
+
+  <p class="lab">予定が変わったとき</p>
+  <div class="planb">
+    <div class="pb"><i>雨</i><p><b>屋根のある所を長めに</b>午後はB（美術館）に。富津岬とやぐらは足元に気をつけて短めに。</p></div>
+    <div class="pb"><i>強風</i><p><b>ロープウェーが止まったら午後はB</b>風速15m以上で運休。美術館と金谷の路地に切り替え。</p></div>
+    <div class="pb"><i>朝が混んだ</i><p><b>八剱八幡神社を外す</b>海ほたるから富津岬へ直行。神社は木更津なので、別の日にも行きやすい場所です。</p></div>
+  </div>
+
+  <div class="foot"><div class="pat-wave"></div>情報は2026年12月4日時点。営業時間と料金は変わることがあるので、行く前に各公式情報で確認を。車の時間はすべて目安です。</div>
+</section>
+
+</div>
+
+<nav class="bnav" aria-label="ページ内メニュー"><ul>
+  <li><a href="#kihon"><span class="bi"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg></span>きほん</a></li>
+  <li><a href="#plan"><span class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>予定</a></li>
+  <li><a href="#zukan"><span class="bi"><svg viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z"/></svg></span>図鑑</a></li>
+  <li><a href="#food"><span class="bi"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8"/></svg></span>ごはん</a></li>
+  <li><a href="#junbi"><span class="bi"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span>じゅんび</a></li>
+</ul></nav>
+
+<script>
+{
+  const KEY='shiori1226v2';
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const C=2*Math.PI*19;
+  const rings=()=>{document.querySelectorAll('[data-list]').forEach(ul=>{const k=ul.dataset.list;const all=ul.querySelectorAll('input');const on=[...all].filter(i=>i.checked).length;const r=document.querySelector('[data-ring="'+k+'"]');if(!r)return;const fg=r.querySelector('.fg2');fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C*(1-on/all.length);r.querySelector('text').textContent=on+'/'+all.length;});};
+  document.querySelectorAll('.check input').forEach(b=>{if(st[b.id])b.checked=true;b.addEventListener('change',()=>{st[b.id]=b.checked;save();rings();});});
+  rings();
+  document.querySelectorAll('.fc').forEach(c=>{const id=c.dataset.id;if(st[id])c.classList.add('done');const btn=c.querySelector('.sb');btn.setAttribute('aria-pressed',c.classList.contains('done'));btn.addEventListener('click',()=>{c.classList.toggle('done');st[id]=c.classList.contains('done');btn.setAttribute('aria-pressed',st[id]);save();});});
+  const ids=['kihon','plan','zukan','talk','food','junbi'];
+  const secs=ids.map(i=>document.getElementById(i)).filter(Boolean);
+  const mark=id=>{document.querySelectorAll('.topnav a,.bnav a').forEach(a=>{a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false')});const bn=id==='talk'?'zukan':id;document.querySelectorAll('.bnav a').forEach(a=>{if(a.getAttribute('href')==='#'+bn)a.setAttribute('aria-current','true')});const t=document.querySelector('.topnav a[href="#'+id+'"]');if(t&&t.scrollIntoView){const n=t.parentElement;n.scrollLeft=t.offsetLeft-n.clientWidth/2+t.clientWidth/2;}};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s));}
+  mark('kihon');
+}
+</script>
+</body>
+</html>

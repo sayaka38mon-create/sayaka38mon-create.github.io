@@ -1,0 +1,455 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台北 暮らすつもり旅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;700&display=swap">
+<style>
+:root{
+  --bg:#F7F2EA; --paper:#FFFFFF; --ink:#22303C; --sub:#56636D; --line:#E6DFD3;
+  --accent:#1F45A6; --accent-soft:#DCE6F5;
+  --memo:#FFF6DA; --memo-ink:#5E4A10; --rule:#22303C; --rule-ink:#FFFFFF;
+  --c-cobalt:#1F45A6; --c-sky:#9DB8D9; --c-orange:#EF6A24; --c-mustard:#EDBE33; --c-green:#1E7A4C; --c-pink:#F4B7C5; --c-cream:#F4EDDF; --c-red:#C8452F;
+  --d1:#B23A26; --d1s:#F9E1DB; --d2:#19684F; --d2s:#DCF0E8; --d3:#7A5806; --d3s:#F6EAC5; --d4:#1F3A6B; --d4s:#DDE5F2; --d5:#9A4210; --d5s:#FBE4D4;
+  --f-body:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP',sans-serif; --f-disp:'Shippori Mincho B1','Hiragino Mincho ProN',serif;
+  --r:12px; --navh:64px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141B21; --paper:#1D262D; --ink:#EEF2F4; --sub:#A9B5BD; --line:#33414A; --accent:#9DB8F0; --accent-soft:#24344F;
+  --memo:#352D16; --memo-ink:#F3DE9C; --rule:#EEF2F4; --rule-ink:#141B21; --c-cream:#232D34;
+  --d1:#F4A595; --d1s:#3E2520; --d2:#86D6BC; --d2s:#1B3A31; --d3:#EBCB6E; --d3s:#3A3018; --d4:#A9C2EE; --d4s:#1F2C44; --d5:#F6B286; --d5s:#3E2918; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141B21; --paper:#1D262D; --ink:#EEF2F4; --sub:#A9B5BD; --line:#33414A; --accent:#9DB8F0; --accent-soft:#24344F;
+  --memo:#352D16; --memo-ink:#F3DE9C; --rule:#EEF2F4; --rule-ink:#141B21; --c-cream:#232D34;
+  --d1:#F4A595; --d1s:#3E2520; --d2:#86D6BC; --d2s:#1B3A31; --d3:#EBCB6E; --d3s:#3A3018; --d4:#A9C2EE; --d4s:#1F2C44; --d5:#F6B286; --d5s:#3E2918; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px calc(var(--navh) + 32px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p{margin:0}
+h1{font-family:var(--f-disp);font-size:1.6rem;line-height:1.4}
+h2{font-family:var(--f-disp);font-size:1.2rem;line-height:1.5;margin:32px 0 12px}
+h3{font-size:1rem}
+a{color:var(--accent);font-weight:700}
+.view[hidden]{display:none}
+.band{height:26px;margin:0 -16px 18px;background:var(--c-cream)}
+.band svg{display:block;width:100%;height:26px}
+.hero{padding-top:max(20px,env(safe-area-inset-top,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;color:var(--sub);font-weight:700}
+.lead{color:var(--sub);font-size:.92rem;margin-top:8px}
+.card{background:var(--paper);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.kv{display:grid;grid-template-columns:5.5em 1fr;gap:6px 12px;margin:0;font-size:.92rem}
+.kv dt{color:var(--sub)} .kv dd{margin:0}
+.memo{background:var(--memo);color:var(--memo-ink);border-radius:var(--r);padding:12px 14px;font-size:.88rem}
+.rule{background:var(--rule);color:var(--rule-ink);border-radius:var(--r);padding:12px 14px;font-size:.9rem}
+.rule b,.memo b{font-weight:700}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--accent-soft);color:var(--accent);vertical-align:2px;margin-left:4px}
+.badge.tbd{background:var(--memo);color:var(--memo-ink)}
+.note{font-size:.8rem;color:var(--sub)}
+ul.dots{margin:0;padding-left:1.1em;font-size:.92rem} ul.dots li{margin:2px 0}
+.ic{width:24px;height:24px;flex:0 0 24px}
+.ic40{width:40px;height:40px;flex:0 0 40px}
+.ic18{width:18px;height:18px;flex:0 0 18px;vertical-align:-3px}
+/* day overview */
+.days{display:grid;grid-template-columns:1fr;gap:10px}
+.dayc{display:flex;gap:12px;align-items:center;background:var(--paper);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:var(--ink);min-height:56px}
+.dayc .dn{flex:0 0 44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;background:var(--ds);color:var(--dc)}
+.dayc b{display:block;font-size:.95rem} .dayc small{color:var(--sub);font-size:.8rem}
+/* chips */
+.chips{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:10px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chips a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:.78rem;font-weight:700}
+.chips a i{width:8px;height:8px;border-radius:50%;background:var(--dc)}
+.chips a.on{background:var(--dc);color:var(--paper)}
+.chips a.on i{background:var(--paper)}
+/* timeline */
+.dayhead{border-radius:var(--r);padding:14px 16px;background:var(--dc);color:var(--paper);margin:26px 0 12px;scroll-margin-top:64px}
+.dayhead small{display:block;font-size:.78rem;opacity:1;font-weight:700}
+.dayhead h2{margin:0;color:var(--paper);font-size:1.15rem}
+.tl{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:0}
+.ti{display:grid;grid-template-columns:52px 28px 1fr;gap:0 8px;align-items:start}
+.ti .t{font-weight:700;font-size:.82rem;padding-top:4px;color:var(--sub);font-variant-numeric:tabular-nums}
+.ti .dot{width:26px;height:26px;border-radius:50%;background:var(--dc);display:grid;place-items:center;margin-top:2px}
+.ti .dot svg{width:14px;height:14px}
+.ti .body{background:var(--paper);border-radius:var(--r);padding:10px 12px}
+.ti .body b{display:block}
+.ti .body p{font-size:.86rem;color:var(--sub)}
+.live{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:0 8px;background:var(--ds);color:var(--dc);margin-left:4px}
+/* zukan */
+.zk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zk details{background:var(--paper);border-radius:var(--r);padding:12px;grid-column:span 1}
+.zk details[open]{grid-column:1 / -1}
+.zk summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:40px}
+.zk summary::-webkit-details-marker{display:none}
+.zk summary b{font-size:.92rem;line-height:1.4}
+.zk summary small{font-size:.76rem;font-weight:700;color:var(--dc)}
+.zk .in{margin-top:10px;font-size:.88rem;display:flex;flex-direction:column;gap:6px}
+.zk .in ol{margin:0;padding-left:1.3em}
+.zgrp{margin:20px 0 8px;font-weight:700;font-size:.9rem;color:var(--sub)}
+/* money */
+.total{font-family:var(--f-disp);font-size:1.8rem;font-weight:700}
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:6px 0}
+.split span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{min-height:40px;border-radius:999px;border:0;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.rows{display:flex;flex-direction:column}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.rows div:first-child{border-top:0}
+.rows b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.check{display:flex;flex-direction:column}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:.9rem;min-height:40px}
+.check label:first-of-type{border-top:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:0 0 20px}
+.grp{font-size:.8rem;font-weight:700;color:var(--sub);margin-top:6px}
+.zh{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",var(--f-body);font-weight:700}
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bnav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:.72rem;font-weight:700;color:var(--sub);text-decoration:none;min-height:var(--navh)}
+.bnav a .bi{width:44px;height:30px;border-radius:999px;display:grid;place-items:center}
+.bnav a[aria-current="page"]{color:var(--ink)}
+.bnav a[aria-current="page"] .bi{background:var(--accent-soft)}
+.src{font-size:.78rem;color:var(--sub);word-break:break-all}
+.src a{font-weight:500}
+footer{margin-top:32px;font-size:.78rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f-temple" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" fill="var(--c-orange)"/><path d="M1.5 11.5 Q12 6 22.5 11.5 L23 9 Q12 2 1 9Z" fill="var(--c-red)"/><rect x="10" y="15" width="4" height="6" fill="var(--c-cobalt)"/><circle cx="7.5" cy="14" r="1.4" fill="var(--c-mustard)"/><circle cx="16.5" cy="14" r="1.4" fill="var(--c-mustard)"/></symbol>
+  <symbol id="f-school" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" fill="var(--c-orange)"/><path d="M2 10 L12 3 L22 10Z" fill="var(--c-red)"/><rect x="10" y="14" width="4" height="7" rx="2" fill="var(--c-cobalt)"/><rect x="5" y="12" width="3" height="4" fill="var(--c-cream)"/><rect x="16" y="12" width="3" height="4" fill="var(--c-cream)"/></symbol>
+  <symbol id="f-bowl" viewBox="0 0 24 24"><path d="M2 11 Q12 25 22 11Z" fill="var(--c-cobalt)"/><ellipse cx="12" cy="11" rx="10" ry="2.5" fill="var(--c-mustard)"/><rect x="14" y="2" width="1.6" height="9" rx=".8" transform="rotate(25 14 2)" fill="var(--c-orange)"/></symbol>
+  <symbol id="f-map" viewBox="0 0 24 24"><path d="M2 5 8 3 16 5 22 3V19L16 21 8 19 2 21Z" fill="var(--c-sky)"/><path d="M8 3V19L16 21V5Z" fill="var(--c-cream)"/><circle cx="12" cy="10" r="3" fill="var(--c-red)"/></symbol>
+  <symbol id="f-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="9" ry="4" fill="var(--c-orange)"/><ellipse cx="12" cy="12" rx="9" ry="4" fill="var(--c-mustard)"/><rect x="10.5" y="10.5" width="3" height="3" fill="var(--c-orange)"/></symbol>
+  <symbol id="f-home" viewBox="0 0 24 24"><path d="M2 11 12 3 22 11Z" fill="var(--c-red)"/><rect x="5" y="10" width="14" height="11" fill="var(--c-mustard)"/><rect x="10" y="14" width="4" height="7" fill="var(--c-cobalt)"/></symbol>
+  <symbol id="f-cal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="18" rx="2.5" fill="var(--c-sky)"/><rect x="2" y="4" width="20" height="5" fill="var(--c-cobalt)"/><rect x="6" y="12" width="4" height="4" fill="var(--c-orange)"/></symbol>
+  <symbol id="f-shrine" viewBox="0 0 24 24"><rect x="5" y="7" width="2.5" height="15" fill="var(--c-red)"/><rect x="16.5" y="7" width="2.5" height="15" fill="var(--c-red)"/><path d="M1 4 Q12 7 23 4 L23 7 Q12 9 1 7Z" fill="var(--c-red)"/><rect x="3" y="10" width="18" height="2" fill="var(--c-red)"/></symbol>
+  <symbol id="f-tea" viewBox="0 0 24 24"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Z" fill="var(--c-green)"/><path d="M17 11h2a3 3 0 0 1 0 6h-2v-2h2a1 1 0 0 0 0-2h-2Z" fill="var(--c-green)"/><path d="M8 2c2 2 0 3 2 5" fill="none" stroke="var(--c-sky)" stroke-width="1.6"/></symbol>
+  <symbol id="f-w" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#fff"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<!-- ================= きほん ================= -->
+<main class="view" data-view="basics" hidden>
+  <header class="hero">
+    <div class="band"><svg viewBox="0 0 390 26" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="4" x2="390" y2="4" stroke="var(--sub)" stroke-width=".8"/><g id="lr"><line x1="20" y1="4" x2="20" y2="9" stroke="var(--sub)" stroke-width=".8"/><ellipse cx="20" cy="15" rx="6" ry="7" fill="var(--c-red)"/><rect x="18" y="21" width="4" height="2" fill="var(--c-mustard)"/></g><use href="#lr" x="50"/><use href="#lr" x="100"/><use href="#lr" x="150"/><use href="#lr" x="200"/><use href="#lr" x="250"/><use href="#lr" x="300"/><use href="#lr" x="350"/></svg></div>
+    <p class="eyebrow">TAIPEI · SUMMER 2027</p>
+    <h1>台北・暮らすつもり旅</h1>
+    <p class="lead">台湾の大学院（師範大学・清華大学など）に通うつもりで、4泊5日「住人のつもり」で過ごす下見旅。騎楼や市場、お廟など「あいだの空間」を歩きながら、毎晩5分の振り返りで、ここで暮らせるかを確かめます。</p>
+  </header>
+
+  <h2>旅のきほん</h2>
+  <div class="card"><dl class="kv">
+    <dt>いつ</dt><dd>2027年7月上〜中旬の木曜夜〜月曜（4泊5日、有給は木・金・月）<span class="badge tbd">未定：日付</span></dd>
+    <dt>だれ</dt><dd>さやか（ひとり旅）</dd>
+    <dt>泊まる</dt><dd>師範大学の近くのドミトリー。選ぶ条件：女性専用の部屋、カーテン付きのカプセル型、レビューで清潔さが高い<span class="badge tbd">未定：宿</span></dd>
+    <dt>いちばん大事</dt><dd>DAY2（金曜）の師範大学の日。先生に会えるのは平日だけ</dd>
+  </dl></div>
+
+  <h2>5日間の流れ</h2>
+  <div class="days">
+    <a class="dayc" href="#day1" style="--dc:var(--d1);--ds:var(--d1s)"><span class="dn">DAY1</span><span><b>木曜夜・到着</b><small>スーパー・師大夜市</small></span></a>
+    <a class="dayc" href="#day2" style="--dc:var(--d2);--ds:var(--d2s)"><span class="dn">DAY2</span><span><b>金曜・師範大学の日</b><small>古い校舎・学科・図書館・青田街</small></span></a>
+    <a class="dayc" href="#day3" style="--dc:var(--d3);--ds:var(--d3s)"><span class="dn">DAY3</span><span><b>土曜・木柵と猫空</b><small>指南宮・お茶・集應廟・公館の寮</small></span></a>
+    <a class="dayc" href="#day4" style="--dc:var(--d4);--ds:var(--d4s)"><span class="dn">DAY4</span><span><b>日曜・お廟と土地公</b><small>龍山寺・霞海城隍廟・烘爐地の夜景</small></span></a>
+    <a class="dayc" href="#day5" style="--dc:var(--d5);--ds:var(--d5s)"><span class="dn">DAY5</span><span><b>月曜・神社の跡 → 帰国</b><small>臨濟護國禪寺・圓山・暮らし点検</small></span></a>
+  </div>
+
+  <h2>夏の台北で気をつけること</h2>
+  <div class="stack">
+    <div class="rule"><b>大事な約束</b>：師大は<b>2027年6月14日から夏休み</b>。先生とは<b>春までにZoomで話しておく</b>。この旅は「暮らせるか」を確かめる旅で、研究室には顔を出せたら十分。</div>
+    <div class="memo"><b>新竹に行く案</b>：清華大学の人類学研究所も候補になったので、DAY5（月曜）を新竹に替える案もあり。台北から高速鉄道で約30分 → 清華大学のキャンパスと寮、人類学研究所の建物を見る → 新竹都城隍廟と門前の市場 → 帰国。研究所には事前にメールでアポを（ioant@my.nthu.edu.tw）。帰りの便の時間は要確認<span class="badge tbd">未定：新竹</span></div>
+    <div class="memo"><b>土日の混雑</b>：木柵（土曜）と龍山寺・霞海城隍廟（日曜）は週末に混むので、朝いちばんに動く。猫空ゴンドラは月曜運休なので、土曜に乗る。</div>
+    <div class="card"><dl class="kv">
+      <dt>暑さ</dt><dd>7月は平均30℃前後、最高34℃台の日も。外を歩くのは<b>午前と夕方以降</b>、昼〜15時は屋内（MRT・図書館・カフェ・博物館）</dd>
+      <dt>雨</dt><dd>午後の雷雨が多い。ゴンドラは雷で止まるので午前に乗る</dd>
+      <dt>台風</dt><dd>7〜9月が多い。航空券は変更しやすい運賃に。「停班停課」が出ると多くの施設が休み</dd>
+      <dt>鬼月</dt><dd>2027年は8月ごろが旧暦7月（要確認）。お廟がにぎわう時期なので、静かに見るなら7月上〜中旬</dd>
+    </dl></div>
+    <div class="memo"><b>お廟の服装</b>：ショートパンツ・ミニスカート・肩が大きく出る服は避ける。薄手の羽織りを1枚（MRTと屋内は冷房が強い）。</div>
+  </div>
+
+  <h2>毎晩5分の振り返り</h2>
+  <div class="card"><ol style="margin:0;padding-left:1.3em;font-size:.92rem">
+    <li>歩いていて疲れた？ほっとした？（混雑と清潔さ）</li>
+    <li>中国語・台湾語の看板や会話が、どのくらいわかった？</li>
+    <li>ごはんの満足度と値段</li>
+    <li>「ここに3年住む」想像ができた？（1〜5点）</li>
+    <li>学科や研究のイメージがわいた？</li>
+    <li>騎楼・市場・お廟の前など「あいだの空間」で、人の距離感やふるまいはどうだった？（気づいたことを1つメモ）</li>
+  </ol></div>
+
+  <h2>もしものとき</h2>
+  <div class="card"><dl class="kv">
+    <dt>警察</dt><dd>110</dd><dt>救急・火事</dt><dd>119</dd>
+    <dt>日本の窓口</dt><dd>日本台湾交流協会 台北事務所（3か月未満の滞在は「たびレジ」に登録）</dd>
+  </dl></div>
+</main>
+
+<!-- ================= 日程 ================= -->
+<main class="view" data-view="days" hidden>
+  <nav class="chips" aria-label="日にち">
+    <a href="#day1" style="--dc:var(--d1)"><i></i>DAY1</a><a href="#day2" style="--dc:var(--d2)"><i></i>DAY2</a><a href="#day3" style="--dc:var(--d3)"><i></i>DAY3</a><a href="#day4" style="--dc:var(--d4)"><i></i>DAY4</a><a href="#day5" style="--dc:var(--d5)"><i></i>DAY5</a>
+  </nav>
+  <p class="note" style="margin-top:6px">1日の型：午前は外歩き、昼〜15時は屋内、夕方からまた外へ。<span class="live" style="--dc:var(--ink);--ds:var(--accent-soft)">暮らす</span> は「住人のつもり」でやってみること。</p>
+
+  <section id="day1" style="--dc:var(--d1);--ds:var(--d1s)">
+    <div class="dayhead"><small>DAY1 · 木曜（仕事のあと、夕方の便）</small><h2>到着・寮のまわりの夜</h2></div>
+    <div class="tl">
+      <div class="ti"><span class="t">夕方</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>桃園空港 → 古亭駅</b><p>MRT空港線＋MRT。師大の近くのドミトリーにチェックイン。EasyCard（悠遊卡）を空港で買う</p></div></div>
+      <div class="ti"><span class="t">20:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>スーパー「全聯」で買い物<span class="live">暮らす</span></b><p>水・果物・朝ごはん。シャンプーや米の値段を日本と比べてメモ</p></div></div>
+      <div class="ti"><span class="t">20:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>師大夜市で夕ごはん</b><p>燈籠滷味（好きな具を煮込む）、好好味（香港式パイナップルパン）。住宅街の夜市で、士林夜市ほど混まない</p></div></div>
+      <div class="ti"><span class="t">夜</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>中国語で道を1回聞く<span class="live">暮らす</span></b><p><span class="zh">請問，古亭站怎麼走？</span>（古亭駅へはどう行けばいいですか）</p></div></div>
+    </div>
+  </section>
+
+  <section id="day2" style="--dc:var(--d2);--ds:var(--d2s)">
+    <div class="dayhead"><small>DAY2 · 金曜</small><h2>師範大学の日</h2></div>
+    <div class="tl">
+      <div class="ti"><span class="t">7:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>東門市場で朝ごはん</b><p>羅媽媽米粉湯（客家風の米粉スープ）、東門城滷肉飯。ほとんどの店が月曜休み</p></div></div>
+      <div class="ti"><span class="t">9:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>師大の古い校舎をめぐる</b><p>正門 → 行政大樓 → 禮堂 → 文薈廳の回廊 → 普字樓（順路は「見どころ」に）</p></div></div>
+      <div class="ti"><span class="t">10:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>臺灣語文學系に顔を出す</b><p>Zoomで話したことを伝えてあいさつ。先生がいなければ、学科の事務室と掲示板を見る。建物と階は事前に確認<span class="badge tbd">未定：アポ</span></p></div></div>
+      <div class="ti"><span class="t">11:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>国語教学センター（MTC）</b><p>和平東路一段129號。入学前に語学留学するならここ。掲示板と窓口を見る</p></div></div>
+      <div class="ti"><span class="t">12:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>学食か師大路の食堂でお昼<span class="live">暮らす</span></b><p>学生の値段と雰囲気を体験</p></div></div>
+      <div class="ti"><span class="t">13:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>図書館で2時間勉強<span class="live">暮らす</span></b><p>学外者が入れる条件は事前に確認（libread@ntnu.edu.tw）。だめなら永康街のカフェで<span class="badge tbd">未定：入館</span></p></div></div>
+      <div class="ti"><span class="t">16:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>青田街の日本家屋</b><p>青田七六（ガイドは予約制）→ 梁實秋故居 → 錦安日式宿舍群</p></div></div>
+      <div class="ti"><span class="t">19:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>寮のまわりを散歩して、永康街で夕ごはん<span class="live">暮らす</span></b><p>師大路 → 龍泉街でコインランドリー（自助洗衣）を1軒見つけて料金表を写真に。永康街の有名店は行列があるので早めに</p></div></div>
+    </div>
+  </section>
+
+  <section id="day3" style="--dc:var(--d3);--ds:var(--d3s)">
+    <div class="dayhead"><small>DAY3 · 土曜</small><h2>木柵・猫空</h2></div>
+    <div class="tl">
+      <div class="ti"><span class="t">8:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>朝いちばんのMRTで動物園駅へ</b><p>古亭 → 文湖線。土曜のゴンドラは混むので、9時の運行開始に合わせる</p></div></div>
+      <div class="ti"><span class="t">9:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>猫空ゴンドラで指南宮へ</b><p>動物園駅 → 指南宮站（約350m歩く）。片道NT$50。雷の前、午前のうちに</p></div></div>
+      <div class="ti"><span class="t">11:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>猫空の茶藝館でお昼</b><p>木柵鉄観音の茶葉料理</p></div></div>
+      <div class="ti"><span class="t">13:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>鉄観音包種茶推廣中心で涼む</b><p>お茶の展示。月曜休館（要確認）</p></div></div>
+      <div class="ti"><span class="t">15:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>木柵の集應廟（尪公）</b><p>茶畑を守った神さま。場所は事前に確認。時間があれば政治大学のキャンパスへ<span class="badge tbd">未定：住所</span></p></div></div>
+      <div class="ti"><span class="t">18:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>公館キャンパスの寮を外から見る<span class="live">暮らす</span></b><p>學七舍・女二舍。公館駅の周りで夕ごはん。宿でコインランドリーを使ってみる</p></div></div>
+    </div>
+  </section>
+
+  <section id="day4" style="--dc:var(--d4);--ds:var(--d4s)">
+    <div class="dayhead"><small>DAY4 · 日曜</small><h2>お廟と土地公</h2></div>
+    <div class="tl">
+      <div class="ti"><span class="t">7:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>艋舺龍山寺</b><p>日曜は参拝客が多いので朝いちばんに。前殿の龍柱 → 正殿 → 後殿。線香は2020年から廃止</p></div></div>
+      <div class="ti"><span class="t">9:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>剝皮寮 → 艋舺青山宮</b><p>古い町並みと、司法の神さまのお廟</p></div></div>
+      <div class="ti"><span class="t">10:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>大稻埕 霞海城隍廟</b><p>月下老人に参拝して、無料の平安茶をもらう → 迪化街の古い商家 → 慈聖宮の屋台でお昼</p></div></div>
+      <div class="ti"><span class="t">13:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>屋内で休む</b><p>宿で休憩か、国立台湾博物館（台湾神社の銅牛が前にある）</p></div></div>
+      <div class="ti"><span class="t">17:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>烘爐地 南山福德宮</b><p>南勢角駅 → 観光小巴。高さ約31mの土地公像と、夕暮れから台北の夜景</p></div></div>
+      <div class="ti"><span class="t">20:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>下山して夕ごはん</b><p>南勢角駅の周り</p></div></div>
+    </div>
+  </section>
+
+  <section id="day5" style="--dc:var(--d5);--ds:var(--d5s)">
+    <div class="dayhead"><small>DAY5 · 月曜</small><h2>神社の跡 → 帰国</h2></div>
+    <div class="tl">
+      <div class="ti"><span class="t">8:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>臨濟護國禪寺</b><p>MRT圓山駅すぐ。1912年開創の日本時代の木造の寺</p></div></div>
+      <div class="ti"><span class="t">9:30</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>劍潭公園 → 圓山大飯店の前</b><p>台湾神社の跡。狛犬、石の獅子、劍潭勝跡の碑</p></div></div>
+      <div class="ti"><span class="t">11:00</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>最後の暮らし点検<span class="live">暮らす</span></b><p>スーパーで日用品の値段をメモ。郵便局で民間信仰シリーズの記念切手を探す</p></div></div>
+      <div class="ti"><span class="t">午後</span><span class="dot"><svg><use href="#f-w"/></svg></span><div class="body"><b>空港へ</b><p>午後の便で帰国。桃園神社は月曜休みなので今回は見送り</p></div></div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 見どころ ================= -->
+<main class="view" data-view="spots" hidden>
+  <header class="hero"><p class="eyebrow">SPOTS</p><h1>見どころ図鑑</h1><p class="lead">タップすると、建物の見どころと回る順番が開きます。</p></header>
+
+  <p class="zgrp">師範大学とそのまわり</p>
+  <div class="zk">
+    <details style="--dc:var(--d2)"><summary><svg class="ic"><use href="#f-school"/></svg><b>師大の日本時代の校舎</b><small>DAY2 9:00</small></summary><div class="in">
+      <p>もとは台北高等学校（1922年創立）。行政大樓・禮堂・普字樓・文薈廳の4棟が台北市の古蹟です。</p>
+      <ul class="dots"><li><b>行政大樓</b>（1928年）：左右対称の塔とせり上がる中央部。総督府に似ていて「小總督府」とも</li><li><b>禮堂</b>（1929年）：高い三角破風、赤い木の扉、赤レンガに洗い出し仕上げの窓枠</li><li><b>文薈廳</b>（1926年ごろ）：蝙蝠形の扶壁が並ぶ回廊</li><li><b>普字樓</b>（1926年ごろ）：赤レンガと灰色の帯、屋根の凹凸とゴシック風の小さな飾り</li></ul>
+      <p><b>順路</b>：正門 → 行政大樓（まず道路側から全景）→ 禮堂 → 文薈廳の回廊を斜めから → 普字樓の屋根を見上げる</p>
+      <p class="note">建物の中は授業で使われているので外観中心。禮堂はコンサートのときだけ中に入れる。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=National+Taiwan+Normal+University" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d2)"><summary><svg class="ic"><use href="#f-home"/></svg><b>青田七六・梁實秋故居</b><small>DAY2 16:30</small></summary><div class="in">
+      <ul class="dots"><li><b>青田七六</b>（1931年）：台北帝大の先生の家。ガイドは予約制（平日9:30〜17:30に電話）。いまはレストラン</li><li><b>梁實秋故居</b>（1933年）：洋風の応接室と和室が同居。庭のパンノキは梁が亡き妻をしのんで植えた。入場NT$50</li></ul>
+      <p><b>見方</b>：日本の家より床が高い（湿気・シロアリ対策）、縁側の外に雨戸の戸袋、玄関脇に張り出した洋間。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E7%94%B0%E4%B8%83%E5%85%AD" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d1)"><summary><svg class="ic"><use href="#f-bowl"/></svg><b>師大夜市</b><small>DAY1 19:00</small></summary><div class="in">
+      <ul class="dots"><li>燈籠滷味（師大路43號、11:30〜0:30）</li><li>温州街蘿蔔絲餅達人（大根餅、日曜休み）</li><li>師園鹹酥雞（台湾式の唐揚げ）</li><li>好好味冰火菠蘿油（香港式パイナップルパン）</li></ul>
+      <p class="note">店の情報は記事の時点のもの。直前に確認。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%B8%AB%E5%A4%A7%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d2)"><summary><svg class="ic"><use href="#f-bowl"/></svg><b>東門市場</b><small>DAY2 7:30</small></summary><div class="in">
+      <ul class="dots"><li>羅媽媽米粉湯（7:00〜15:00）</li><li>東門城滷肉飯（10:00〜13:30）</li><li>東門豆花</li></ul>
+      <p class="note">ほとんどの店が月曜休み。店の情報は2019年の記事。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E9%96%80%E5%B8%82%E5%A0%B4+%E5%8F%B0%E5%8C%97" target="_blank" rel="noopener">地図</a></div></details>
+  </div>
+
+  <p class="zgrp">木柵・猫空</p>
+  <div class="zk">
+    <details style="--dc:var(--d3)"><summary><svg class="ic"><use href="#f-temple"/></svg><b>指南宮</b><small>DAY3 9:00</small></summary><div class="in">
+      <p>1891年創建。主神は八仙の呂洞賓（通称「仙公廟」）。儒教・道教・仏教を一緒に祀ります。</p>
+      <ul class="dots"><li>入口の昇り龍の柱、床にはめ込まれた龍の石彫（龍陛）</li><li>凌霄寶殿：軒に天将が並び、屋根の剪黏（陶片のモザイク）が細かい</li><li>大雄寶殿：金色のドームが目印</li><li><b>参道の石灯籠は日本時代に信者が奉納したもの</b></li></ul>
+      <p><b>順路</b>：指南宮站 → 本殿であいさつ → 凌霄寶殿 → 大成殿 → 大雄寶殿（台北盆地を見下ろす）→ 参道を少し下りて石灯籠</p>
+      <p class="note">「カップルで行くと別れる」伝説あり。ひとり旅なら気兼ねなし。線香は5本。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E6%8C%87%E5%8D%97%E5%AE%AE" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d3)"><summary><svg class="ic"><use href="#f-tea"/></svg><b>集應廟と猫空のお茶</b><small>DAY3 11:00〜</small></summary><div class="in">
+      <p>尪公（保儀尊王）は、福建の安溪から来た張氏などが持ち込んだ神さま。昔は猫空の茶畑を巡行したので「尪公巡茶園」と呼ばれます。木柵鉄観音のふるさとも安溪で、<b>信仰とお茶が安溪でつながっている</b>のがおもしろいところ。</p>
+      <p class="note">政治大学の修士論文「近代化する尪公」（英語）のテーマの神さま。木柵集應廟の住所・時間は要確認。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E6%9C%A8%E6%9F%B5%E9%9B%86%E6%87%89%E5%BB%9F" target="_blank" rel="noopener">地図</a></div></details>
+  </div>
+
+  <p class="zgrp">お廟と土地公</p>
+  <div class="zk">
+    <details style="--dc:var(--d4)"><summary><svg class="ic"><use href="#f-temple"/></svg><b>艋舺龍山寺</b><small>DAY4 7:30</small></summary><div class="in">
+      <p>1738年創建。仏教の寺に、道教や民間信仰の神さまが100柱以上。参拝6:00〜22:00、無料。</p>
+      <ul class="dots"><li>前殿の銅の龍柱</li><li>釘を使わずに組んだドーム状の天井「藻井」</li><li>屋根の剪黏</li></ul>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E8%89%8B%E8%88%BA%E9%BE%8D%E5%B1%B1%E5%AF%BA" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d4)"><summary><svg class="ic"><use href="#f-temple"/></svg><b>霞海城隍廟</b><small>DAY4 10:30</small></summary><div class="in">
+      <p>1859年完成。約152㎡に600体以上の神像がある「神像の密度が台湾一」の小さな廟。縁結びの月下老人で有名。7:00〜19:00、日本語のボランティアがいることも。</p>
+      <ol><li>入口でお供えセットを買う</li><li>線香に火をつけ、外の天公爐で天にあいさつ（名前・生年月日・住所）</li><li>中に戻って城隍爺</li><li>月下老人に願う（相手がいなければ理想の人を具体的に）</li><li>最後に線香を天公爐へ。帰りに平安茶</li></ol>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E9%9C%9E%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d4)"><summary><svg class="ic"><use href="#f-temple"/></svg><b>烘爐地 南山福德宮</b><small>DAY4 17:00</small></summary><div class="in">
+      <p>1736年、石板3枚の祠から始まった土地公の廟。高さ約31mの土地公像と夜景。境内は24時間開いている（ブログ情報）。</p>
+      <p><b>行き方</b>：MRT南勢角駅 → 観光小巴（約15分おき）→ 駐車場から約200段。最初の小さな祠は本殿の裏に残っています。</p>
+      <p class="note">牛肉はお供えしない。財神殿で「母錢」を受ける作法あり。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E7%83%98%E7%88%90%E5%9C%B0%E5%8D%97%E5%B1%B1%E7%A6%8F%E5%BE%B7%E5%AE%AE" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d4)"><summary><svg class="ic"><use href="#f-map"/></svg><b>お廟の参り方</b><small>どの日も</small></summary><div class="in">
+      <ul class="dots"><li>入るのは右の「龍門」、出るのは左の「虎門」。敷居は踏まない</li><li>まず外の天公爐、次に主神、それから脇の神さま</li><li>名前・生年月日・住所を伝えてから、具体的に願う</li><li>ポエ（擲筊）：赤い木片2つを投げて、表と裏が1つずつなら神さまのOK</li><li>おみくじ：ポエで許可 → 番号を引く → もう一度ポエ → 引き出しから紙</li></ul></div></details>
+  </div>
+
+  <p class="zgrp">日本時代の神社の跡</p>
+  <div class="zk">
+    <details style="--dc:var(--d5)"><summary><svg class="ic"><use href="#f-shrine"/></svg><b>臨濟護國禪寺・台湾神社の跡</b><small>DAY5 8:00</small></summary><div class="in">
+      <ul class="dots"><li><b>臨濟護國禪寺</b>（1912年開創）：鐘楼門は1909年。屋根瓦に兒玉家の家紋</li><li><b>台湾神社の跡</b>（いまの圓山大飯店）：1901年創建、設計は伊東忠太。いまは石の獅子と劍潭勝跡の碑、劍潭公園入口の狛犬が残る</li><li>銅牛2頭は国立台湾博物館の前（DAY4）</li></ul>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E8%87%A8%E6%BF%9F%E8%AD%B7%E5%9C%8B%E7%A6%AA%E5%AF%BA" target="_blank" rel="noopener">地図</a></div></details>
+    <details style="--dc:var(--d5)"><summary><svg class="ic"><use href="#f-shrine"/></svg><b>桃園神社</b><small>見送り（月曜休み）</small></summary><div class="in">
+      <p>1938年創建。海外でいちばん保存状態がよい神社のひとつ。無塗装の檜造りで、鳥居・手水舎・狛犬・拝殿・本殿が残ります。いまは忠烈祠と神社文物館。</p>
+      <p class="note">火〜日 9:00〜18:00、月曜休み、無料（要確認）。拝殿の中は撮影禁止。</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E6%A1%83%E5%9C%92%E5%BF%A0%E7%83%88%E7%A5%A0%E6%9A%A8%E7%A5%9E%E7%A4%BE%E6%96%87%E7%89%A9%E9%A4%A8" target="_blank" rel="noopener">地図</a></div></details>
+  </div>
+
+  <h2>台湾版の御朱印帳</h2>
+  <div class="card">
+    <p style="font-size:.92rem">台湾のお廟には、日本の御朱印のような仕組みはふつうありません。かわりに台湾は<b>記念スタンプ（紀念章）文化</b>がとても盛ん。無地の帳面を1冊持っていって、3つを集めます。</p>
+    <ol style="margin:0;padding-left:1.3em;font-size:.9rem"><li>MRTの駅や観光地の記念スタンプ</li><li>お廟の受付で <span class="zh">有沒有紀念章？</span>（記念スタンプはありますか）と聞いてみる</li><li>お守り（平安符）</li></ol>
+  </div>
+</main>
+
+<!-- ================= お金・準備 ================= -->
+<main class="view" data-view="money" hidden>
+  <header class="hero"><p class="eyebrow">MONEY &amp; PREP</p><h1>お金と準備</h1></header>
+
+  <h2>ひとりあたりの合計</h2>
+  <div class="card">
+    <div class="seg" role="group" aria-label="プラン"><button type="button" data-plan="0" aria-pressed="false">節約</button><button type="button" data-plan="1" aria-pressed="true">ふつう</button><button type="button" data-plan="2" aria-pressed="false">ぜいたく</button></div>
+    <p class="total" id="total">約12.1万円</p>
+    <div class="split" id="split" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--c-cobalt)"></i>出発前に払う（航空券・宿）</span><span><i style="background:var(--c-mustard)"></i>旅行中に使う</span></div>
+    <div class="rows" id="rows"></div>
+    <p class="note">1元＝約4.7円（2026年11月の計算）。航空券は東京発の往復の目安で、時期と運賃で大きく変わります（要確認）。宿は節約＝相部屋のドミトリー、ふつう＝女性専用のカプセル型、ぜいたく＝師大近くのホテル。合計は5日間。</p>
+  </div>
+
+  <h2>予約・準備リスト</h2>
+  <div class="card"><div class="check" id="chk">
+    <p class="grp">いますぐ〜2027年春</p>
+    <label><input type="checkbox" data-k="a0"><span>11月21〜23日：学科に問い合わせメール。春までにZoomで先生と話す</span></label>
+    <label><input type="checkbox" data-k="a1"><span>旅の日付を決めて、有給（木・金・月）を申請</span></label>
+    <label><input type="checkbox" data-k="a2"><span>航空券（行きは木曜の夕方便、帰りは月曜の午後便。変更しやすい運賃）</span></label>
+    <label><input type="checkbox" data-k="a3"><span>師大の近くのドミトリー（女性専用・カプセル型・清潔さのレビューで比較）</span></label>
+    <p class="grp">1〜2か月前</p>
+    <label><input type="checkbox" data-k="b1"><span>臺灣語文學系に、金曜に研究室へ顔を出せるかメールで聞く（夏休み中。院生を紹介してもらえるとうれしい）</span></label>
+    <label><input type="checkbox" data-k="b2"><span>師大図書館の学外者の入館条件を問い合わせ（libread@ntnu.edu.tw）</span></label>
+    <label><input type="checkbox" data-k="b3"><span>青田七六のガイドを予約（平日に電話、食事は前月15日から）</span></label>
+    <label><input type="checkbox" data-k="b4"><span>木柵集應廟の住所と時間、夏休み中の図書館の開館時間を確認</span></label>
+    <p class="grp">出発直前</p>
+    <label><input type="checkbox" data-k="c1"><span>台湾向けeSIM、たびレジ登録</span></label>
+    <label><input type="checkbox" data-k="c2"><span>猫空ゴンドラの点検日と台風情報（中央気象署）を確認</span></label>
+    <label><input type="checkbox" data-k="c3"><span>現金を少し台湾ドルに（夜市や市場は現金のみが多い）</span></label>
+  </div><p class="note">チェックはこの端末にだけ保存されます。</p></div>
+
+  <h2>持ち物</h2>
+  <div class="card"><div class="check" id="chk2">
+    <label><input type="checkbox" data-k="p1"><span>日傘・帽子・日焼け止め</span></label>
+    <label><input type="checkbox" data-k="p2"><span>折りたたみ傘（午後の雷雨）</span></label>
+    <label><input type="checkbox" data-k="p3"><span>薄手の羽織り（冷房対策・お廟の服装）</span></label>
+    <label><input type="checkbox" data-k="p4"><span>速乾の服、歩きやすい靴（階段が多い日あり）</span></label>
+    <label><input type="checkbox" data-k="p5"><span>無地の帳面（台湾版の御朱印帳）</span></label>
+    <label><input type="checkbox" data-k="p6"><span>メモ帳とペン（毎晩の振り返り・値段のメモ）</span></label>
+    <label><input type="checkbox" data-k="p7"><span>パスポート（図書館で必要になるかも）</span></label>
+  </div></div>
+
+  <h2>出典</h2>
+  <ul class="dots src">
+    <li><a href="https://www.businesstoday.com.tw/article/category/183031/post/202606260008/" target="_blank" rel="noopener">今周刊：貓空纜車 2026年の運行・点検日</a></li>
+    <li><a href="https://www.taiwan.net.tw/m1.aspx?sNo=0001016&id=2171" target="_blank" rel="noopener">交通部觀光署：指南宮</a></li>
+    <li><a href="https://blog.udn.com/jkt19813/117578389" target="_blank" rel="noopener">udn部落格：台湾師大校舎の古典風華</a></li>
+    <li><a href="https://travel.taipei/en/pictorial/article/48477" target="_blank" rel="noopener">Travel Taipei：青田街・梁實秋故居</a></li>
+    <li><a href="https://www.lib.ntnu.edu.tw/about/intro_07_01.jsp" target="_blank" rel="noopener">師大図書館：開館時間</a></li>
+    <li><a href="https://www.aa.ntnu.edu.tw/uploads/asset/data/69dcae1f843f75167cb23486/115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E8%A1%8C%E4%BA%8B%E6%9B%86_%E7%B0%A1%E6%98%93%E7%89%88_.pdf" target="_blank" rel="noopener">師大：115学年度の行事暦（夏休みは2027年6月14日から）</a></li>
+    <li><a href="https://www.mirrormedia.mg/story/20250120inv017" target="_blank" rel="noopener">鏡週刊：木柵集應廟</a></li>
+    <li><a href="https://www.moneyweekly.com.tw/_Article?AID=8032" target="_blank" rel="noopener">理財周刊：烘爐地南山福德宮</a></li>
+    <li><a href="https://rurubu.jp/andmore/article/15129" target="_blank" rel="noopener">るるぶ&amp;more：台北の寺廟参拝</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Taipei_Xia-Hai_City_God_Temple" target="_blank" rel="noopener">Taipei Xia-Hai City God Temple</a></li>
+    <li><a href="https://spectralcodex.com/zhongshan-taiwan-grand-shrine/" target="_blank" rel="noopener">Spectral Codex：Taiwan Grand Shrine</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Taoyuan_Martyrs%27_Shrine" target="_blank" rel="noopener">Taoyuan Martyrs' Shrine</a></li>
+    <li><a href="https://www.cna.com.tw/news/ahel/202408010051.aspx" target="_blank" rel="noopener">中央社：夏の気候と台風</a></li>
+  </ul>
+  <footer>2026年11月に調べた情報です。営業時間・運休日・料金は、出発の2〜3週間前に公式サイトで確かめてください。</footer>
+</main>
+</div>
+
+<nav class="bnav" aria-label="ページ"><div class="bnav-in">
+  <a href="#basics" data-nav="basics"><span class="bi"><svg class="ic"><use href="#f-home"/></svg></span>きほん</a>
+  <a href="#days" data-nav="days"><span class="bi"><svg class="ic"><use href="#f-cal"/></svg></span>日程</a>
+  <a href="#spots" data-nav="spots"><span class="bi"><svg class="ic"><use href="#f-temple"/></svg></span>見どころ</a>
+  <a href="#money" data-nav="money"><span class="bi"><svg class="ic"><use href="#f-coin"/></svg></span>お金・準備</a>
+</div></nav>
+
+<script>
+(function(){
+  var views=['basics','days','spots','money'];
+  function route(){
+    var h=(location.hash||'').slice(1), v=h, day=null;
+    if(/^day\d$/.test(h)){ v='days'; day=h; }
+    if(views.indexOf(v)<0) v='basics';
+    document.querySelectorAll('.view').forEach(function(m){ m.hidden=m.dataset.view!==v; });
+    document.querySelectorAll('[data-nav]').forEach(function(a){ if(a.dataset.nav===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if(day){ var el=document.getElementById(day); if(el) setTimeout(function(){ el.scrollIntoView({block:'start'}); },0); } else window.scrollTo(0,0);
+    mark();
+  }
+  function mark(){
+    var cur='day1';
+    document.querySelectorAll('[data-view="days"] section').forEach(function(s){ if(s.getBoundingClientRect().top<120) cur=s.id; });
+    document.querySelectorAll('.chips a').forEach(function(a){ a.classList.toggle('on', a.getAttribute('href')==='#'+cur); });
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('scroll', mark, {passive:true});
+  // money
+  var plans=[
+    [['航空券（往復）',4.5,0],['宿 4泊（ドミトリー）',1.5,0],['食費 5日',0.75,1],['交通・入場・お守り 5日',0.6,1],['お茶・カフェ・おみやげ',1.0,1]],
+    [['航空券（往復）',6,0],['宿 4泊（女性専用カプセル）',3,0],['食費 5日',1.0,1],['交通・入場・お守り 5日',0.6,1],['お茶・カフェ・おみやげ',1.5,1]],
+    [['航空券（往復）',8,0],['宿 4泊（師大近くのホテル）',6.8,0],['食費 5日',1.5,1],['交通・入場・お守り 5日',0.8,1],['お茶・カフェ・おみやげ',2.5,1]]];
+  function setPlan(i){
+    var p=plans[i], pre=0, dur=0;
+    p.forEach(function(r){ if(r[2]) dur+=r[1]; else pre+=r[1]; });
+    var t=pre+dur;
+    document.getElementById('total').textContent='約'+t.toFixed(1)+'万円';
+    document.getElementById('split').innerHTML='<span style="width:'+(pre/t*100)+'%;background:var(--c-cobalt)"></span><span style="width:'+(dur/t*100)+'%;background:var(--c-mustard)"></span>';
+    document.getElementById('rows').innerHTML=p.map(function(r){ return '<div><span>'+r[0]+'</span><b>約'+(+r[1].toFixed(2))+'万円</b></div>'; }).join('');
+    document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.plan===i)); });
+  }
+  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', function(){ setPlan(+b.dataset.plan); }); });
+  setPlan(1);
+  // checklist
+  document.querySelectorAll('.check input').forEach(function(c){
+    try{ c.checked = localStorage.getItem('tw27_'+c.dataset.k)==='1'; }catch(e){}
+    c.addEventListener('change', function(){ try{ localStorage.setItem('tw27_'+c.dataset.k, c.checked?'1':'0'); }catch(e){} });
+  });
+  route();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

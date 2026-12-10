@@ -1,0 +1,268 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>広島 旅のしおり</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+/* Layout: a small pocket guidebook — soft paper, handwritten headings, spot cards with masking-tape labels, little tip notes */
+:root{
+  --paper:#F5F7F2; --card:#FFFFFF; --ink:#4A4440; --sub:#8D847D; --line:#EDE5DD;
+  --pink:#2F7A5B; --pink-soft:#E2EFE7; --mint:#7FB8A4; --mint-soft:#E5F2EC;
+  --sky:#86AED0; --sky-soft:#E6EFF7; --honey:#E2B65C; --honey-soft:#FAF0D9;
+  --hand:'Klee One','Hiragino Maru Gothic ProN',cursive;
+  --body:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans JP',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1B1817; --card:#252120; --ink:#EEE7E2; --sub:#A99F98; --line:#3A3330;
+  --pink:#7CC3A0; --pink-soft:#1E3128; --mint:#8FC7B2; --mint-soft:#1F322B;
+  --sky:#9BC0DE; --sky-soft:#1F2C38; --honey:#E9C474; --honey-soft:#382F1C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1B1817; --card:#252120; --ink:#EEE7E2; --sub:#A99F98; --line:#3A3330;
+  --pink:#7CC3A0; --pink-soft:#1E3128; --mint:#8FC7B2; --mint-soft:#1F322B;
+  --sky:#9BC0DE; --sky-soft:#1F2C38; --honey:#E9C474; --honey-soft:#382F1C; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:540px;margin:0 auto}
+
+/* cover */
+.cover{padding-top:34px;text-align:left}
+.cover .area{display:inline-block;font-family:var(--hand);font-weight:600;font-size:13px;letter-spacing:.2em;color:var(--pink);border:1.5px solid var(--pink);border-radius:99px;padding:2px 14px}
+.cover h1{font-family:var(--hand);font-weight:600;font-size:40px;line-height:1.3;margin:14px 0 10px;text-wrap:balance}
+.cover h1 small{display:block;font-size:17px;color:var(--sub);font-weight:400;margin-bottom:4px}
+.cover p{margin:0;color:var(--sub);font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.fact{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center;border:1px dashed var(--line)}
+.fact b{display:block;font-family:var(--hand);font-size:15px;font-weight:600}
+.fact span{font-size:11.5px;color:var(--sub)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:14px 0 10px;margin-top:16px;display:flex;gap:8px}
+nav a{flex:1;text-align:center;text-decoration:none;color:var(--ink);font-family:var(--hand);font-weight:600;font-size:15px;padding:8px 6px;border-radius:99px;background:var(--card);border:1.5px solid var(--line)}
+nav a.on{background:var(--pink);border-color:var(--pink);color:var(--card)}
+nav a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+/* day */
+section.day{margin-top:18px;scroll-margin-top:72px}
+.dayhead{position:relative;padding:18px 18px 16px;border-radius:20px;background:var(--pink-soft)}
+#sun .dayhead{background:var(--sky-soft)}
+.dayhead .no{font-family:var(--hand);font-weight:600;font-size:13px;color:var(--pink);letter-spacing:.15em}
+#sun .dayhead .no{color:var(--sky)}
+.dayhead h2{font-family:var(--hand);font-weight:600;font-size:24px;margin:2px 0 4px;line-height:1.4;text-wrap:balance}
+.dayhead p{margin:0;font-size:13.5px;color:var(--sub)}
+
+.flow{margin-top:14px;display:grid;gap:14px}
+.move{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);padding-left:14px}
+.move::before{content:"";width:2px;height:22px;background:repeating-linear-gradient(var(--line) 0 4px,transparent 4px 8px);flex:none;margin-right:4px}
+.spot{position:relative;background:var(--card);border-radius:18px;padding:22px 18px 16px;box-shadow:0 2px 0 var(--line)}
+.tape{position:absolute;top:-9px;left:16px;font-family:var(--hand);font-weight:600;font-size:12.5px;padding:2px 12px;transform:rotate(-2deg);background:var(--honey-soft);color:var(--ink);border-radius:3px}
+.spot.art .tape{background:var(--pink-soft)}
+.spot.arch .tape{background:var(--mint-soft)}
+.spot.eat .tape{background:var(--honey-soft)}
+.spot.go .tape{background:var(--sky-soft)}
+.row{display:flex;align-items:baseline;gap:10px}
+.t{font-family:var(--hand);font-weight:600;font-size:15px;color:var(--pink);font-variant-numeric:tabular-nums;flex:none}
+#sun .t{color:var(--sky)}
+.spot h3{font-size:17.5px;font-weight:700;margin:0;line-height:1.45;min-width:0}
+.spot .copy{font-family:var(--hand);font-size:14.5px;margin:6px 0 2px;color:var(--ink)}
+.spot .info{font-size:13px;color:var(--sub);margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:11.5px;border-radius:99px;padding:1px 10px;border:1px solid var(--line);color:var(--sub)}
+.chip.hot{border-color:var(--pink);color:var(--pink)}
+.map{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--mint);text-decoration:none}
+.map:hover{text-decoration:underline}
+.tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--mint-soft);font-size:13px}
+.tip b{font-family:var(--hand);font-weight:600;color:var(--mint);margin-right:6px}
+.small{font-size:13px}
+
+.memo{margin-top:28px;background:var(--card);border-radius:18px;padding:20px 18px;border:1.5px dashed var(--pink)}
+.memo h3{font-family:var(--hand);font-weight:600;font-size:20px;margin:0 0 8px}
+.memo ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.memo li{padding-left:20px;position:relative}
+.memo li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid var(--pink)}
+.foot{margin-top:26px;text-align:center;font-family:var(--hand);color:var(--sub);font-size:13px}
+</style>
+
+<div class="wrap">
+  <div class="cover">
+    <span class="area">HIROSHIMA</span>
+    <h1><small>名建築と名画をめぐる</small>ふたりの街、広島さんぽ</h1>
+    <p>土曜は傘をたたんで街を歩き、雨の日曜は美術館でゆっくり。最後は地元の友だちとお茶をして、熊本へ。</p>
+    <div class="facts">
+      <div class="fact"><b>10/24–25</b><span>1泊2日</span></div>
+      <div class="fact"><b>友だちの家</b><span>に泊まる</span></div>
+      <div class="fact"><b>日曜は雨</b><span>傘を持って</span></div>
+    </div>
+  </div>
+
+  <nav aria-label="日付">
+    <a href="#sat" id="nav-sat" class="on">1日目 10/24</a>
+    <a href="#sun" id="nav-sun">2日目 10/25</a>
+  </nav>
+
+  <!-- DAY 1 -->
+  <section class="day" id="sat">
+    <div class="dayhead">
+      <div class="no">DAY 1 · SAT</div>
+      <h2>パンの香りではじまる、建築と祈りの街歩き</h2>
+      <p>丹下健三と村野藤吾。戦後広島を形づくった建築を、南→西→北→東とぐるりとたどる一日。小雨なので傘をさして。</p>
+    </div>
+    <div class="flow">
+      <div class="spot go"><span class="tape">移動</span>
+        <div class="row"><span class="t">5:08</span><h3>家を出て、羽田へ</h3></div>
+        <p class="info">最寄り駅から京急で羽田へ（5:50着）。7:05発の飛行機が30分遅れて、広島空港 9:55発のリムジンバスへ。</p>
+      </div>
+      <div class="move">リムジンバス 約1時間（予約不要・交通系IC OK）</div>
+      <div class="spot go"><span class="tape">到着</span>
+        <div class="row"><span class="t">10:55</span><h3>広島バスセンター</h3></div>
+        <p class="info">荷物はアストラムライン本通駅のロッカーへ。番号を写真に撮っておく。</p>
+        <div class="tip"><b>ひとこと</b>大きいロッカーが埋まっていたら、となりのそごうへ。</div>
+      </div>
+      <div class="move">本通を抜けて南へ歩いて約10分</div>
+      <div class="spot eat"><span class="tape">ブランチ ♡ 行きたかったお店</span>
+        <div class="row"><span class="t">11:05</span><h3>24/7 coffee&amp;roaster ROASTERY HIROSHIMA</h3></div>
+        <p class="copy">自家焙焠のフルーティーなコーヒーと、ぶあついたまごサンド。光の入る開放的な空間で。</p>
+        <p class="info">飛行機が遅れたので、朝ごはんとお昼をここでまとめてブランチに。袋町駅から歩いて5分。12:00ごろお店を出て。</p>
+        <div class="chips"><span class="chip">8:00〜18:00</span><span class="chip">中町</span><span class="chip hot">不定休</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=24%2F7%20coffee%26roaster%20ROASTERY%20HIROSHIMA" target="_blank" rel="noopener">MAP ↗</a>
+        <div class="tip"><b>ほかにも</b>てらにし珈琲店 本店（宝町、8:00〜、オムレツセット、日曜休み）／広島アンデルセン（本通、10:00〜）</div>
+      </div>
+      <div class="move">袋町へ歩いて3分</div>
+      <div class="spot arch"><span class="tape">建築</span>
+        <div class="row"><span class="t">13:20</span><h3>旧日本銀行広島支店</h3></div>
+        <p class="copy">どっしりした石の柱が並ぶ、1936年の銀行建築。被爆に耐えた建物の中を、無料で見られます。</p>
+        <div class="chips"><span class="chip">屋内</span><span class="chip">被爆建物</span><span class="chip">10:00〜17:00</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%97%A7%E6%97%A5%E6%9C%AC%E9%8A%80%E8%A1%8C%E5%BA%83%E5%B3%B6%E6%94%AF%E5%BA%97" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">西へ歩いて約10分。公園の南側から入る</div>
+      <div class="spot arch"><span class="tape">建築</span>
+        <div class="row"><span class="t">13:50</span><h3>平和記念公園・原爆ドーム</h3></div>
+        <p class="copy">資料館、慰霊碑、原爆ドームが一本の線でつながる。丹下健三が引いた軸線を、南の資料館側から北のドームへ、建築の目で歩いて。</p>
+        <div class="chips"><span class="chip">屋外</span><span class="chip">丹下健三</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%B9%B3%E5%92%8C%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">MAP ↗</a>
+        <div class="tip"><b>あわせて</b>入口の広島国際会議場も丹下健三。ドームのとなりのおりづるタワーは、三分一博志が手がけたリノベーションです（展望台は有料）。</div>
+      </div>
+      <div class="move">原爆ドームから相生橋を渡って西へ歩いて約5分</div>
+      <div class="spot go"><span class="tape">本とうつわ ♡ 行きたいお店</span>
+        <div class="row"><span class="t">14:30</span><h3>READAN DEAT</h3></div>
+        <p class="copy">レトロビルの2階にある、本とうつわの小さなお店。選び抜かれた本と器をゆっくり眺めて。</p>
+        <p class="info">本川町2-6-10 和田ビル203。路面電車「本川町」から歩いて1分。</p>
+        <div class="chips"><span class="chip">11:00〜18:00</span><span class="chip">火曜休み</span><span class="chip">屋内</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=READAN%20DEAT%20%E5%BA%83%E5%B3%B6" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">「本川町」から路面電車で「胡町」へ約10分</div>
+      <div class="spot eat"><span class="tape">ひと休み</span>
+        <div class="row"><span class="t">15:10</span><h3>朝日珈琲サロン 胡町店</h3></div>
+        <p class="copy">昭和レトロな喫茶店で、コーヒーとひと休み。</p>
+        <p class="info">堀川町5-1 大内ビル地下。分煙のお店なので、匂いが気になったら別のお店へ。</p>
+        <div class="chips"><span class="chip">8:00〜19:00</span><span class="chip hot">分煙・入口で確認</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E6%9C%9D%E6%97%A5%E7%8F%88%E7%90%B2%E3%82%B5%E3%83%AD%E3%83%B3%20%E8%83%A1%E7%94%BA%E5%BA%97" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">東へ歩いて約10分</div>
+      <div class="spot arch"><span class="tape">建築</span>
+        <div class="row"><span class="t">16:10</span><h3>世界平和記念聖堂</h3></div>
+        <p class="copy">村野藤吾が手がけた教会。レンガと光のやわらかさを、ゆっくり味わって。</p>
+        <div class="chips"><span class="chip">村野藤吾</span><span class="chip hot">閉まる時間は入口で確認</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E4%B8%96%E7%95%8C%E5%B9%B3%E5%92%8C%E8%A8%98%E5%BF%B5%E8%81%96%E5%A0%82" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">17:00 銀山町から路面電車で「本通」へ約10分 → アストラムライン本通駅のロッカーで荷物を受け取る</div>
+      <div class="move">本通駅からアストラムラインで約20分</div>
+      <div class="spot go"><span class="tape">おやすみ</span>
+        <div class="row"><span class="t">17:40</span><h3>友だちの家へ</h3></div>
+        <p class="copy">夜は友だちの家でごはん。</p>
+        <p class="info">AKOMEYAのお土産を渡して、ゆっくり本の話を。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="day" id="sun">
+    <div class="dayhead">
+      <div class="no">DAY 2 · SUN</div>
+      <h2>雨の日は、カフェに集う画家たちに会いに</h2>
+      <p>ゆっくりモーニングを食べてから、名画の前へ。午後はアーケードで雨やどりして、甘いお茶の時間へ。</p>
+    </div>
+    <div class="flow">
+      <div class="spot go"><span class="tape">移動</span>
+        <div class="row"><span class="t">9:10</span><h3>友だちの家を出る</h3></div>
+        <p class="info">アストラムラインで本通駅まで約20分。荷物は本通駅のロッカーへ。</p>
+      </div>
+      <div class="spot eat"><span class="tape">モーニング</span>
+        <div class="row"><span class="t">9:50</span><h3>広島アンデルセン</h3></div>
+        <p class="copy">被爆建物をいかしたパン屋さんの2階で、ヨーグルトセット。焼きたてパンはおかわり自由。</p>
+        <p class="info">ヨーグルトセット 780円くらい（牧場ヨーグルト・自家製グラノーラ・ドリンク）。モーニングは10:45まで。</p>
+        <div class="chips"><span class="chip">土日祝 7:30〜10:45</span><span class="chip">本通</span><span class="chip">禁煙</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E3%82%A2%E3%83%B3%E3%83%87%E3%83%AB%E3%82%BB%E3%83%B3" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">北へ歩いて約10分</div>
+      <div class="spot art"><span class="tape">いちばんの楽しみ</span>
+        <div class="row"><span class="t">11:00</span><h3>ひろしま美術館</h3></div>
+        <p class="copy">原爆ドームを思わせる丸いドームの建物も見どころ。企画展「“カフェ”に集う芸術家 ―印象派からゴッホ、ロートレック、ピカソまで」。</p>
+        <p class="info">時間は気にせず、気がすむまで（目安2時間）。</p>
+        <div class="chips"><span class="chip hot">9:00開館</span><span class="chip">屋内</span><span class="chip">月曜休館</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%8D%E3%81%97%E3%81%BE%E7%BE%8E%E8%A1%93%E9%A4%A8" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">北へ歩いて約5分（お城のお堀のほう）</div>
+      <div class="spot arch"><span class="tape">お参り ♡ 保存してた場所</span>
+        <div class="row"><span class="t">13:10</span><h3>広島護国神社</h3></div>
+        <p class="copy">美術館のすぐ北。大きな白い鳥居をくぐってお参り。御朱印やお守りもゆっくり。</p>
+        <p class="info">広島城の敷地の中にあります。お城は外から眺めるくらいでOK。</p>
+        <div class="chips"><span class="chip">屋外</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E8%AD%B7%E5%9B%BD%E7%A5%9E%E7%A4%BE" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">西へ歩いて約10分</div>
+      <div class="spot arch"><span class="tape">建築</span>
+        <div class="row"><span class="t">13:45</span><h3>基町高層アパート</h3></div>
+        <p class="copy">大高正人が設計した、くの字に折れながら続く巨大な団地。屋上庭園や空中歩廊を外からながめて。</p>
+        <div class="chips"><span class="chip">屋外</span><span class="chip">大高正人</span><span class="chip hot">住まいなので静かに</span></div>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%9F%BA%E7%94%BA%E9%AB%98%E5%B1%A4%E3%82%A2%E3%83%91%E3%83%BC%E3%83%88" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="move">紙屋町・本通へ歩いて約15分</div>
+      <div class="spot go"><span class="tape">ふらり</span>
+        <div class="row"><span class="t">14:20</span><h3>本通商店街をおさんぽ</h3></div>
+        <p class="copy">アーケードなので雨でも平気。本屋さんや雑貨屋さんをのぞいて、カフェでひと息。</p>
+        <p class="info">モーニングが遅めなので、お昼はおやつ程度で。合流前に本通駅で荷物を受け取って。</p>
+      </div>
+      <div class="spot eat"><span class="tape">おやつ</span>
+        <div class="row"><span class="t">15:00</span><h3>地元の友だちと喫茶店でお茶</h3></div>
+        <p class="copy">紙屋町あたりまで車で迎えに来てもらって、駅から少し離れた喫茶店で甘いものを。</p>
+        <div class="chips"><span class="chip">15〜16時に合流</span><span class="chip">1時間くらい</span></div>
+      </div>
+      <div class="move">友だちの車で広島東照宮へ（約15分）</div>
+      <div class="spot arch"><span class="tape">友だちと ♡ 保存してた場所</span>
+        <div class="row"><span class="t">16:20</span><h3>広島東照宮</h3></div>
+        <p class="copy">お茶のあと、友だちの車で連れて行ってもらう。つづく赤い鳥居がきれい。</p>
+        <p class="info">見終わったら新幹線口まで歩いて約10分（降ろしてもらってもOK）。雨の日は石段が滑りやすいので気をつけて。17:30には駅へ。</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=%E5%BA%83%E5%B3%B6%E6%9D%B1%E7%85%A7%E5%AE%AE" target="_blank" rel="noopener">MAP ↗</a>
+      </div>
+      <div class="spot go"><span class="tape">さよなら広島</span>
+        <div class="row"><span class="t">17:50</span><h3>新幹線で熊本へ</h3></div>
+        <p class="info">19:30ごろ熊本駅に着いたら、家族と夜ごはん。</p>
+        <div class="chips"><span class="chip hot">EXアプリの予約を確認</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="memo">
+    <h3>わすれないでメモ</h3>
+    <ul>
+      <li>折りたたみ傘（日曜はとくに雨）</li>
+      <li>友だちへのお土産（AKOMEYA）</li>
+      <li>日曜17:50ごろの新幹線をEXアプリで予約</li>
+      <li>友だちに、合流の場所と時間を伝える</li>
+      <li>交通系ICの残高（バス・路面電車・アストラムライン）</li>
+    </ul>
+  </div>
+
+  <div class="foot">いってらっしゃい、よい旅を。</div>
+</div>
+
+<script>
+const links={sat:document.getElementById("nav-sat"),sun:document.getElementById("nav-sun")};
+function setOn(id){Object.entries(links).forEach(([k,a])=>a.classList.toggle("on",k===id))}
+try{
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setOn(e.target.id)})},{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("section.day").forEach(s=>io.observe(s));
+}catch(e){}
+</script>
+
+</body></html>

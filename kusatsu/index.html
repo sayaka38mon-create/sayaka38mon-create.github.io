@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>草津湯けむり日帰り</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* 湯畑の木樋と湯の色：和紙の地に、湯のエメラルドと樋の木色。1枚縦スクロール＋下ナビ4つ */
+:root{
+  --bg:#F3F1E4; --surface:#FCFBF3; --ink:#26271F; --muted:#57584B; --line:#DCD9C4;
+  --yu:#146B5C; --yu-soft:#D0E6DD; --wood:#7A5E00; --wood-soft:#F2E6B5; --wood-mid:#D9AE2B;
+  --warn:#9A4A12; --warn-soft:#F6E1CC;
+  --f-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15170F; --surface:#1E211A; --ink:#ECEAD9; --muted:#B5B39C; --line:#34362A;
+  --yu:#62C6AE; --yu-soft:#213F37; --wood:#E9CE70; --wood-soft:#3A3216; --wood-mid:#E3C45A;
+  --warn:#F0A96B; --warn-soft:#3B2716; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15170F; --surface:#1E211A; --ink:#ECEAD9; --muted:#B5B39C; --line:#34362A;
+  --yu:#62C6AE; --yu-soft:#213F37; --wood:#E9CE70; --wood-soft:#3A3216; --wood-mid:#E3C45A;
+  --warn:#F0A96B; --warn-soft:#3B2716; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+a{color:var(--yu);font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* 木樋の帯 */
+.toi{height:14px;background:
+  repeating-linear-gradient(90deg,var(--wood-mid) 0 18px,var(--wood-soft) 18px 20px),
+  var(--wood-mid);position:relative}
+.toi::after{content:"";position:absolute;left:0;right:0;top:5px;height:4px;background:var(--yu);opacity:.85}
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:18px 14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:800;font-size:28px;line-height:1.3;margin:2px 0 6px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:700}
+main .wrap{padding-block:18px 24px;display:flex;flex-direction:column;gap:22px}
+h2{font-family:var(--f-display);font-weight:800;font-size:21px;margin:0;display:flex;align-items:center;gap:8px}
+h2 small{font-family:var(--f-body);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.1em}
+h3{font-size:15px;margin:0 0 6px;font-weight:700}
+section.block{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.lead{margin:0;color:var(--muted);font-size:14px}
+.tnum{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.b-kettei{background:var(--yu-soft);color:var(--yu)}
+.b-mitei{background:var(--warn-soft);color:var(--warn)}
+.b-tag{background:var(--wood-soft);color:var(--wood)}
+/* 動かせない3つ */
+.fixed3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fixed3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}
+.fixed3 .t{font-family:var(--f-display);font-size:22px;font-weight:800;color:var(--wood);line-height:1.2}
+.fixed3 .l{font-size:12.5px;line-height:1.4;display:block;margin-top:4px}
+/* 1日の帯 */
+.day-bar{position:relative;margin-top:6px}
+.day-track{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.seg{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.seg.move{background:var(--wood-soft);color:var(--wood)}
+.seg.move2{background:var(--wood-mid)}
+.seg.stay{background:var(--yu);color:var(--surface)}
+.day-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+/* お金 */
+.total{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.total .num{font-family:var(--f-display);font-size:30px;font-weight:800}
+.money-bar{position:relative;margin:30px 0 8px}
+.mb-track{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.mb-paid{background:var(--wood-mid)}
+.mb-day{background:var(--yu)}
+.mb-food{background:var(--yu-soft);box-shadow:inset 0 0 0 1px var(--yu)}
+.mb-goal{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.mb-goal span{position:absolute;top:-20px;right:-4px;font-size:11.5px;white-space:nowrap;color:var(--ink)}
+.legend{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;flex:none}
+.legend .v{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+table.rows{width:100%;border-collapse:collapse;font-size:14px}
+table.rows td{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}
+table.rows td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+table.rows small{color:var(--muted);display:block;font-size:12.5px;line-height:1.5}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.contact:first-of-type{border-top:0}
+.contact .tel{font-variant-numeric:tabular-nums;user-select:all;font-weight:700}
+/* 日程タイムライン */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:61px;top:8px;bottom:8px;width:4px;background:var(--wood-soft);border-radius:2px}
+.tl li{display:grid;grid-template-columns:48px 1fr;gap:32px;padding:7px 0;position:relative}
+.tl li::before{content:"";position:absolute;box-sizing:border-box;left:55px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--wood-mid)}
+.tl li.key::before{background:var(--yu);border-color:var(--yu)}
+.tl li.lock::before{border-radius:3px;background:var(--wood-mid);border-color:var(--wood-mid)}
+.tl time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;text-align:right;padding-top:2px}
+.tl .what{min-width:0}
+.tl .what b{display:block}
+.tl li.onsen .what b{color:var(--yu)}
+.tl li.move .what b{color:var(--wood)}
+.tl-legend em{font-style:normal;font-weight:700}
+.tl .what span{font-size:13.5px;color:var(--muted);display:block;line-height:1.55}
+.tl .what .badge{margin-top:3px;display:inline-block;color:var(--warn)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.tl-legend i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+/* 図鑑 */
+.zukan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .when{font-size:12px;font-weight:700;color:var(--wood)}
+.tile h3{font-family:var(--f-display);font-size:16px;margin:0;line-height:1.35;text-wrap:balance}
+.tile p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.tile dl{margin:4px 0 0;font-size:12.5px;display:grid;grid-template-columns:auto 1fr;gap:1px 8px}
+.tile dt{color:var(--muted)}
+.tile dd{margin:0;font-variant-numeric:tabular-nums}
+.tile .links{margin-top:auto;padding-top:6px;display:flex;gap:10px;flex-wrap:wrap;font-size:13px}
+.tile.wide{grid-column:1/-1}
+.tile .ico{width:28px;height:28px}
+@media (max-width:360px){.zukan{grid-template-columns:1fr}}
+/* 持ち物 */
+.check{list-style:none;margin:0;padding:0}
+.check li{border-top:1px solid var(--line)}
+.check li:first-child{border-top:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:9px 0;min-height:44px;cursor:pointer}
+.check input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--wood-mid);border-radius:6px;margin:1px 0 0;background:var(--surface);display:grid;place-items:center}
+.check input:checked{background:var(--yu);border-color:var(--yu)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--surface);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:focus-visible{outline:3px solid var(--yu);outline-offset:2px}
+.check .txt small{display:block;color:var(--muted);font-size:12.5px;line-height:1.5}
+.check input:checked + .txt{color:var(--muted);text-decoration:line-through}
+.note{font-size:13px;color:var(--muted);margin:0}
+.leave{background:var(--warn-soft);border-color:transparent}
+.leave h3{color:var(--warn)}
+.src{font-size:12.5px;color:var(--muted);line-height:1.7}
+.src a{font-weight:500}
+/* 下ナビ */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700;min-height:56px}
+nav.tabs .ic{width:40px;height:30px;border-radius:15px;display:grid;place-items:center}
+nav.tabs a[aria-current="page"]{color:var(--ink)}
+nav.tabs a[aria-current="page"] .ic{background:var(--yu-soft)}
+nav.tabs svg{width:22px;height:22px}
+nav.tabs a:focus-visible{outline:3px solid var(--yu);outline-offset:-3px}
+/* 食べ歩きのイラスト：輪郭線つきフラット。色はトークンで昼夜対応 */
+:root{--o-skin:#FFDCD2;--f-bg:#FBEBD3;--f-table:#EBCFA3;--f-plate:#FFFDF8;--f-shadow:#DDBE8E;--f-steam:#FFFFFF;--f-manju:#A9652F;--f-manju-d:#8A4C20;--f-manju-hl:#CB8A50;--f-bowl-in:#0E5146;--f-dashi:#C98A3A;--f-yolk-hl:#FFD978;--f-negi:#5FA14F;--f-soy:#9A5222;--f-soy-d:#7C3D14;--f-soy-hl:#C77B40;--f-nori-hl:#4E5E4F;--f-miso:#8A3F14;--f-miso-hl:#C06A33;--f-char:#5B2A0E;--f-pud-d:#E9B955;--f-pud-hl:#FFEDB5;--f-caramel:#8F4317;--f-caramel-hl:#C56E35;--f-bean-hl:#B47FA2;--o-denim:#7F9CC0;--o-quilt:#0E5A4C;--o-rock:#B8B2A2;--o-hair:#3A2E2A;--o-skirt:#E7B6B1;--o-skirt-d:#D99C96;--f-bun:#E8B872;--f-grill:#B8732C;--f-yolk:#F2A516;--f-white:#FFFBF0;--f-pud:#F7D27A;--f-bean:#6E2F5A;--f-nori:#2E3A30;--f-stick:#D9B98A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--o-skin:#F2CFC2;--f-bun:#D3A462;--f-grill:#C98540;--f-yolk:#F2A516;--f-white:#EDE7D8;--f-pud:#E3C26A;--f-bean:#A06A8E;--f-nori:#0F1410;--f-stick:#BFA27A;--o-skirt:#A8706B;--o-skirt-d:#935F5A;--o-rock:#6E6A60;--f-bg:#2E2519;--f-table:#4A3A24;--f-plate:#EDE7D8;--f-shadow:#3A2E1E;--f-steam:#EDE7D8;--f-manju:#A9652F;--f-manju-d:#8A4C20;--f-manju-hl:#CB8A50;--f-bowl-in:#0B3F36;--f-dashi:#C98A3A;--f-yolk-hl:#FFD978;--f-negi:#6FB55E;--f-soy:#9A5222;--f-soy-d:#7C3D14;--f-soy-hl:#C77B40;--f-nori-hl:#4E5E4F;--f-miso:#8A3F14;--f-miso-hl:#C06A33;--f-char:#3E1C08;--f-pud-d:#D9A845;--f-pud-hl:#FFEDB5;--f-caramel:#8F4317;--f-caramel-hl:#C56E35;--f-bean-hl:#B47FA2;--o-denim:#4E6A8C;--o-quilt:#4BA893;--o-hair:#2B221F}}
+:root[data-theme="dark"]{--o-skin:#F2CFC2;--o-skirt:#A8706B;--o-skirt-d:#935F5A;--o-rock:#6E6A60;--f-bg:#2E2519;--f-table:#4A3A24;--f-plate:#EDE7D8;--f-shadow:#3A2E1E;--f-steam:#EDE7D8;--f-manju:#A9652F;--f-manju-d:#8A4C20;--f-manju-hl:#CB8A50;--f-bowl-in:#0B3F36;--f-dashi:#C98A3A;--f-yolk-hl:#FFD978;--f-negi:#6FB55E;--f-soy:#9A5222;--f-soy-d:#7C3D14;--f-soy-hl:#C77B40;--f-nori-hl:#4E5E4F;--f-miso:#8A3F14;--f-miso-hl:#C06A33;--f-char:#3E1C08;--f-pud-d:#D9A845;--f-pud-hl:#FFEDB5;--f-caramel:#8F4317;--f-caramel-hl:#C56E35;--f-bean-hl:#B47FA2;--o-denim:#4E6A8C;--o-quilt:#4BA893;--o-hair:#2B221F;--f-bun:#D3A462;--f-grill:#C98540;--f-yolk:#F2A516;--f-white:#EDE7D8;--f-pud:#E3C26A;--f-bean:#A06A8E;--f-nori:#0F1410;--f-stick:#BFA27A}
+.illo{display:block;margin:-12px -12px 4px;border-radius:11px 11px 0 0;background:var(--yu-soft);overflow:hidden}
+.illo svg{display:block;width:100%;height:auto}
+.illo .gr{fill:var(--wood-soft)}
+.illo .o{stroke:none}
+.illo .steam{fill:none;stroke:var(--yu);stroke-width:3;stroke-linecap:round}
+/* v5: 目盛り・天気・服装・連絡先コピー・日程の区切り */
+.day-ticks{position:relative;height:20px;margin-top:4px;display:block}
+.day-ticks span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.day-ticks span:first-child{transform:none;left:0}
+.day-ticks span:last-child{transform:none;right:0;left:auto}
+.day-ticks i{position:absolute;top:-6px;width:2px;height:6px;background:var(--line);transform:translateX(-1px)}
+.mark{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--wood-mid);vertical-align:1px}
+.fixed3 .t{display:flex;align-items:center;justify-content:center;gap:6px}
+.wx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.wx div{background:var(--bg);border-radius:10px;padding:8px 4px}
+.wx b{display:block;font-family:var(--f-display);font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.wx span{font-size:12.5px;color:var(--muted)}
+.outfit{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center}
+.outfit svg{width:100%;height:auto;display:block}
+.outfit ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.outfit li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14px;line-height:1.5}
+.outfit li small{display:block;color:var(--muted);font-size:12.5px}
+.no{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.outfit .o{stroke:none}
+.tip{background:var(--yu-soft);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.6}
+.tip b{color:var(--yu)}
+.copy{flex:none;min-height:40px;min-width:64px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px var(--f-body);cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--yu);outline-offset:2px}
+.contact .r{display:flex;align-items:center;gap:8px;flex:none}
+.contact .tel{white-space:nowrap}
+.phase{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:14px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.phase:first-child{margin-top:0}
+.ph{font-size:12.5px;padding:1px 10px;border-radius:999px}
+.ph.move{background:var(--wood-soft);color:var(--wood)}
+.ph.stay{background:var(--yu);color:var(--surface)}
+/* 1日の流れのピン（動かせない時刻） */
+.pins{position:relative;padding-top:92px}
+.pin{position:absolute;top:0;height:92px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.pin b{display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px;color:var(--wood);font-variant-numeric:tabular-nums}
+.pin small{font-size:12px;color:var(--muted);white-space:nowrap}
+.pin .stem{width:2px;background:var(--wood-mid);margin-top:3px}
+.pin .stem{flex:1}
+.pin.lo{padding-top:40px}
+.pin.first{transform:none;align-items:flex-start}.pin.first .stem{margin-left:0}
+.walkmap .wm svg{display:block;width:100%;height:auto}
+.wm-key{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.wm-key li{display:flex;align-items:center;gap:6px}
+.wm-key i{display:inline-block;flex:none}
+.k-line{width:22px;height:6px;border-radius:3px;background:var(--yu)}
+.k-zone{width:22px;height:12px;border-radius:6px;background:var(--wood-soft);box-shadow:inset 0 0 0 1px var(--wood-mid)}
+.k-dash{width:22px;height:6px;background:repeating-linear-gradient(90deg,var(--yu) 0 5px,transparent 5px 8px)}
+@media (prefers-reduced-motion:no-preference){[data-view]{animation:fade .25s ease}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+</style>
+
+<header class="top">
+  <div class="toi" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow">ふたりの日帰り旅</div>
+    <h1>草津、湯けむり日帰り</h1>
+    <div class="meta"><span><b class="tnum">2026年10月31日（土）</b></span></div>
+  </div>
+</header>
+
+<main>
+<!-- ============ きほん ============ -->
+<div class="wrap" data-view="kihon">
+  <section class="block">
+    <h2>きほん <small>BASIC</small></h2>
+    <div class="card">
+      <h3>集合</h3>
+      <p style="margin:0"><b class="tnum">8:30</b> 上野駅で合流（発車の30分前）。駅弁を買ってから乗車。<br>
+      特急は <b>14番線</b> から9:00発。<span class="badge b-mitei">未定：駅のどこで会うか</span></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3 style="margin:0">天気と服装</h3>
+    <div class="card">
+      <div class="wx">
+        <div><b>12℃</b><span>最高気温</span></div>
+        <div><b>5℃</b><span>最低気温</span></div>
+        <div><b>〜25%</b><span>日中の降水確率</span></div>
+      </div>
+      <p style="margin:10px 0 0;font-size:14px">10月31日（土）の草津町は、明け方に雨のあと日中は晴れ、夜は曇り。昼は12℃くらいで、バスに乗る夕方には7℃前後まで下がります。（10/30夜の予報）</p>
+    </div>
+    <div class="card">
+      <h3>おすすめの服装</h3>
+      <div class="outfit">
+        <svg viewBox="0 0 150 230" role="img" aria-label="おすすめの服装の全身図"><rect x="0" y="0" width="150" height="230" rx="12" fill="var(--yu-soft)"/><path d="M0 212 H150 V218 Q150 230 138 230 H12 Q0 230 0 218 Z" fill="var(--wood-soft)"/><path d="M52 40 Q52 20 70 20 Q88 20 88 40 L92 86 Q86 90 82 82 L80 46 H60 L58 82 Q54 90 48 86 Z" fill="var(--o-hair)"/><rect x="66" y="54" width="8" height="10" fill="var(--o-skin)"/><path d="M56 62 H84 L86 124 H54 Z" fill="var(--surface)"/><path d="M54 122 H86 L91 202 H72 L70 146 L68 202 H49 Z" fill="var(--o-denim)"/><rect x="46" y="200" width="23" height="9" rx="4.5" fill="var(--surface)"/><rect x="71" y="200" width="23" height="9" rx="4.5" fill="var(--surface)"/><path d="M44 72 L35 114 L45 116 L53 84 Z" fill="var(--yu)"/><path d="M96 72 L105 114 L95 116 L87 84 Z" fill="var(--yu)"/><path d="M56 62 Q46 62 44 72 L44 118 H62 L62 66 Z" fill="var(--yu)"/><path d="M84 62 Q94 62 96 72 L96 118 H78 L78 66 Z" fill="var(--yu)"/><rect x="44" y="84" width="18" height="2.5" fill="var(--o-quilt)"/><rect x="44" y="101" width="18" height="2.5" fill="var(--o-quilt)"/><rect x="78" y="84" width="18" height="2.5" fill="var(--o-quilt)"/><rect x="78" y="101" width="18" height="2.5" fill="var(--o-quilt)"/><path d="M97 120 L105 120 L104 150 L101 158 L98 150 Z" fill="var(--f-bean)"/><circle cx="40" cy="118" r="4" fill="var(--o-skin)"/><circle cx="100" cy="118" r="4" fill="var(--o-skin)"/><path d="M55 58 Q70 72 85 58 L87 67 Q70 81 53 67 Z" fill="var(--wood-mid)"/><path d="M74 70 L75 92 L83 92 L81 68 Z" fill="var(--wood-mid)"/><circle cx="70" cy="42" r="15" fill="var(--o-skin)"/><path d="M55 40 Q56 24 70 24 Q84 24 85 40 Q79 31 70 32 Q61 31 55 40 Z" fill="var(--o-hair)"/><circle cx="64" cy="44" r="1.7" fill="var(--o-hair)"/><circle cx="76" cy="44" r="1.7" fill="var(--o-hair)"/><line x1="14" y1="64" x2="55" y2="64" stroke="var(--ink)" stroke-width="1.2"/><circle cx="55" cy="64" r="2" fill="var(--ink)"/><circle cx="14" cy="64" r="10" fill="var(--ink)"/><text x="14" y="68.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">3</text><line x1="14" y1="96" x2="68" y2="96" stroke="var(--ink)" stroke-width="1.2"/><circle cx="68" cy="96" r="2" fill="var(--ink)"/><circle cx="14" cy="96" r="10" fill="var(--ink)"/><text x="14" y="100.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">2</text><line x1="136" y1="96" x2="94" y2="96" stroke="var(--ink)" stroke-width="1.2"/><circle cx="94" cy="96" r="2" fill="var(--ink)"/><circle cx="136" cy="96" r="10" fill="var(--ink)"/><text x="136" y="100.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">1</text><line x1="136" y1="146" x2="105" y2="140" stroke="var(--ink)" stroke-width="1.2"/><circle cx="105" cy="140" r="2" fill="var(--ink)"/><circle cx="136" cy="146" r="10" fill="var(--ink)"/><text x="136" y="150.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">5</text><line x1="14" y1="204" x2="47" y2="204" stroke="var(--ink)" stroke-width="1.2"/><circle cx="47" cy="204" r="2" fill="var(--ink)"/><circle cx="14" cy="204" r="10" fill="var(--ink)"/><text x="14" y="208.3" text-anchor="middle" font-size="12" font-weight="700" fill="var(--surface)">4</text></svg>
+        <ol>
+          <li><span class="no">1</span><span>ショート丈のアウター<small>ボアや中綿のジャケット。前開きでさっと脱ぎ着できる</small></span></li>
+          <li><span class="no">2</span><span>薄手のニット<small>アウターの下はこれ1枚で十分。汗をかいても冷えにくい</small></span></li>
+          <li><span class="no">3</span><span>大判マフラー<small>首元をあたためると湯冷めしにくい。電車ではひざ掛けにも</small></span></li>
+          <li><span class="no">4</span><span>スニーカー<small>坂道や石畳が多いので、歩き慣れたものを</small></span></li>
+          <li><span class="no">5</span><span>折りたたみ傘（あれば）<small>雨は明け方だけの予報。なくても大丈夫</small></span></li>
+                  </ol>
+      </div>
+      <p class="tip" style="margin-top:10px"><b>寒暖差のコツ</b>　お風呂上がりは汗が引くまで羽織の前を開けて、引いたら閉めてマフラーを巻く。</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3 style="margin:0">1日の流れ</h3>
+    <div class="card">
+      <div class="day-bar pins">
+        <div class="pin first hi" style="left:0"><b><i class="mark" aria-hidden="true"></i>9:00</b><small>特急</small><span class="stem"></span></div>
+        <div class="pin lo" style="left:22.21%"><b><i class="mark" aria-hidden="true"></i>11:31</b><small>路線バス</small><span class="stem"></span></div>
+        <div class="pin hi" style="left:52.94%"><b><i class="mark" aria-hidden="true"></i>15:00</b><small>湯もみ券</small><span class="stem"></span></div>
+        <div class="pin lo" style="left:66.18%"><b><i class="mark" aria-hidden="true"></i>16:30</b><small>高速バス</small><span class="stem"></span></div>
+        <div class="day-track" role="img" aria-label="9時から11時24分は特急、11時31分から12時ごろは路線バス、12時から16時半は草津、16時半から20時20分は高速バス。動かせない時刻は9時の特急、11時31分の路線バス、15時の湯もみ券、16時半の高速バス">
+          <div class="seg move" style="flex:144">特急</div><div class="seg move2" style="flex:36" title="路線バス"></div>
+          <div class="seg stay" style="flex:270">草津で4時間半</div>
+          <div class="seg move" style="flex:230">高速バス</div>
+        </div>
+        <div class="day-ticks tnum"><i style="left:26.47%"></i><i style="left:66.18%"></i><span style="left:26.47%;transform:translateX(-50%)">12:00</span><span>20:20</span></div>
+      </div>
+      <p class="note" style="margin-top:8px">行きの電車は読書とおしゃべりでのんびり。帰りのバスは軽く食べて寝る時間。</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3 style="margin:0">お金（1人あたり）</h3>
+    <div class="card">
+      <div class="total"><span class="num tnum" id="sum">14,060円</span><span class="note">食べものは目安で計算</span></div>
+      <div class="money-bar" aria-hidden="true">
+        <div class="mb-track">
+          <div class="mb-paid" style="width:55.87%"></div>
+          <div class="mb-day" style="width:21.2%"></div>
+          <div class="mb-food" style="width:16.67%"></div>
+        </div>
+        <div class="mb-goal" style="left:calc(100% - 2px)"><span>予算 15,000円</span></div>
+      </div>
+      <div class="legend">
+        <div><i style="background:var(--wood-mid)"></i>予約済み（特急・高速バス）<span class="v">8,380円</span></div>
+        <div><i style="background:var(--yu)"></i>当日払う（路線バス・入浴・ショー）<span class="v">3,180円</span></div>
+        <div><i style="background:var(--yu-soft);box-shadow:inset 0 0 0 1px var(--yu)"></i>駅弁・食べ歩き・帰りの軽食（目安）<span class="v">2,500円</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>内訳</h3>
+      <table class="rows">
+        <tr><td>特急「草津・四万31号」<small>上野→長野原草津口。指定席・通常期の料金（繁忙期は+200円）</small></td><td>5,480円</td></tr>
+        <tr><td>帰りの高速バス<small>草津→東京駅。北群馬自動車FB12便、2人分5,800円で予約済み</small></td><td>2,900円</td></tr>
+        <tr><td>路線バス<small>長野原草津口→草津温泉バスターミナル。Suicaで乗れる</small></td><td>780円</td></tr>
+        <tr><td>西の河原露天風呂</td><td>800円</td></tr>
+        <tr><td>御座之湯<small>サイトによって700〜900円と差あり。いちばん新しい掲載が900円</small></td><td>900円</td></tr>
+        <tr><td>湯もみショー（熱乃湯）</td><td>700円</td></tr>
+        <tr><td>駅弁・食べ歩き・帰りの軽食<small>お好みで。目安として</small></td><td>2,500円</td></tr>
+      </table>
+      <p class="note" style="margin-top:8px">小さいお店もあるので、現金を少し持っていくと安心。</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h3 style="margin:0">困ったときの連絡先</h3>
+    <div class="card">
+      <div class="contact"><span>草津温泉観光協会</span><span class="r"><span class="tel">0279-88-0800</span><button type="button" class="copy" data-copy="0279-88-0800">コピー</button></span></div>
+      <div class="contact"><span>JRバス関東 長野原支店<br><small class="note">路線バスの遅れなど</small></span><span class="r"><span class="tel">0279-82-2028</span><button type="button" class="copy" data-copy="0279-82-2028">コピー</button></span></div>
+      <div class="contact"><span>御座之湯</span><span class="r"><span class="tel">0279-88-9000</span><button type="button" class="copy" data-copy="0279-88-9000">コピー</button></span></div>
+    </div>
+  </section>
+
+  <p class="src">料金・時刻は2026年10月29日時点で調べたもの。出典：
+    <a href="https://jr-group.jp/kusatsu-ryokin/" target="_blank" rel="noopener">特急料金</a>・
+    <a href="https://timetables.jreast.co.jp/2609/train/095/098781.html" target="_blank" rel="noopener">特急31号の時刻</a>・
+    <a href="https://www.jrbuskanto.co.jp/wp-content/uploads/jrbuskanto.kusatsu.pdf" target="_blank" rel="noopener">JRバス関東の運賃表</a>・
+    <a href="https://www.jrbuskanto.co.jp/bus_etc/naganohara_316.pdf" target="_blank" rel="noopener">特急と路線バスの接続表（2024年3月改正）</a>・
+    <a href="https://sp.jorudan.co.jp/onsen/details/275/" target="_blank" rel="noopener">御座之湯の料金</a>・
+    <a href="https://tenki.jp/forecast/3/13/4220/10426/10days.html" target="_blank" rel="noopener">草津町の天気（10月29日14時発表）</a></p>
+</div>
+
+<!-- ============ 日程 ============ -->
+<div class="wrap" data-view="nittei" hidden>
+  <section class="block">
+    <h2>日程 <small>10.31 SAT</small></h2>
+    <div class="tl-legend"><span><i style="background:var(--wood-mid);border-radius:2px"></i>時間が決まっている</span><span><i style="background:var(--yu);border-radius:50%"></i>メインの楽しみ</span><span><em style="color:var(--yu)">緑の文字</em>＝温泉</span><span><em style="color:var(--wood)">黄土の文字</em>＝移動</span></div>
+    <div class="card">
+      <h3 class="phase"><span class="ph move">行き</span>8:30〜12:00</h3>
+      <ol class="tl">
+        <li class="lock"><time>8:30</time><div class="what"><b>上野駅で合流・駅弁を買う</b><span>車内販売はない前提で</span></div></li>
+        <li class="lock move"><time>9:00</time><div class="what"><b>特急「草津・四万31号」で出発</b><span>14番線。読書とおしゃべりでのんびり。駅弁は高崎を過ぎた10:30ごろが食べごろ</span></div></li>
+        <li class="move"><time>11:24</time><div class="what"><b>長野原草津口に着く</b><span>駅に長居せず、そのままバス乗り場へ</span></div></li>
+        <li class="lock move"><time>11:31</time><div class="what"><b>路線バスで草津温泉へ</b><span>草津温泉行き。11:53〜11:59ごろバスターミナル着。乗り遅れたら次は11:51発（12:13着）。Suicaで乗れる</span></div></li>
+      </ol>
+      <h3 class="phase"><span class="ph stay">草津</span>12:00〜16:30</h3>
+      <ol class="tl">
+        <li class="move"><time>12:00</time><div class="what"><b>草津温泉バスターミナル着 → コインロッカーに預ける</b><span>本や酔い止めなど、移動でしか使わないものを入れる。ロッカーは1階の正面左側、埋まっていたら2階のバス乗り場。小銭を用意（両替機なし）　<a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB" target="_blank" rel="noopener">地図</a></span></div></li>
+        <li><time>12:15</time><div class="what"><b>湯畑 → 西の河原通りを食べ歩き</b><span>足元の遊歩道は岡本太郎のデザイン。温泉の前に何かひとつ食べておく</span></div></li>
+        <li class="key onsen"><time>12:45</time><div class="what"><b>温泉01　西の河原露天風呂</b><span>今日のメイン。髪は洗わないので、着替え込みで45分くらい</span></div></li>
+        <li><time>13:30</time><div class="what"><b>公園を散歩しながら湯畑へ</b><span>食べ歩き第2弾</span></div></li>
+        <li class="key onsen"><time>13:50</time><div class="what"><b>温泉02　御座之湯</b><span>40分くらい。湯上がりは2階の休憩所で湯畑を眺める</span></div></li>
+        <li class="key"><time>14:30</time><div class="what"><b>カフェでひと休み</b><span>湯上がりの水分補給も兼ねて。候補から1つ：足湯カフェ（足湯に浸かりながら）か、茶房ぐーてらいぜ（湯小屋を改装した建物）。くわしくは見どころへ</span><span class="badge b-mitei">未定：どちらのカフェか</span></div></li>
+        <li class="lock"><time>15:00</time><div class="what"><b>熱乃湯で湯もみショーのチケットを買う</b><span>公演30分前から窓口だけで販売。御座之湯のすぐ隣</span></div></li>
+        <li><time>15:05</time><div class="what"><b>湯畑まわりをぶらぶら</b><span>ショーまでの約25分。帰りのバスの軽食はここで買っておく。行けたら白根神社（湯畑の上の高台、徒歩5分・上り坂）にお参り。時間が余れば裏草津の「顔湯」も。15:25には熱乃湯に戻る</span></div></li>
+        <li class="key"><time>15:30</time><div class="what"><b>湯もみショー</b><span>約20分</span></div></li>
+        <li><time>15:50</time><div class="what"><b>湯畑をながめながらバスターミナルへ</b><span>酔い止めはこのあたりで飲む（乗る30分前が目安。箱の説明を確認）</span></div></li>
+        <li class="move"><time>16:15</time><div class="what"><b>草津温泉バスターミナルへ → ロッカーから出す</b><span>乗る前にトイレも。ここからの20分ほどは乗り遅れないための余裕</span></div></li>
+      </ol>
+      <h3 class="phase"><span class="ph move">帰り</span>16:30〜20:20</h3>
+      <ol class="tl">
+        <li class="lock move"><time>16:30</time><div class="what"><b>帰りの高速バスで東京へ</b><span>北群馬自動車（FB12便）。座席指定なし・トイレなし（途中のSAで休憩）</span></div></li>
+        <li class="move"><time>20:20</time><div class="what"><b>バスターミナル東京八重洲 着</b><span>地下A（東京駅八重洲トフロムヤエスタワーB1F）。おつかれさま</span></div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>裏草津の「顔湯」とは</h3>
+      <p style="margin:0;font-size:14px">源泉の湯気に顔を近づける、天然のスチーム。無料で、足湯と目洗い地蔵もすぐそばにある。15:05のぶらぶら時間にどうぞ。</p>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 見どころ ============ -->
+<div class="wrap" data-view="midokoro" hidden>
+  <section class="block">
+    <h2>見どころ <small>SPOTS</small></h2>
+    <p class="lead">ぜんぶ湯畑から歩ける範囲。西の河原だけ少し坂を歩きます。</p>
+    <div class="card walkmap">
+      <h3>歩いて回る地図</h3>
+      <div class="wm"><svg viewBox="0 0 360 240" role="img" aria-label="歩くルートの図。バスターミナルから湯畑まで徒歩5分、湯畑から西の河原露天風呂まで徒歩15分で、そのあいだの西の河原通りが食べ歩きゾーン。湯畑から裏草津へは寄り道で徒歩5分">
+<rect x="0" y="0" width="360" height="240" rx="12" fill="var(--yu-soft)"/>
+<rect x="56" y="110" width="160" height="44" rx="22" fill="var(--wood-soft)"/>
+<circle cx="230" cy="130" r="32" fill="var(--wood-soft)"/>
+<rect x="66" y="82" width="134" height="22" rx="11" fill="var(--wood-mid)"/>
+<text x="133" y="97.5" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">食べ歩き｜西の河原通り</text>
+<circle cx="78" cy="145" r="4.5" fill="var(--f-grill)"/><circle cx="100" cy="145" r="4.5" fill="var(--f-yolk)"/><circle cx="122" cy="145" r="4.5" fill="var(--f-grill)"/><circle cx="144" cy="145" r="4.5" fill="var(--f-grill)"/><circle cx="166" cy="145" r="4.5" fill="var(--f-grill)"/><circle cx="188" cy="145" r="4.5" fill="var(--f-yolk)"/>
+<rect x="40" y="125" width="280" height="10" rx="5" fill="var(--yu)"/>
+<rect x="227" y="64" width="6" height="7" rx="3" fill="var(--yu)"/><rect x="227" y="76" width="6" height="7" rx="3" fill="var(--yu)"/><rect x="227" y="88" width="6" height="7" rx="3" fill="var(--yu)"/><rect x="227" y="100" width="6" height="7" rx="3" fill="var(--yu)"/><rect x="227" y="112" width="6" height="7" rx="3" fill="var(--yu)"/>
+<rect x="114" y="121" width="58" height="18" rx="9" fill="var(--surface)"/><text x="143" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--yu)">徒歩15分</text>
+<rect x="252" y="121" width="48" height="18" rx="9" fill="var(--surface)"/><text x="276" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--yu)">徒歩5分</text>
+<rect x="240" y="76" width="48" height="18" rx="9" fill="var(--surface)"/><text x="264" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--yu)">徒歩5分</text>
+<circle cx="40" cy="130" r="11" fill="var(--yu)"/><circle cx="40" cy="130" r="5" fill="var(--surface)"/>
+<circle cx="230" cy="130" r="15" fill="var(--yu)"/><circle cx="230" cy="130" r="7" fill="var(--surface)"/>
+<circle cx="320" cy="130" r="11" fill="var(--yu)"/><circle cx="320" cy="130" r="5" fill="var(--surface)"/>
+<circle cx="230" cy="52" r="9" fill="var(--yu)"/><circle cx="230" cy="52" r="4" fill="var(--surface)"/>
+<text x="230" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">裏草津（寄り道）</text>
+<text x="246" y="56" font-size="11.5" fill="var(--muted)">顔湯・足湯</text>
+<text x="40" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">西の河原</text>
+<text x="40" y="197" text-anchor="middle" font-size="11.5" fill="var(--muted)">温泉01</text>
+<text x="230" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">湯畑</text>
+<text x="230" y="200" text-anchor="middle" font-size="11.5" fill="var(--muted)">温泉02・カフェ</text>
+<text x="230" y="216" text-anchor="middle" font-size="11.5" fill="var(--muted)">湯もみショー</text>
+<text x="320" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">バス</text>
+<text x="320" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">ターミナル</text>
+<text x="320" y="213" text-anchor="middle" font-size="11.5" fill="var(--muted)">ロッカー</text>
+</svg></div>
+      <p style="margin:8px 0 0;font-size:14px">歩くのは合計<b>40分</b>くらい。食べ歩きは黄色いエリアで。</p>
+      <p class="note" style="margin-top:2px">方角はイメージです。実際の道は <a href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&destination=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%9F%E3%83%8A%E3%83%AB&waypoints=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89%20%E6%B9%AF%E7%95%91%7C%E8%A5%BF%E3%81%AE%E6%B2%B3%E5%8E%9F%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82%7C%E5%BE%A1%E5%BA%A7%E4%B9%8B%E6%B9%AF%20%E8%8D%89%E6%B4%A5" target="_blank" rel="noopener">Googleマップ</a> で。</p>
+    </div>
+    <div class="zukan">
+      <article class="tile wide">
+        <span class="illo"><svg viewBox="0 0 320 96" role="img" aria-label="湯畑のイラスト"><rect class="gr" x="0" y="80" width="320" height="16"/><rect x="36" y="30" width="216" height="44" rx="4" fill="var(--yu)"/><rect x="36" y="32" width="216" height="5" rx="2" fill="var(--f-stick)"/><rect x="36" y="41" width="216" height="5" rx="2" fill="var(--f-stick)"/><rect x="36" y="50" width="216" height="5" rx="2" fill="var(--f-stick)"/><rect x="36" y="59" width="216" height="5" rx="2" fill="var(--f-stick)"/><rect x="36" y="68" width="216" height="5" rx="2" fill="var(--f-stick)"/><rect x="252" y="30" width="30" height="50" rx="3" fill="var(--yu)"/><rect x="256" y="40" width="5" height="34" rx="2.5" fill="var(--yu-soft)"/><rect x="268" y="46" width="5" height="28" rx="2.5" fill="var(--yu-soft)"/><rect x="44" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="84" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="124" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="164" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="204" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="244" y="72" width="8" height="10" rx="3" fill="var(--muted)"/><rect x="70" y="12" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="80" y="6" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="150" y="10" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="160" y="4" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="220" y="12" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="264" y="14" width="5" height="13" rx="2.5" fill="var(--surface)"/></svg></span><span class="when">12:15・何度でも通る</span>
+        <h3>湯畑</h3>
+        <p>温泉街の真ん中の源泉。木の樋を湯が流れる。周りの遊歩道と柵は岡本太郎のデザインで、瓦の模様や独特な字体の「草」が足元に。</p>
+        <dl><dt>料金</dt><dd>無料</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E8%8D%89%E6%B4%A5%E6%B8%A9%E6%B3%89+%E6%B9%AF%E7%95%91" target="_blank" rel="noopener">地図</a><a href="https://tabi-mag.jp/gu0059/" target="_blank" rel="noopener">湯畑と岡本太郎</a></div>
+      </article>
+      <article class="tile">
+        <span class="illo"><svg viewBox="0 0 160 96" role="img" aria-label="西の河原露天風呂のイラスト"><rect class="gr" x="0" y="78" width="160" height="18"/><rect x="26" y="46" width="6" height="22" fill="var(--f-grill)"/><circle cx="29" cy="40" r="15" fill="var(--yu)"/><rect x="128" y="42" width="6" height="26" fill="var(--f-grill)"/><circle cx="131" cy="34" r="17" fill="var(--yu)"/><ellipse cx="80" cy="76" rx="58" ry="12" fill="var(--yu)"/><ellipse cx="28" cy="74" rx="12" ry="7" fill="var(--o-rock)"/><ellipse cx="132" cy="76" rx="14" ry="8" fill="var(--o-rock)"/><ellipse cx="96" cy="84" rx="10" ry="5" fill="var(--o-rock)"/><ellipse cx="66" cy="74" rx="18" ry="3" fill="var(--yu-soft)"/><rect x="56" y="46" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="72" y="40" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="92" y="46" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="106" y="42" width="5" height="13" rx="2.5" fill="var(--surface)"/></svg></span><span class="when">12:45〜13:30</span>
+        <h3>西の河原露天風呂</h3>
+        <p>約500㎡の大露天風呂。今日のメイン。</p>
+        <dl><dt>料金</dt><dd>800円</dd><dt>時間</dt><dd>7:00〜19:30受付</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E3%81%AE%E6%B2%B3%E5%8E%9F%E9%9C%B2%E5%A4%A9%E9%A2%A8%E5%91%82" target="_blank" rel="noopener">地図</a></div>
+      </article>
+      <article class="tile">
+        <span class="illo"><svg viewBox="0 0 160 96" role="img" aria-label="御座之湯のイラスト"><rect class="gr" x="0" y="78" width="160" height="18"/><rect x="40" y="46" width="80" height="34" fill="var(--f-stick)"/><path d="M24 50 L80 30 L136 50 Z" fill="var(--o-hair)"/><path d="M58 30 L80 14 L102 30 Z" fill="var(--o-hair)"/><rect x="62" y="28" width="36" height="6" fill="var(--f-stick)"/><rect x="68" y="58" width="24" height="22" fill="var(--o-hair)"/><rect x="66" y="54" width="8" height="14" fill="var(--yu)"/><rect x="76" y="54" width="8" height="14" fill="var(--yu)"/><rect x="86" y="54" width="8" height="14" fill="var(--yu)"/><rect x="46" y="56" width="14" height="10" fill="var(--o-hair)"/><rect x="100" y="56" width="14" height="10" fill="var(--o-hair)"/><rect x="52" y="56" width="2" height="10" fill="var(--f-stick)"/><rect x="106" y="56" width="2" height="10" fill="var(--f-stick)"/></svg></span><span class="when">13:50〜14:30</span>
+        <h3>御座之湯</h3>
+        <p>杉と漆喰の木造建築。「木之湯」と「石之湯」が日替わり。2階から湯畑が見える。</p>
+        <dl><dt>料金</dt><dd>900円</dd><dt>時間</dt><dd>7:00〜20:30受付</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E5%BE%A1%E5%BA%A7%E4%B9%8B%E6%B9%AF+%E8%8D%89%E6%B4%A5" target="_blank" rel="noopener">地図</a></div>
+      </article>
+      <article class="tile wide">
+        <span class="illo"><svg viewBox="0 0 320 96" role="img" aria-label="熱乃湯のイラスト"><rect class="gr" x="0" y="80" width="320" height="16"/><rect x="96" y="34" width="128" height="46" fill="var(--f-stick)"/><path d="M84 38 L160 18 L236 38 Z" fill="var(--yu)"/><rect x="140" y="24" width="40" height="10" rx="2" fill="var(--wood-mid)"/><path d="M108 62 V50 Q108 44 114 44 Q120 44 120 50 V62 Z" fill="var(--o-hair)"/><path d="M130 62 V50 Q130 44 136 44 Q142 44 142 50 V62 Z" fill="var(--o-hair)"/><path d="M178 62 V50 Q178 44 184 44 Q190 44 190 50 V62 Z" fill="var(--o-hair)"/><path d="M200 62 V50 Q200 44 206 44 Q212 44 212 50 V62 Z" fill="var(--o-hair)"/><rect x="150" y="52" width="20" height="28" fill="var(--o-hair)"/><rect x="148" y="48" width="24" height="10" fill="var(--yu)"/><rect x="40" y="58" width="44" height="22" rx="3" fill="var(--yu)"/><rect x="236" y="58" width="44" height="22" rx="3" fill="var(--yu)"/><rect x="52" y="34" width="4" height="34" rx="2" fill="var(--wood-mid)" transform="rotate(-20 54 51)"/><rect x="264" y="34" width="4" height="34" rx="2" fill="var(--wood-mid)" transform="rotate(20 266 51)"/><rect x="56" y="40" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="70" y="44" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="244" y="44" width="5" height="13" rx="2.5" fill="var(--surface)"/><rect x="258" y="40" width="5" height="13" rx="2.5" fill="var(--surface)"/></svg></span><span class="when">15:00 チケット → 15:30 ショー</span>
+        <h3>熱乃湯（湯もみショー）</h3>
+        <p>大正ロマン風の建物で、湯もみと草津節の踊りを見る約20分のショー。チケットは公演30分前から窓口だけで販売。土日は混むので早めに並ぶ。</p>
+        <dl><dt>料金</dt><dd>700円</dd><dt>午後の回</dt><dd>15:30・16:00・16:30</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E7%86%B1%E4%B9%83%E6%B9%AF+%E8%8D%89%E6%B4%A5" target="_blank" rel="noopener">地図</a><a href="https://www.nap-camp.com/mag/107539" target="_blank" rel="noopener">くわしく</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>カフェ <small>CAFE</small></h2>
+    <p class="lead">14:30〜15:00に、どちらか1つ。<span class="badge b-mitei">未定：どちらにするか</span></p>
+    <div class="zukan">
+      <article class="tile"><span class="illo"><svg viewBox="0 0 160 96" role="img" aria-label="足湯カフェのイラスト"><rect class="gr" x="0" y="78" width="160" height="18"/><rect x="14" y="62" width="70" height="20" rx="6" fill="var(--yu)"/><rect x="26" y="50" width="9" height="20" rx="4" fill="var(--f-bun)"/><rect x="40" y="50" width="9" height="20" rx="4" fill="var(--f-bun)"/><rect x="24" y="64" width="50" height="4" rx="2" fill="var(--yu-soft)"/><path d="M98 50 H134 L130 74 H102 Z" fill="var(--surface)"/><rect x="130" y="54" width="10" height="12" rx="5" fill="var(--surface)"/><rect x="133" y="57" width="4" height="6" rx="2" fill="var(--yu-soft)"/><ellipse cx="116" cy="76" rx="24" ry="4" fill="var(--surface)"/><rect x="108" y="34" width="4" height="11" rx="2" fill="var(--yu)"/><rect x="118" y="30" width="4" height="13" rx="2" fill="var(--yu)"/></svg></span>
+        <span class="when">14:30〜15:00・候補</span>
+        <h3>足湯カフェ</h3>
+        <p>湯畑草菴の中庭で、足湯に浸かりながらお茶ができる。花豆のパフェも。</p>
+        <dl><dt>時間</dt><dd>10:00〜21:00</dd><dt>目安</dt><dd>ドリンク550円〜</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E6%B9%AF%E7%95%91%E8%8D%89%E8%8F%B4+%E8%B6%B3%E6%B9%AF%E3%82%AB%E3%83%95%E3%82%A7" target="_blank" rel="noopener">地図</a></div>
+      </article>
+      <article class="tile"><span class="illo"><svg viewBox="0 0 160 96" role="img" aria-label="茶房ぐーてらいぜのイラスト"><rect class="gr" x="0" y="78" width="160" height="18"/><path d="M30 40 L80 18 L130 40 Z" fill="var(--o-hair)"/><rect x="38" y="40" width="84" height="40" fill="var(--f-stick)"/><rect x="38" y="40" width="84" height="5" fill="var(--o-hair)"/><rect x="56" y="40" width="5" height="40" fill="var(--o-hair)"/><rect x="99" y="40" width="5" height="40" fill="var(--o-hair)"/><rect x="66" y="52" width="28" height="28" fill="var(--wood-mid)"/><rect x="43" y="52" width="9" height="12" fill="var(--yu-soft)"/><rect x="108" y="52" width="9" height="12" fill="var(--yu-soft)"/></svg></span>
+        <span class="when">14:30〜15:00・候補</span>
+        <h3>茶房ぐーてらいぜ</h3>
+        <p>旅館の湯小屋を改装したカフェ。昔の梁や柱がそのまま残る建物。</p>
+        <dl><dt>時間</dt><dd>9:30〜16:00受付</dd></dl>
+        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E6%88%BF%E3%81%90%E3%83%BC%E3%81%A6%E3%82%89%E3%81%84%E3%81%9C+%E8%8D%89%E6%B4%A5" target="_blank" rel="noopener">地図</a></div>
+      </article>
+    </div>
+    <p class="note">どちらも喫煙できるかは調べた範囲では分かりませんでした。入る前に確認を。出典：<a href="https://www.yukoyuko.net/onsen/spot/s0000897" target="_blank" rel="noopener">足湯カフェ</a>・<a href="https://www.mapple.net/region/a0301110401_g03040100/spot/" target="_blank" rel="noopener">草津温泉のカフェ</a>（2026年10月時点）</p>
+  </section>
+
+  <section class="block">
+    <h2>食べ歩き <small>EAT</small></h2>
+    <p class="lead">お昼は駅弁なので、草津ではつまむくらいで。場所は湯畑のまわりと西の河原通り（上の地図の黄色いところ）。12:15と13:30に通ります。</p>
+    <div class="zukan">
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="温泉まんじゅうのイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><ellipse cx="82" cy="80" rx="56" ry="7" fill="var(--f-plate)"/><path d="M40 78 Q39 44 68.0 42 Q97 44 96 78 Z" fill="var(--f-manju)"/><circle cx="72" cy="61" r="6" fill="var(--f-manju-d)"/><circle cx="72" cy="61" r="3" fill="var(--f-manju)"/><path d="M88 78 Q87 54 108.0 52 Q129 54 128 78 Z" fill="var(--f-manju-hl)"/><rect x="58" y="22" width="5" height="13" rx="2.5" fill="var(--f-steam)"/><rect x="70" y="16" width="5" height="13" rx="2.5" fill="var(--f-steam)"/><rect x="82" y="22" width="5" height="13" rx="2.5" fill="var(--f-steam)"/></svg></span><h3>温泉まんじゅう</h3><p>湯畑まわりに何軒もあるので食べ比べ。</p></article>
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="温泉卵のイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><ellipse cx="80" cy="82" rx="34" ry="5" fill="var(--f-shadow)"/><path d="M47 52 H113 Q111 79 80 81 Q49 79 47 52 Z" fill="var(--yu)"/><ellipse cx="80" cy="52" rx="33" ry="6.5" fill="var(--f-bowl-in)"/><ellipse cx="80" cy="53" rx="28" ry="4.5" fill="var(--f-dashi)"/><ellipse cx="80" cy="50" rx="18" ry="6" fill="var(--f-white)"/><circle cx="80" cy="47" r="8" fill="var(--f-yolk)"/><ellipse cx="77" cy="44" rx="3" ry="2" fill="var(--f-yolk-hl)"/><rect x="62" y="51" width="5" height="3" rx="1.5" fill="var(--f-negi)"/><rect x="94" y="52" width="5" height="3" rx="1.5" fill="var(--f-negi)"/><rect x="70" y="54" width="4" height="2.5" rx="1.2" fill="var(--f-negi)"/><rect x="66" y="18" width="5" height="13" rx="2.5" fill="var(--f-steam)"/><rect x="78" y="12" width="5" height="13" rx="2.5" fill="var(--f-steam)"/><rect x="90" y="18" width="5" height="13" rx="2.5" fill="var(--f-steam)"/></svg></span><h3>温泉卵</h3><p>本物の温泉で温めたもの。</p></article>
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="焼きおかきの串のイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><rect x="22" y="59" width="116" height="5" rx="2.5" fill="var(--f-stick)"/><rect x="36" y="42" width="26" height="36" rx="8" fill="var(--f-soy)"/><rect x="67" y="42" width="26" height="36" rx="8" fill="var(--f-soy)"/><rect x="98" y="42" width="26" height="36" rx="8" fill="var(--f-soy)"/><rect x="67" y="54" width="26" height="12" fill="var(--f-nori)"/><circle cx="46" cy="52" r="1.4" fill="var(--f-white)"/><circle cx="52" cy="58" r="1.4" fill="var(--f-white)"/><circle cx="57" cy="50" r="1.4" fill="var(--f-white)"/><circle cx="108" cy="52" r="1.4" fill="var(--f-white)"/><circle cx="114" cy="57" r="1.4" fill="var(--f-white)"/><circle cx="118" cy="49" r="1.4" fill="var(--f-white)"/></svg></span><h3>寺子屋本舗</h3><p>焼きたてのおかき・ぬれおかき。1つ300円以内。</p></article>
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="焼きまんじゅうの串のイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><rect x="16" y="58" width="128" height="5" rx="2.5" fill="var(--f-stick)"/><circle cx="43" cy="61" r="13" fill="var(--f-bun)"/><path d="M30 58 Q43 42 56 58 Q54 64 51 60 Q48 67 44 61 Q40 66 37 61 Q33 64 30 58 Z" fill="var(--f-miso)"/><circle cx="70" cy="61" r="13" fill="var(--f-bun)"/><path d="M57 58 Q70 42 83 58 Q81 64 78 60 Q75 67 71 61 Q67 66 64 61 Q60 64 57 58 Z" fill="var(--f-miso)"/><circle cx="97" cy="61" r="13" fill="var(--f-bun)"/><path d="M84 58 Q97 42 110 58 Q108 64 105 60 Q102 67 98 61 Q94 66 91 61 Q87 64 84 58 Z" fill="var(--f-miso)"/><circle cx="124" cy="61" r="13" fill="var(--f-bun)"/><path d="M111 58 Q124 42 137 58 Q135 64 132 60 Q129 67 125 61 Q121 66 118 61 Q114 64 111 58 Z" fill="var(--f-miso)"/></svg></span><h3>焼きまんじゅう</h3><p>ELFのお店で。群馬名物の味噌だれ。11時から、売り切れ次第終了。</p></article>
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="草津温泉プリンのイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><ellipse cx="80" cy="80" rx="44" ry="7" fill="var(--f-plate)"/><path d="M58 78 L65 42 H95 L102 78 Z" fill="var(--f-pud)"/><path d="M65 42 H95 L94 49 Q91 56 88 50 Q84 59 80 51 Q75 57 71 50 Q68 54 66 49 Z" fill="var(--f-caramel)"/></svg></span><h3>草津温泉プリン</h3><p>花咲カフェのとろっとしたプリン。</p></article>
+      <article class="tile"><span class="illo food"><svg viewBox="0 0 160 96" role="img" aria-label="花いんげん豆のお菓子のイラスト"><rect x="0" y="0" width="160" height="96" fill="var(--f-bg)"/><rect x="0" y="76" width="160" height="20" fill="var(--f-table)"/><path d="M42 64 H118 Q114 81 80 81 Q46 81 42 64 Z" fill="var(--f-plate)"/><path d="M45 70 H115 L113 74 H47 Z" fill="var(--yu)"/><ellipse cx="64" cy="58" rx="12" ry="7.5" fill="var(--f-bean)" transform="rotate(-15 64 58)"/><ellipse cx="97" cy="59" rx="12" ry="7.5" fill="var(--f-bean)" transform="rotate(18 97 59)"/><ellipse cx="81" cy="52" rx="12" ry="7.5" fill="var(--f-bean-hl)" transform="rotate(8 81 52)"/></svg></span><h3>花いんげん菓子</h3><p>草津高原の豆を使った和菓子。草津菓匠 清月堂など。</p></article>
+    </div>
+    <p class="src">出典：<a href="https://www.veltra.com/jp/yokka/article/kusatsu-hotspring-gourmet/" target="_blank" rel="noopener">湯畑周辺の食べ歩き</a>・<a href="https://www.jalan.net/news/article/875747/" target="_blank" rel="noopener">焼きまんじゅう・花いんげん</a>・<a href="https://www.mapple.net/region/a0301110000_g05050300/spot/" target="_blank" rel="noopener">西の河原露天風呂</a>（2026年10月時点）</p>
+  </section>
+</div>
+
+<!-- ============ 持ち物 ============ -->
+<div class="wrap" data-view="mochimono" hidden>
+  <section class="block">
+    <h2>持ち物 <small>BAG</small></h2>
+    <p class="lead">温泉2回・往復8時間の移動・高原の寒さ、の3つが前提。<span id="count" class="tnum"></span></p>
+    <div class="card"><h3>温泉セット</h3><ul class="check" data-group="onsen">
+      <li><label><input type="checkbox" id="c1"><span class="txt">フェイスタオル 2枚<small>温泉2回分。御座之湯でも買える</small></span></label></li>
+      <li><label><input type="checkbox" id="c2"><span class="txt">薄手のバスタオル 1枚</span></label></li>
+      <li><label><input type="checkbox" id="c3"><span class="txt">濡れたタオル用のビニール袋</span></label></li>
+      <li><label><input type="checkbox" id="c4"><span class="txt">着替えの下着</span></label></li>
+      <li><label><input type="checkbox" id="c5"><span class="txt">化粧水・保湿クリーム<small>酸性の強いお湯なので、湯上がりの保湿が大事</small></span></label></li>
+      <li><label><input type="checkbox" id="c6"><span class="txt">小さめのくし</span></label></li>
+      <li><label><input type="checkbox" id="c23"><span class="txt">ヘアクリップ<small>一日じゅうまとめ髪で。湯船でもそのまま使える</small></span></label></li>
+      <li><label><input type="checkbox" id="c7"><span class="txt">メイク直しの道具</span></label></li>
+      <li><label><input type="checkbox" id="c8"><span class="txt">100円玉を多めに<small>温泉とバスターミナルのロッカー用。両替機がないことも</small></span></label></li>
+    </ul></div>
+    <div class="card"><h3>服装</h3><p class="note" style="margin-bottom:4px">選び方は <a href="#kihon">きほん の「おすすめの服装」</a> に。</p><ul class="check">
+      <li><label><input type="checkbox" id="c9"><span class="txt">ショート丈のアウター</span></label></li>
+      <li><label><input type="checkbox" id="c10"><span class="txt">大判マフラー</span></label></li>
+      <li><label><input type="checkbox" id="c11"><span class="txt">スニーカー</span></label></li>
+      <li><label><input type="checkbox" id="c22"><span class="txt">折りたたみ傘（あれば）</span></label></li>
+    </ul></div>
+    <div class="card"><h3>移動のおとも</h3><p class="note" style="margin-bottom:4px">草津に着いたら、バスターミナルのロッカーに預ける。</p><ul class="check">
+      <li><label><input type="checkbox" id="c12"><span class="txt">本</span></label></li>
+      <li><label><input type="checkbox" id="c14"><span class="txt">モバイルバッテリー<small>Suicaもきっぷもスマホなので必須。草津でも充電したいなら持ち歩く</small></span></label></li>
+      <li><label><input type="checkbox" id="c16"><span class="txt">酔い止め<small>帰りは山道でカーブが多い。乗る前に飲む</small></span></label></li>
+    </ul></div>
+    <div class="card"><h3>そのほか</h3><ul class="check">
+      <li><label><input type="checkbox" id="c17"><span class="txt">スマホ<small>モバイルSuica・特急のきっぷ・バスの予約画面が全部入っている</small></span></label></li>
+      <li><label><input type="checkbox" id="c18"><span class="txt">少しの現金<small>小さいお店やロッカー用。予約画面はスクショもしておくと、電波が弱くても安心</small></span></label></li>
+      <li><label><input type="checkbox" id="c19"><span class="txt">水かお茶（湯上がりの水分補給）</span></label></li>
+      <li><label><input type="checkbox" id="c21"><span class="txt">ウェットティッシュ（食べ歩き用）</span></label></li>
+    </ul></div>
+    <div class="card leave">
+      <h3>置いていくもの</h3>
+      <p style="margin:0;font-size:14px">シルバーや真鍮のアクセサリー。草津のお湯は強い酸性で変色しやすいので、つけて行くなら入浴前に外して保管。</p>
+    </div>
+    <p class="note">チェックはこのスマホにだけ保存されます。いっしょに行く人の画面には反映されません。</p>
+  </section>
+</div>
+</main>
+
+<nav class="tabs" aria-label="ページ切り替え"><div class="in">
+  <a href="#kihon" data-tab="kihon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3" fill="#D9AE2B"/><rect x="7" y="8" width="10" height="2.4" rx="1.2" fill="#F4EDDF"/><rect x="7" y="12.5" width="7" height="2.4" rx="1.2" fill="#F4EDDF"/><circle cx="17" cy="5" r="3" fill="#146B5C"/></svg></span>きほん</a>
+  <a href="#nittei" data-tab="nittei"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#146B5C"/><rect x="11" y="6" width="2.4" height="7" rx="1.2" fill="#F4EDDF"/><rect x="11" y="11.2" width="5.5" height="2.4" rx="1.2" fill="#F4EDDF"/></svg></span>日程</a>
+  <a href="#midokoro" data-tab="midokoro"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="14" width="18" height="7" rx="3" fill="#146B5C"/><rect x="6" y="4" width="2.6" height="8" rx="1.3" fill="#D9AE2B"/><rect x="10.7" y="2.5" width="2.6" height="9.5" rx="1.3" fill="#D9AE2B"/><rect x="15.4" y="4" width="2.6" height="8" rx="1.3" fill="#D9AE2B"/></svg></span>見どころ</a>
+  <a href="#mochimono" data-tab="mochimono"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="6" rx="3" fill="#7A5E00"/><rect x="10" y="5" width="4" height="4" fill="#F4EDDF"/><rect x="3" y="8" width="18" height="13" rx="3" fill="#D9AE2B"/><rect x="3" y="12" width="18" height="2.4" fill="#146B5C"/></svg></span>持ち物</a>
+</div></nav>
+
+<script>
+(function(){
+  var views=["kihon","nittei","midokoro","mochimono"];
+  function show(){
+    var h=(location.hash||"").slice(1); if(views.indexOf(h)<0) h="kihon";
+    document.querySelectorAll("[data-view]").forEach(function(v){v.hidden=v.getAttribute("data-view")!==h;});
+    document.querySelectorAll("[data-tab]").forEach(function(a){
+      if(a.getAttribute("data-tab")===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");});
+  }
+  window.addEventListener("hashchange",function(){show();window.scrollTo(0,0);});
+  show();
+  var KEY="kusatsu-shiori-check";
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('.check input[type="checkbox"]');
+  function count(){var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+    var el=document.getElementById("count"); if(el) el.textContent="（"+n+"／"+boxes.length+" 準備OK）";}
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener("change",function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){} count();});
+  });
+  count();
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var t=btn.getAttribute("data-copy");
+      function done(m){btn.textContent=m;setTimeout(function(){btn.textContent="コピー";},1500);}
+      function fallback(){var el=btn.parentNode.querySelector(".tel");var r=document.createRange();r.selectNodeContents(el);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);done("選択中");}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done("コピー済");},fallback);}else{fallback();}
+    });
+  });
+})();
+</script>
+
+</body></html>
