@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>香取と佐原 初詣のしおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday travel booklet for two curious people, same family as the Taiwan and Iceland しおり
+   IDEA a pocket guidebook whose cover is a 房総 poster: 房州石の鑿跡, 東京湾の波, 水仙, 夕日
+   PICTURE poster cover with patterned blobs, then a stylised Tokyo Bay route map, then 図鑑 cards with small flat scenes
+   COLOUR mist ground, bay navy ink, sunset orange, narcissus gold, stone beige; time-of-day colours on the timeline
+   TYPE Shippori Mincho B1 800 for titles and numbers, Zen Kaku Gothic New for text
+   LAYOUT one 640px column like the other しおり, sticky chips on top, fixed bottom nav; same on laptop and phone */
+:root{
+  --bg:#eef3f4;--paper:#ffffff;--ink:#1c2b45;--muted:#5c6a7c;--line:#d7e0e3;
+  --bay:#1f5f8b;--baysoft:#dbe9f1;--sun:#e0602a;--sunsoft:#fbe3d6;--gold:#d9a514;--goldsoft:#f8edc6;--stone:#a99d8a;--stonesoft:#ece6db;--night:#1b2a48;--on:#ffffff;
+  --m1:#1f7fb5;--m1s:#d9ecf6;--m2:#c79205;--m2s:#f7ecc8;--m3:#df5a26;--m3s:#fbe1d5;--m4:#3b4f8f;--m4s:#dfe3f3;
+  --f-disp:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1626;--paper:#172238;--ink:#e9eef5;--muted:#a6b3c4;--line:#2a3955;
+  --bay:#7fb6e0;--baysoft:#1c3150;--sun:#ff8a55;--sunsoft:#47271b;--gold:#f0c547;--goldsoft:#3d3315;--stone:#c9bda9;--stonesoft:#2d2a26;--night:#0a1120;--on:#0e1626;
+  --m1:#6fc0ec;--m1s:#173650;--m2:#f0c547;--m2s:#3d3315;--m3:#ff8a55;--m3s:#47271b;--m4:#a7b5f0;--m4s:#232c52;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1626;--paper:#172238;--ink:#e9eef5;--muted:#a6b3c4;--line:#2a3955;
+  --bay:#7fb6e0;--baysoft:#1c3150;--sun:#ff8a55;--sunsoft:#47271b;--gold:#f0c547;--goldsoft:#3d3315;--stone:#c9bda9;--stonesoft:#2d2a26;--night:#0a1120;--on:#0e1626;
+  --m1:#6fc0ec;--m1s:#173650;--m2:#f0c547;--m2s:#3d3315;--m3:#ff8a55;--m3s:#47271b;--m4:#a7b5f0;--m4s:#232c52;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";overflow-x:clip;padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:max(12px,env(safe-area-inset-top,0px))}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--bay);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* patterns taken from the place */
+.pat-stone{background:repeating-linear-gradient(-58deg,var(--stone) 0 3px,var(--stonesoft) 3px 10px)}
+.pat-wave{background:radial-gradient(circle at 50% 100%,transparent 6px,#9fd0ec 6.5px 8.5px,transparent 9px) 0 0/22px 11px,var(--m1)}
+.pat-nar{background:radial-gradient(circle,#f2c230 0 3.2px,transparent 3.8px) 0 0/16px 16px,radial-gradient(circle,#fff 0 6px,transparent 6.5px) 8px 8px/16px 16px,#fdf6dc}
+.pat-sun{background:repeating-linear-gradient(0deg,#e0602a 0 7px,#f08d4b 7px 10px)}
+.pat-dots{background:radial-gradient(circle,var(--paper) 0 2px,transparent 2.5px) 0 0/12px 12px,var(--night)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;border-radius:22px;background:#2c79a8;isolation:isolate;margin-top:4px}
+.blob{position:absolute;z-index:-1}
+.b-wave{width:120%;height:62%;left:-10%;top:30%;border-radius:46% 54% 42% 58%/58% 44% 56% 42%;transform:rotate(-6deg)}
+.b-stone{width:58%;height:46%;right:-14%;top:-12%;border-radius:40% 60% 62% 38%/50% 46% 54% 50%;transform:rotate(12deg)}
+.b-nar{width:46%;height:30%;left:-12%;top:-8%;border-radius:58% 42% 50% 50%/40% 60% 40% 60%}
+.b-sun{width:40%;height:28%;right:-6%;bottom:-6%;border-radius:50%}
+.b-dots{width:44%;height:24%;left:-14%;bottom:-8%;border-radius:50% 50% 44% 56%/62% 38% 62% 38%;transform:rotate(-12deg)}
+.cover-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:104px 16px 96px 20px;align-items:end}
+.title{font-family:var(--f-disp);font-weight:800;color:var(--ink);font-size:clamp(52px,16vw,92px);line-height:.98;letter-spacing:-.02em;background:#fff;padding:10px 14px 12px;border-radius:14px;width:max-content;max-width:100%;box-shadow:6px 6px 0 var(--night)}
+.title small{display:block;font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.12em;color:#e0602a;margin-bottom:6px}
+.dates{margin-top:14px;display:inline-grid;grid-template-columns:auto auto;align-items:center;gap:0 10px;background:#fff;border-radius:12px;padding:8px 14px;color:#1c2b45}
+.dates b{font-family:var(--f-disp);font-size:26px;line-height:1.1;font-weight:800}
+.dates span{font-size:11px;font-weight:700}
+.dates i{grid-column:1/-1;height:10px;position:relative}
+.dates i::before{content:"";position:absolute;left:0;right:8px;top:50%;border-top:1.5px solid #1c2b45}
+.dates i::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-left:9px solid #1c2b45;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.vert{writing-mode:vertical-rl;background:#fff;color:#1c2b45;font-family:var(--f-disp);font-weight:800;font-size:17px;letter-spacing:.24em;padding:14px 8px;border-radius:8px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+
+/* top chips */
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);margin:14px -4px 0;padding:8px 4px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{display:inline-block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin-right:6px;transition:background .2s,border-color .2s}
+.topnav a[aria-current="true"]{background:var(--baysoft);border-color:var(--bay);color:var(--bay)}
+
+/* sections */
+section{padding-top:44px;scroll-margin-top:60px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh small{display:block;font-size:12px;font-weight:700;color:var(--sun);letter-spacing:.08em}
+.sh h2{font-family:var(--f-disp);font-weight:800;font-size:30px;line-height:1.2}
+.sh .aside{font-size:12px;color:var(--muted);text-align:right}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px}
+.lab{font-size:14px;font-weight:800;color:var(--bay);margin:22px 2px 8px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;position:relative;overflow:hidden}
+.stat .n{font-family:var(--f-disp);font-weight:800;font-size:40px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .n small{font-family:var(--f-body);font-size:14px;font-weight:700;margin-left:2px}
+.stat .l{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.stat::after{content:"";position:absolute;right:-14px;top:-14px;width:46px;height:46px;border-radius:50%}
+.stat:nth-child(1)::after{background:var(--sun)}
+.stat:nth-child(2)::after{background:var(--m1)}
+.stat:nth-child(3)::after{background:var(--gold)}
+.stat:nth-child(4)::after{background:var(--stone)}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat .n{font-size:34px}}
+
+/* route map */
+.map svg{width:100%;height:auto;display:block}
+.m-sea{fill:var(--baysoft)}
+.m-land{fill:var(--stonesoft)}
+.m-aqua{fill:none;stroke:var(--m4);stroke-width:4;stroke-linecap:round}
+.m-road{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7}
+.m-pin{fill:var(--paper);stroke:var(--ink);stroke-width:2.5}
+.m-pin.key{fill:var(--sun);stroke:var(--paper)}
+.m-pin.end{fill:var(--ink);stroke:var(--paper)}
+.m-t{fill:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--stonesoft);stroke-width:3.5px;stroke-linejoin:round}
+.m-ts{fill:var(--muted);font-family:var(--f-body);font-size:10px;paint-order:stroke;stroke:var(--stonesoft);stroke-width:3px}
+.m-sea-t{fill:var(--bay);font-family:var(--f-disp);font-size:15px;font-weight:800;letter-spacing:.3em;opacity:.6}
+.m-n{fill:var(--paper);font-family:var(--f-body);font-size:10px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:20px;height:4px;border-radius:2px}
+
+/* meet card / note */
+.meet{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.meet .side{padding:14px 16px}
+.meet .k{font-size:11px;font-weight:700;color:var(--muted)}
+.meet .v{font-family:var(--f-disp);font-weight:800;font-size:30px;line-height:1.1}
+.meet .s{font-size:12px;color:var(--muted)}
+.meet .mid{color:var(--sun);font-size:22px}
+.meet .r{text-align:right}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:14px;margin-top:10px}
+.note .ic{width:26px;height:26px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.note strong{color:var(--sun)}
+.tbd{display:inline-block;font-size:11px;font-weight:700;color:var(--sun);border:1.5px solid var(--sun);border-radius:999px;padding:0 8px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-top:1px solid var(--line);text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:500;border-top:1px solid var(--ink)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+tr.now td{background:var(--goldsoft)}
+
+/* icon timeline */
+.tod{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-bottom:14px}
+.tod span{display:inline-flex;align-items:center;gap:6px}
+.tod i{width:10px;height:10px;border-radius:50%}
+.tl{list-style:none;margin:0;padding:0}
+.ti{display:grid;grid-template-columns:50px 34px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:18px}
+.ti::before{content:"";position:absolute;left:78px;top:34px;bottom:0;width:2px;background:color-mix(in srgb,var(--mc) 30%,var(--line))}
+.ti:last-child::before{display:none}
+.ti .t{font-family:var(--f-disp);font-weight:800;font-size:16px;color:var(--mc);text-align:right;padding-top:6px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ms);color:var(--mc);position:relative;z-index:1}
+.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ti.spot .ic{background:var(--mc);color:#fff}
+.ti .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:700;font-size:15.5px;line-height:1.5;padding-top:5px}
+.ti .n{display:block;font-size:13px;color:var(--muted);line-height:1.7;margin-top:3px}
+.ti.spot>div{background:var(--paper);border:1px solid color-mix(in srgb,var(--mc) 35%,var(--line));border-radius:14px;padding:4px 12px 10px;margin-top:-2px}
+.ti.spot .w{font-size:17px}
+.chip-t{font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;line-height:1.6;background:var(--ms);color:var(--mc);white-space:nowrap}
+.go{font-size:12px;white-space:nowrap}
+.mv{display:grid;grid-template-columns:50px 34px minmax(0,1fr);column-gap:12px;position:relative;margin:-10px 0 8px;list-style:none}
+.mv::before{content:"";position:absolute;left:78px;top:-10px;bottom:-8px;width:2px;background:color-mix(in srgb,var(--mc) 30%,var(--line))}
+.mvt{grid-column:3;justify-self:start;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mc);background:var(--ms);padding:2px 10px;border-radius:999px;line-height:1.5}
+.mvt::before{content:"↓"}
+.c1{--mc:var(--m1);--ms:var(--m1s)}.c2{--mc:var(--m2);--ms:var(--m2s)}.c3{--mc:var(--m3);--ms:var(--m3s)}.c4{--mc:var(--m4);--ms:var(--m4s)}
+
+/* zukan */
+.zg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:380px){.zg{grid-template-columns:minmax(0,1fr)}}
+.zc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative}
+.zc svg.sc{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.zbadge{position:absolute;top:8px;left:8px;font-size:11px;font-weight:700;color:var(--ink);background:#fff;padding:2px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(28,43,69,.18);white-space:nowrap}
+.zb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.zk{align-self:flex-start;font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--ms);color:var(--mc)}
+.zc h3{font-family:var(--f-disp);font-weight:800;font-size:17px;line-height:1.3;color:var(--ink)}
+.yomi{display:block;font-family:var(--f-body);font-size:10px;font-weight:500;color:var(--muted)}
+.zx{font-size:12.5px;line-height:1.65;flex:1}
+.zm{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px;line-height:1.55}
+.zm b{color:var(--mc)}
+.zc.opt{border-style:dashed}
+
+/* guide talk (accordion) */
+.tips{display:grid;gap:8px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tip summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;cursor:pointer}
+.tip summary::-webkit-details-marker{display:none}
+.tp-t{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;margin-top:2px;background:var(--ms);color:var(--mc)}
+.tip strong{display:block;font-size:14.5px;line-height:1.5}
+.tip summary span{display:block;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:2px}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-top:6px;transition:transform .2s}
+.tip[open] .chev{transform:rotate(-135deg);margin-top:10px}
+.tip[open]{border-color:var(--bay)}
+.tip-body{margin:0 14px;padding:10px 0 14px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.75}
+.tip-body h4{font-size:12px;color:var(--sun);margin:10px 0 2px}
+.tip-body h4:first-child{margin-top:0}
+
+/* food stamps */
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:380px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.fi{position:relative}
+.fi svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.fwhen{position:absolute;left:8px;top:8px;font-size:10.5px;font-weight:700;color:#fff;border-radius:999px;padding:1px 9px;background:var(--mc)}
+.stamp{position:absolute;right:8px;top:8px;width:56px;height:56px;border-radius:50%;border:3px solid var(--sun);color:var(--sun);display:grid;place-items:center;transform:rotate(-14deg) scale(.6);opacity:0;transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1);background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.stamp b{font-family:var(--f-disp);font-size:20px;line-height:1}
+.fc.done .stamp{opacity:.95;transform:rotate(-14deg) scale(1)}
+.fb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.fc h3{font-family:var(--f-disp);font-weight:800;font-size:17px;line-height:1.3}
+.fx{font-size:12.5px;line-height:1.6;flex:1}
+.fp{font-size:11px;color:var(--muted);line-height:1.5}
+.sb{font:inherit;margin-top:8px;border:1.5px dashed var(--sun);background:transparent;color:var(--sun);border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
+.sb .on{display:none}
+.fc.done .sb{background:var(--sun);border-style:solid;color:#fff}
+.fc.done .sb .on{display:inline}.fc.done .sb .off{display:none}
+
+/* checklists */
+.ch{display:flex;align-items:center;gap:12px;margin:22px 2px 8px}
+.ch b{font-size:15px;font-weight:800;color:var(--bay)}
+.ch small{display:block;font-size:12px;color:var(--muted)}
+.ring{width:46px;height:46px;flex:none;margin-left:auto}
+.ring circle{fill:none;stroke-width:5}
+.ring .bgc{stroke:var(--line)}
+.ring .fg2{stroke:var(--sun);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .4s}
+.ring text{fill:var(--ink);font-family:var(--f-body);font-size:12px;font-weight:700}
+.check{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.check li+li{border-top:1px solid var(--line)}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;cursor:pointer;min-height:44px}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:2px solid var(--bay);border-radius:6px;margin:3px 0 0;flex:none;display:grid;place-items:center;background:var(--paper)}
+.check input:checked{background:var(--bay)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid var(--paper);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.check .ct{display:block;font-weight:700;font-size:14px;line-height:1.5}
+.check .cd{display:block;font-size:12px;color:var(--muted);line-height:1.55;margin-top:1px}
+.check input:checked+span .ct{text-decoration:line-through;color:var(--muted)}
+.due{font-size:11px;font-weight:700;color:var(--sun);border:1px solid var(--sun);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.planb{display:grid;gap:8px}
+.pb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px}
+.pb i{font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--night);border-radius:999px;padding:2px 9px;white-space:nowrap;margin-top:2px}
+.pb b{display:block;font-size:14px}
+
+.foot{margin-top:40px;text-align:center;font-size:12px;color:var(--muted);padding-bottom:10px}
+.foot .pat-wave{height:8px;border-radius:4px;margin-bottom:12px}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(28,43,69,.08);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.bnav ul{list-style:none;margin:0 auto;padding:0 4px;max-width:560px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 6px;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:700;line-height:1.2;min-height:56px}
+.bnav .bi{display:grid;place-items:center;width:44px;height:30px;border-radius:999px;transition:background .2s}
+.bnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav a[aria-current="true"]{color:var(--bay)}
+.bnav a[aria-current="true"] .bi{background:var(--baysoft)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.cover .blob{animation:float 9s ease-in-out infinite alternate}.b-stone{animation-delay:-3s}.b-sun{animation-delay:-5s}@keyframes float{to{translate:0 -6px}}}
+/* ---- 香取・佐原版: forest, vermilion gate, river ---- */
+:root{
+  --bay:#2f5d46;--baysoft:#dce9e0;--sun:#c8432b;--sunsoft:#f6ddd6;--gold:#c59a2a;--goldsoft:#f6ecc9;--stone:#9a8f7c;--stonesoft:#ebe6dc;--night:#1d2a33;
+  --m1:#2f7d5a;--m1s:#dceee4;--m2:#a97c16;--m2s:#f5ebcc;--m3:#c8432b;--m3s:#f8dfd8;--m4:#3b4f8f;--m4s:#dfe3f3;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bay:#8fcaa8;--baysoft:#1d3a2c;--sun:#ff8a6a;--sunsoft:#4a2219;--gold:#f0c547;--goldsoft:#3d3315;
+  --m1:#7fd0a6;--m1s:#173b2a;--m2:#f0c547;--m2s:#3d3315;--m3:#ff8a6a;--m3s:#4a2219;--m4:#a7b5f0;--m4s:#232c52}}
+.cover{background:#24503d}
+.pat-cedar{background:repeating-linear-gradient(90deg,#1b3a2c 0 6px,#2f6b4f 6px 9px,#244f3b 9px 14px)}
+.pat-river{background:radial-gradient(circle at 50% 100%,transparent 6px,#b7dcd2 6.5px 8.5px,transparent 9px) 0 0/22px 11px,#3f8c86}
+.pat-shu{background:radial-gradient(circle,#fff 0 3px,transparent 3.6px) 0 0/14px 14px,#c8432b}
+.pat-sun{background:repeating-linear-gradient(0deg,#d9682f 0 7px,#eea055 7px 10px)}
+.title small{color:#c8432b}
+.foot .pat-river{height:8px;border-radius:4px;margin-bottom:12px}
+.m-river{fill:none;stroke:#7cb8c9;stroke-width:14;stroke-linecap:round}
+.m-river2{fill:none;stroke:#7cb8c9;stroke-width:5;stroke-linecap:round}
+.m-rail{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:10 5}
+.m-walk{fill:none;stroke:var(--sun);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7}
+.m-forest{fill:#cfe3d4}
+@media (prefers-color-scheme:dark){.m-forest{fill:#1f3a2c}}
+.m-river-t{fill:#3f7f92;font-family:var(--f-disp);font-size:14px;font-weight:800;letter-spacing:.3em;opacity:.8}
+.train{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.train dt{font-family:var(--f-disp);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.train dd{margin:0;color:var(--ink)}
+.train dd small{display:block;color:var(--muted);font-size:12px}
+.wrap{display:flex;flex-direction:column}
+.tagkey{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 4px}
+.tg{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.tg.ok{background:var(--m1s);color:var(--m1)}.tg.mid{background:var(--m2s);color:var(--m2)}.tg.no{background:var(--stonesoft);color:var(--muted);text-decoration:line-through}.tg.q{background:var(--m4s);color:var(--m4)}
+.shops{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.shops li+li{border-top:1px dashed var(--line)}
+.shops a{display:block;padding:11px 14px;color:var(--ink);text-decoration:none}
+.shops a:active{background:var(--baysoft)}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sh-h b{font-size:15.5px;line-height:1.4}
+.sh-h b small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.shops p{font-size:13px;margin-top:3px;line-height:1.6}
+.shops p strong{color:var(--sun)}
+.shops p span{display:block;font-size:11.5px;color:var(--muted)}
+.note-s{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.omap{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px;margin-top:4px}
+.omap svg{display:block;width:100%;height:auto}
+.om-t{font-size:12px;font-weight:700;fill:var(--muted)}
+.om-s{font-size:10.5px;fill:var(--muted)}
+.om-st{font-size:11px;font-weight:700;fill:var(--on)}
+.pin circle{stroke:var(--paper);stroke-width:2.5}
+.pin text{font-size:12px;font-weight:800;fill:#fff;text-anchor:middle}
+.pin.d circle{fill:var(--sun)}.pin.c circle{fill:var(--m1)}.pin.x circle{fill:var(--stone)}
+.omap2{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:10px 2px 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
+.om2-st{background:var(--ink);color:var(--on);font-weight:700;border-radius:999px;padding:1px 9px;font-size:11px}
+.om2-walk{font-style:normal;color:var(--muted);font-size:11px;border-bottom:2px dotted var(--muted)}
+.om2-l{font-weight:700}
+.om2-dot{width:14px;height:2px;background:var(--line);display:inline-block}
+.om-note{font-size:11px;color:var(--muted);margin:8px 2px 0}
+.om-note b{font-weight:900;margin-left:6px}.om-note b:first-of-type{margin-left:4px}
+.k-d{color:var(--sun)}.k-c{color:var(--m1)}.k-x{color:var(--stone)}
+.pin2{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:800;flex:none}
+.pin2.d{background:var(--sun)}.pin2.c{background:var(--m1)}.pin2.x{background:var(--stone)}.pin2.q{background:var(--m4)}
+.ocs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+.ocs::-webkit-scrollbar{display:none}
+.oc{flex:none;width:214px;scroll-snap-align:start;scroll-margin-left:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 13px;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;gap:5px}
+.oc:active{background:var(--baysoft)}
+.oc.off{opacity:.55}
+.oc-h{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.oc b{font-size:16px;line-height:1.35}
+.oc-v{font-size:12.5px;line-height:1.6;color:var(--muted);margin:0}
+.oc-m{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.oc-m span{font-size:11px;background:var(--bg);border-radius:6px;padding:1px 7px}
+.oc-f{display:flex;flex-direction:column;gap:1px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);font-size:11.5px}
+.oc-f span:first-child{font-weight:800;color:var(--sun)}
+.oc-f span:last-child{color:var(--muted)}
+
+.bnav svg.ill{width:30px;height:30px;fill:none;stroke:none;transition:transform .2s}
+.bnav .bi{height:36px;width:50px}
+.bnav a[aria-current="true"] svg.ill{transform:translateY(-1px) scale(1.08)}
+.bnav a:not([aria-current="true"]) svg.ill{opacity:.82}
+
+.omap3{display:block;width:100%;height:auto;margin-top:10px}
+
+.om-h{font-weight:800;font-size:14px;margin:2px 4px 8px;display:flex;align-items:baseline;gap:8px}
+.om-h small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.om-link{display:flex;align-items:center;gap:6px;margin:8px 6px;font-size:11.5px}
+.om-link span{background:var(--ink);color:var(--on);font-weight:700;border-radius:999px;padding:1px 9px}
+.om-link i{flex:1;height:0;border-top:3px dashed var(--muted);opacity:.6}
+.om-link b{color:var(--muted);font-weight:700}
+.om-note{font-size:11px;color:var(--muted);margin:8px 4px 0}
+
+.otabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--stonesoft);border-radius:14px;padding:4px;margin-top:2px}
+.otabs button{appearance:none;border:0;background:transparent;border-radius:11px;padding:8px 6px;font:inherit;font-size:13.5px;font-weight:800;color:var(--muted);cursor:pointer;line-height:1.3}
+.otabs button small{display:block;font-size:10.5px;font-weight:500}
+.otabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.opanel[hidden]{display:none}
+.opanel .omap{margin-top:0}
+
+.cl{display:inline-flex;align-items:baseline;gap:3px;font-size:17px;font-weight:900;color:var(--sun);font-variant-numeric:tabular-nums;line-height:1}
+.cl small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.cl.x{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--stonesoft);border-radius:999px;padding:3px 9px}
+.cl.q{font-size:11.5px;font-weight:800;color:var(--m4);background:var(--m4s);border-radius:999px;padding:3px 9px}
+.jr{display:grid;gap:12px}
+.jc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 14px 10px}
+.jh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.jh h3{margin:0;font-size:17px}
+.jb{font-size:11.5px;font-weight:800;color:var(--m1);background:var(--baysoft);border-radius:999px;padding:3px 10px}
+.jl .st,.jl .sg{display:grid;grid-template-columns:54px 22px 1fr;align-items:center}
+.jl .st{min-height:30px}
+.jl .tm{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.jl .dt{width:14px;height:14px;border-radius:50%;background:var(--paper);border:3.5px solid var(--ink);justify-self:center;box-sizing:border-box}
+.jl .nm{font-weight:800;font-size:15.5px;line-height:1.3}
+.jl .nm small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.jl .xf{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:var(--sun);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.jl .sg{min-height:36px}
+.jl .sg i{justify-self:center;width:6px;align-self:stretch;border-radius:3px;background:var(--bay)}
+.jl .sg.gr i{background:var(--m1)}.jl .sg.bs i{background:var(--sun)}
+.jl .sg.wk i{width:4px;background:repeating-linear-gradient(var(--stone) 0 4px,transparent 4px 8px)}
+.jl .md{font-size:12px;color:var(--muted);padding:4px 0}
+.jl .md b{color:var(--ink);font-weight:700;margin-right:6px}
+.ja{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.ja>b:first-child{color:var(--sun);margin-right:5px}
+.ja b{color:var(--ink)}
+.jleg{display:flex;gap:14px;flex-wrap:wrap;margin:10px 4px 0;font-size:11px;color:var(--muted)}
+.jleg i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:4px;vertical-align:2px;background:var(--bay)}
+.jleg i.gr{background:var(--m1)}.jleg i.bs{background:var(--sun)}.jleg i.wk{background:repeating-linear-gradient(90deg,var(--stone) 0 4px,transparent 4px 7px)}
+
+.otabs{margin-bottom:10px}
+
+a.zlink{text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+a.zlink:active{transform:scale(.985)}
+.zgo{display:block;margin:0 14px 12px;font-size:12px;font-weight:700;color:var(--m1)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/><path d="m8 21 2-4M16 21l-2-4"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m9 21 3-7 3 3v4"/><path d="M8 11l3-3 3 2 3 1"/></symbol>
+  <symbol id="i-torii" viewBox="0 0 24 24"><path d="M3 5h18M5 9h14M7 5v15M17 5v15"/></symbol>
+  <symbol id="i-tea" viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol>
+  <symbol id="i-river" viewBox="0 0 24 24"><path d="M3 8c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0"/><path d="M3 13c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0"/><path d="M3 18c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 6 0"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 20h8"/><path d="m14 3-2 6M18 4l-3 5"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16"/><path d="M8 17v3M16 17v3"/><circle cx="8" cy="14" r="0.8"/><circle cx="16" cy="14" r="0.8"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></symbol>
+</svg>
+
+<div class="wrap">
+
+<header class="cover" aria-label="表紙">
+  <div class="blob b-wave pat-river"></div>
+  <div class="blob b-stone pat-cedar"></div>
+  <div class="blob b-nar pat-shu"></div>
+  <div class="blob b-sun pat-sun"></div>
+  <div class="blob b-dots pat-dots"></div>
+  <div class="cover-in">
+    <div>
+      <h1 class="title"><small>1.4 MON 初詣さんぽ</small>香取と<br>佐原</h1>
+      <div class="dates"><b>10:55</b><b>20:40</b><i></i><span>武蔵小杉から</span><span>佐原駅から帰る</span></div>
+    </div>
+    <p class="vert">杜と川の小さな旅</p>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="もくじ">
+  <a href="#omise">マップとお店</a><a href="#train">電車</a><a href="#talk">ガイドの話</a><a href="#plan">タイムスケジュール</a><a href="#zukan">見どころ図鑑</a><a href="#junbi">持ちもの</a>
+</nav>
+
+<section id="omise">
+  <div class="sh"><div><small>マップ</small><h2>マップとお店</h2></div><p class="aside">カードをタップでGoogleマップ</p></div>
+  <div class="otabs" role="tablist">
+    <button role="tab" id="ot-a" aria-selected="true" aria-controls="op-a">全体<small>今日のルート</small></button>
+    <button role="tab" id="ot-k" aria-selected="false" aria-controls="op-k">香取神宮<small>お団子</small></button>
+    <button role="tab" id="ot-s" aria-selected="false" aria-controls="op-s">佐原<small>散歩・夕ごはん</small></button>
+  </div>
+
+  <div class="opanel" id="op-a" role="tabpanel" aria-labelledby="ot-a">
+    <div class="panel map" style="margin-top:0"><svg viewBox="0 0 360 300" role="img" aria-label="ルート図。北を利根川が流れ、その南に佐原駅と香取駅が成田線で結ばれている。佐原駅の南に小野川沿いの町並み、香取駅の南に香取神宮の杜がある。香取駅から香取神宮へは歩いて30分。">
+      <rect class="m-land" width="360" height="300" rx="12"/>
+      <path class="m-river" d="M-10 40C80 30 140 60 220 46S330 30 370 40"/>
+      <text class="m-river-t" x="150" y="30">利根川</text>
+      <path class="m-river2" d="M96 50C92 110 104 170 96 260"/>
+      <ellipse class="m-forest" cx="262" cy="210" rx="66" ry="48"/>
+      <path class="m-rail" d="M20 110H340"/>
+      <text class="m-ts" x="290" y="102">成田線</text>
+      <path class="m-walk" d="M250 110C252 140 258 170 262 196"/>
+      <circle class="m-pin end" cx="70" cy="110" r="8"/>
+      <text class="m-t" x="28" y="96">佐原駅</text>
+      <text class="m-ts" x="14" y="132">夕ごはん・帰る</text>
+      <circle class="m-pin key" cx="250" cy="110" r="8"/><text class="m-n" x="246.5" y="113.5">1</text>
+      <text class="m-t" x="232" y="96">香取駅</text>
+      <text class="m-ts" x="264" y="160">歩いて30分</text>
+      <g transform="translate(243,170)"><rect x="-3" y="0" width="44" height="6" rx="2" fill="var(--sun)"/><rect x="3" y="10" width="32" height="4" fill="var(--sun)"/><rect x="8" y="6" width="5" height="30" fill="var(--sun)"/><rect x="25" y="6" width="5" height="30" fill="var(--sun)"/></g>
+      <rect x="214" y="212" width="96" height="26" rx="13" fill="var(--sun)"/>
+      <text x="262" y="230" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#fff">香取神宮</text>
+      <text class="m-ts" x="226" y="254">奥宮・要石・寒香亭</text>
+      <circle class="m-pin key" cx="98" cy="176" r="8"/><text class="m-n" x="94.5" y="179.5">3</text>
+      <text class="m-t" x="112" y="172">小野川の町並み</text>
+      <text class="m-ts" x="112" y="188">夕暮れ散歩・夕ごはん</text>
+      <text class="m-ts" x="104" y="250">小野川</text>
+    </svg>
+    <div class="legend"><span><i style="background:var(--ink)"></i>成田線（佐原〜香取は1駅・約4分）</span><span><i style="background:var(--sun)"></i>歩く道</span></div></div>
+  </div>
+
+  <div class="opanel" id="op-s" role="tabpanel" aria-labelledby="ot-s" hidden>
+    <div class="omap"><svg viewBox="0 0 340 290" role="img" aria-label="佐原駅（上）と小野川沿いの町並み（下）、お店と散歩ルートのだいたいの位置">
+      <rect width="340" height="290" rx="16" fill="var(--paper)"/>
+      <path d="M0 26H340" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 6" opacity=".55"/>
+      <rect x="42" y="14" width="64" height="22" rx="11" fill="var(--ink)"/>
+      <text x="74" y="29" text-anchor="middle" class="om-st">佐原駅</text>
+      <text x="286" y="20" class="om-s">成田線</text>
+      <text x="306" y="44" class="om-s">北↑</text>
+      <path d="M0 139C80 141 120 146 141 146S200 153 340 137" fill="none" stroke="var(--stonesoft)" stroke-width="12"/>
+      <text x="252" y="132" class="om-t">香取街道</text>
+      <path d="M203 32L202 72L184 89L161 103L161 118L149 142L135 172L115 193L120 214L123 228L143 236L330 270" fill="none" stroke="var(--baysoft)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M203 32L202 72L184 89L161 103L161 118L149 142L135 172L115 193L120 214L123 228L143 236L330 270" fill="none" stroke="var(--bay)" stroke-width="2" stroke-dasharray="2 6" opacity=".5"/>
+      <text x="220" y="100" class="om-t">小野川</text>
+      <rect x="137" y="139" width="22" height="11" rx="3" fill="var(--sun)"/>
+      <text x="78" y="134" class="om-s">忠敬橋</text>
+      <path d="M272 214C232 216 172 216 124 221L118 205L112 191L135 172L149 142L161 118L161 103L184 89L160 80L102 73" fill="none" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <circle cx="112" cy="191" r="5" fill="var(--sun)"/>
+      <text x="60" y="195" class="om-t" style="fill:var(--sun)">埠頭跡</text>
+      <circle cx="152" cy="175" r="3.5" fill="var(--muted)"/>
+      <text x="160" y="179" class="om-s">伊能忠敬旧宅・像</text>
+      <rect x="264" y="205" width="18" height="16" rx="4" fill="var(--ink)"/>
+      <text x="273" y="217" text-anchor="middle" style="font-size:10px;font-weight:800;fill:var(--on)">B</text>
+      <text x="240" y="236" class="om-s">寺宿（バス停）</text>
+      <text x="168" y="258" class="om-s" style="fill:var(--sun)">散歩ルート 約20分</text>
+      <g class="pin d"><circle cx="90" cy="71" r="11"/><text x="90" y="75">1</text></g><g class="pin d"><circle cx="232" cy="58" r="11"/><text x="232" y="62">2</text></g><g class="pin x"><circle cx="137" cy="87" r="11"/><text x="137" y="91">3</text></g><g class="pin c"><circle cx="198" cy="92" r="11"/><text x="198" y="96">4</text></g><g class="pin c"><circle cx="122" cy="163" r="11"/><text x="122" y="167">5</text></g><g class="pin c"><circle cx="158" cy="138" r="11"/><text x="158" y="142">6</text></g><g class="pin x"><circle cx="160" cy="116" r="11"/><text x="160" y="120">7</text></g><g class="pin x"><circle cx="184" cy="112" r="11"/><text x="184" y="116">8</text></g>
+    </svg></div>
+    <p class="om-note">上が北（佐原駅）。位置はだいたいです。オレンジの点線は寺宿からの散歩ルート。<b class="k-d">●</b>夕ごはん　<b class="k-c">●</b>カフェ・おやつ　<b class="k-x">●</b>月曜はお休み</p>
+    <p class="lab">夕ごはん（乾杯）</p>
+    <div class="ocs"><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E5%B1%8B%E6%9C%AC%E5%BA%97%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 d">1</span><span class="tg ok">本命・21時まで</span></div><b>香取屋本店</b><p class="oc-v">元魚問屋の店主が選ぶ千葉の魚と地元野菜。お寿司と和食。</p><div class="oc-m"><span>お寿司</span><span>地魚</span><span>多古米</span></div><div class="oc-f"><span>¥ 2,500〜5,000くらい</span><span>駅から8分・火曜休み</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%AA%E3%81%8E%20%E3%82%84%E3%81%BE%E5%B7%9D%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 d">2</span><span class="tg mid">19時まで</span></div><b>やま川</b><p class="oc-v">小野川沿いのうなぎと和食のお店。テーブル席と座敷。LO18:30。</p><div class="oc-m"><span>うな重</span><span>うな丼</span><span>海鮮</span></div><div class="oc-f"><span>¥ 3,000〜5,000くらい</span><span>水曜休み</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%A4%E3%81%8B%E3%83%BC%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">3</span><span class="tg no">店が変わったかも</span></div><b>おつかー</b><p class="oc-v">同じ住所に「柳と蛙」（スポーツバー）が開店したらしい。候補から外すのが無難。</p><div class="oc-m"><span>日本酒</span><span>焼酎</span><span>そば</span></div><div class="oc-f"><span>¥ 2,000〜4,000くらい</span><span>駅から10分</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%AA%E3%81%8E%E5%89%B2%E7%83%B9%20%E5%B1%B1%E7%94%B0%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">-</span><span class="tg no">月曜休み</span></div><b>うなぎ割烹 山田</b><p class="oc-v">備長炭で焼く老舗のうなぎ。予約なしで並ぶお店。</p><div class="oc-m"><span>うな重</span><span>白焼き</span></div><div class="oc-f"><span>¥ 2,000〜4,000くらい</span><span>やま川の近く</span></div></a></div>
+    <p class="note-s">佐原は月曜休みのお店が多い（吉庭・カーザ・アルベラータ・夢時庵なども月曜休み）。</p>
+    <p class="lab">カフェ</p>
+    <div class="ocs"><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E5%90%91%E6%97%A5%E8%91%B5%20%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">4</span><span class="cl"><small>閉店</small>18:00</span></div><b>向日葵</b><p class="oc-v">ガラス張りの町屋風カフェ。スクショの中で一番評価が高い。</p><div class="oc-m"><span>エスプレッソプリン</span><span>アイスコーヒー</span><span>★4.7</span></div><div class="oc-f"><span>¥ 〜1,000</span><span>小野川沿い・水曜休み</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E5%8F%A4%E6%B0%91%E5%AE%B6%E3%82%AB%E3%83%95%E3%82%A7%20%E3%81%8A%E8%8A%8B%E3%81%A3%E3%81%A6BETSUBARA%20Cafe%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">·</span><span class="cl"><small>閉店</small>17:30</span></div><b>お芋ってBETSUBARA</b><p class="oc-v">古民家のお芋スイーツのカフェ。自家焙煎のコーヒーも。</p><div class="oc-m"><span>芋チーズケーキ</span><span>壺焼き芋</span><span>★4.5</span></div><div class="oc-f"><span>¥ 〜1,000</span><span>12時開店・駅から13分</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E7%8F%88%E7%90%B2%20%E9%81%85%E6%AD%A9%E5%BA%B5%E3%81%84%E3%81%AE%E3%81%86%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">5</span><span class="cl"><small>閉店</small>17:00</span></div><b>珈琲 遅歩庵いのう</b><p class="oc-v">伊能忠敬記念館のそばの、静かな喫茶店。</p><div class="oc-m"><span>コーヒー</span><span>甘いもの</span></div><div class="oc-f"><span>¥ 1,000前後</span><span>駅から13分・不定休</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E8%AB%8F%E8%A8%AA%E4%B8%8B%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">·</span><span class="cl"><small>閉店</small>17:00</span></div><b>諏訪下カフェ</b><p class="oc-v">スクショで見つけたカフェ。駅から一番近い。</p><div class="oc-m"><span>カフェ</span><span>★4.4</span></div><div class="oc-f"><span>¥ 1,000〜2,000</span><span>駅から7分</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=VMG%20CAFE%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">6</span><span class="cl"><small>閉店</small>16:00</span></div><b>VMG CAFÉ</b><p class="oc-v">築170年の町家。ソファ席からガラス戸ごしに橋と町並みが見える。</p><div class="oc-m"><span>芋モンブラン</span><span>コーヒー</span></div><div class="oc-f"><span>¥ 1,000〜2,000くらい</span><span>駅から12分・忠敬橋のたもと</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E5%B1%8B%E8%8A%B1%E5%86%A0%20%E4%B8%8A%E5%B7%9D%E5%B2%B8%E5%88%A5%E9%82%B8" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">7</span><span class="cl x">月火休み</span></div><b>茶屋花冠 上川岸別邸</b><p class="oc-v">江戸時代の商家を直したレトロなカフェ。1/4は月曜で定休。散歩ルートの途中にあるので、外観は見られる。</p><div class="oc-m"><span>プリンアラモード</span><span>★4.1</span></div><div class="oc-f"><span>¥ 1,000〜2,000</span><span>10:30〜17:00</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=CAFE%20NETAIMO%20%E3%81%95%E3%82%8F%E3%82%89%E7%94%BA%E5%B1%8B%E9%A4%A8" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">8</span><span class="cl x">月曜休み</span></div><b>CAFE NETAIMO</b><p class="oc-v">さわら町屋館の中。熟成させた「寝た芋」のスイーツ。</p><div class="oc-m"><span>飲む焼き芋</span><span>芋けんぴ</span></div><div class="oc-f"><span>¥ 1,000以内</span><span>町屋館</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=%E3%81%94%E3%81%AF%E3%82%93%E3%82%AB%E3%83%95%E3%82%A7%20%E3%83%A9%E3%82%AF%E3%82%A8%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">·</span><span class="cl x">月曜休み</span></div><b>ごはんカフェ ラクエ</b><p class="oc-v">パンケーキとごはんのカフェ。駅から1.7kmで少し遠い。</p><div class="oc-m"><span>パンケーキ</span><span>★4.0</span></div><div class="oc-f"><span>¥ 2,000〜3,000</span><span>佐原病院の近く</span></div></a></div>
+    <p class="note-s">閉店が遅い順。「·」のお店は地図にのせていません（場所はカードからGoogleマップで）。★はGoogleマップの評価。<br>佐原に戻るのは17時ごろ。<strong>向日葵（18時）</strong>と<strong>BETSUBARA（17時半）</strong>なら間に合う。</p>
+  </div>
+
+  <div class="opanel" id="op-k" role="tabpanel" aria-labelledby="ot-k" hidden>
+    <div class="omap"><svg viewBox="0 0 340 240" role="img" aria-label="香取駅から南へ歩いて30分で香取神宮の参道入口。境内の奥に寒香亭">
+      <rect width="340" height="240" rx="16" fill="var(--paper)"/>
+      <ellipse cx="250" cy="168" rx="100" ry="70" fill="var(--baysoft)"/>
+      <text x="252" y="228" class="om-s">香取神宮の杜</text>
+      <path d="M0 34h340" stroke="var(--ink)" stroke-width="3" stroke-dasharray="10 6" opacity=".55"/>
+      <text x="270" y="24" class="om-s">成田線</text>
+      <rect x="24" y="24" width="64" height="20" rx="10" fill="var(--ink)"/>
+      <text x="56" y="38" text-anchor="middle" class="om-st">香取駅</text>
+      <path d="M58 46C64 100 110 116 138 128" fill="none" stroke="var(--sun)" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+      <text x="16" y="168" class="om-t" style="fill:var(--sun)">歩いて30分</text>
+      <text x="16" y="184" class="om-s">道はGoogleマップで保存</text>
+      <text x="126" y="118" class="om-s">参道の入り口</text>
+      <path d="M190 160C206 158 214 150 224 144" fill="none" stroke="var(--stone)" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(222,100) scale(1)"><rect x="-5" y="0" width="54" height="8" rx="2" fill="var(--sun)"/><rect x="3" y="13" width="38" height="5" fill="var(--sun)"/><rect x="9" y="8" width="7" height="36" fill="var(--sun)"/><rect x="28" y="8" width="7" height="36" fill="var(--sun)"/></g>
+      <rect x="216" y="152" width="96" height="26" rx="13" fill="var(--sun)"/>
+      <text x="264" y="170" text-anchor="middle" style="font-size:14px;font-weight:800;fill:#fff">香取神宮</text>
+      <text x="226" y="196" class="om-s">楼門・拝殿・奥宮・要石</text>
+      <text x="284" y="78" class="om-s">裏山の茶店</text>
+      <g class="pin c"><circle cx="146" cy="140" r="11"/><text x="146" y="144">9</text></g><g class="pin c"><circle cx="178" cy="160" r="11"/><text x="178" y="164">10</text></g><g class="pin c"><circle cx="312" cy="98" r="11"/><text x="312" y="102">11</text></g><g class="pin x"><circle cx="204" cy="190" r="11"/><text x="204" y="194">12</text></g>
+    </svg></div>
+    <p class="om-note">位置はだいたいです。境内の回り方は<a href="#zukan">図鑑</a>に。<b class="k-c">●</b>お昼・おやつ　<b class="k-x">●</b>今回はお休み</p>
+    <p class="lab">お昼とおやつ（香取神宮のまわり）</p>
+    <div class="ocs"><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E5%B2%A9%E7%AB%8B%E6%9C%AC%E5%BA%97%20%E9%A6%99%E5%8F%96" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">9</span><span class="cl"><small>閉店</small>18:00</span></div><b>岩立本店</b><p class="oc-v">明治28年創業の和菓子屋さん。香取神宮の御神水で練ったわらび餅が名物。</p><div class="oc-m"><span>わらび餅</span><span>どらやき「香取焼」</span><span>草餅</span></div><div class="oc-f"><span>¥ 1,000以内</span><span>参道・木曜休み</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%80%E7%94%B2%E5%A0%82%20%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">10</span><span class="cl"><small>閉店</small>17:00</span></div><b>亀甲堂</b><p class="oc-v">お昼の本命。香取神宮の入り口で、大正時代から続く食事処とおみやげ屋さん。</p><div class="oc-m"><span>手打ちそば</span><span>厄落しだんご</span></div><div class="oc-f"><span>¥ 500〜1,500くらい</span><span>参道の入り口</span></div></a><a class="oc" href="https://www.google.com/maps/search/?api=1&query=%E5%AF%92%E9%A6%99%E4%BA%AD%20%E9%A6%99%E5%8F%96" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 c">11</span><span class="cl"><small>閉店</small>17:00</span></div><b>寒香亭</b><p class="oc-v">明治25年創業。裏山の緑に囲まれた、静かな茶店。</p><div class="oc-m"><span>手作りだんご</span><span>お茶</span></div><div class="oc-f"><span>¥ 1,000以内</span><span>不定休・時間があれば</span></div></a><a class="oc off" href="https://www.google.com/maps/search/?api=1&query=%E9%87%8E%E3%81%AE%E8%8A%B1%E5%BA%B5%20%E9%A6%99%E5%8F%96" target="_blank" rel="noopener"><div class="oc-h"><span class="pin2 x">12</span><span class="cl x">月〜木休み</span></div><b>野の花庵</b><p class="oc-v">古民家の十割そばのお店。月〜木はお休みなので今回は×。</p><div class="oc-m"><span>十割そば</span><span>そばがき</span></div><div class="oc-f"><span>¥ 1,000〜2,000くらい</span><span>参道の駐車場の裏</span></div></a></div>
+    <p class="note-s">参道の入り口には、ほかにも食事処やおみやげ屋さんが並んでいます。</p>
+  </div>
+  <p class="note-s">閉店時間はGoogleマップの月曜の時間。年始の営業はまだ出ていないので、前日に電話で確認を。「くらい」がついた価格帯はだいたいの目安です。</p>
+</section>
+
+<section id="train">
+  <div class="sh"><div><small>いちばん大事</small><h2>電車とバス</h2></div><p class="aside">平日ダイヤ</p></div>
+  <div class="jr"><div class="jc"><div class="jh"><h3>行き</h3><span class="jb">乗り換え1回</span></div><div class="jl"><div class="st"><b class="tm">10:55</b><i class="dt"></i><span class="nm">武蔵小杉<small>グリーン車 4号車の2階</small></span></div><div class="sg gr"><span></span><i></i><span class="md"><b>快速 グリーン車</b>20分</span></div><div class="st"><b class="tm">11:15</b><i class="dt"></i><span class="nm">東京<em class="xf">合流</em><small>やまむーがお弁当を持って乗ってくる</small></span></div><div class="sg gr"><span></span><i></i><span class="md"><b>そのまま成田へ</b>75分・1人1,000円</span></div><div class="st"><b class="tm">12:40</b><i class="dt"></i><span class="nm">成田<em class="xf">乗換</em><small>12:30ごろ着</small></span></div><div class="sg jr"><span></span><i></i><span class="md"><b>成田線 銚子行き</b>36分</span></div><div class="st"><b class="tm">13:16</b><i class="dt"></i><span class="nm">香取</span></div><div class="sg wk"><span></span><i></i><span class="md"><b>歩く</b>30分</span></div><div class="st"><b class="tm">13:45</b><i class="dt"></i><span class="nm">香取神宮</span></div></div><p class="ja"><b>⟲</b>間に合わなかったら：武蔵小杉<b>11:22</b>か<b>11:36</b>発 → 東京<b>12:15</b>発 → 香取<b>14:16</b>着</p></div><div class="jc"><div class="jh"><h3>神宮 → 佐原</h3><span class="jb">バス1本</span></div><div class="jl"><div class="st"><b class="tm">16:36</b><i class="dt"></i><span class="nm">香取神宮<small>16:25にはバス停へ・乗り遅れ注意</small></span></div><div class="sg bs"><span></span><i></i><span class="md"><b>循環バス</b>7分・300円</span></div><div class="st"><b class="tm">16:43</b><i class="dt"></i><span class="nm">寺宿<small>ここで降りて、諏訪神社へ</small></span></div><div class="sg wk"><span></span><i></i><span class="md"><b>諏訪神社 → 小野川</b>75分</span></div><div class="st"><b class="tm">18:00</b><i class="dt"></i><span class="nm">香取屋本店</span></div></div><p class="ja"><b>⟲</b>乗り遅れたら：香取駅まで歩いて30分 → <b>17:51</b>発</p></div><div class="jc"><div class="jh"><h3>帰り</h3><span class="jb">千葉まで一緒</span></div><div class="jl"><div class="st"><b class="tm">20:40</b><i class="dt"></i><span class="nm">佐原</span></div><div class="sg jr"><span></span><i></i><span class="md"><b>成田線 千葉行き</b>70分</span></div><div class="st"><b class="tm">21:50</b><i class="dt"></i><span class="nm">千葉<small>ごろ・ここからそれぞれの家へ</small></span></div></div><p class="ja"><b>⟲</b>早めに帰るなら：佐原<b>19:20</b>発</p></div></div>
+  <div class="jleg"><span><i class="jr"></i>JR</span><span><i class="gr"></i>グリーン車</span><span><i class="bs"></i>バス</span><span><i class="wk"></i>歩く</span></div>
+</section>
+
+<section id="talk">
+  <div class="sh"><div><small>歩きながら</small><h2>ガイドの話</h2></div><p class="aside">タップで開く</p></div>
+  <p style="font-size:13.5px;color:var(--muted);margin:-6px 2px 12px">今日のテーマは「歩いて、つなぐ」。</p>
+  <div class="tips">
+    <details class="tip c1"><summary><span class="tp-t">香取神宮</span><div><strong>「神宮」と呼ばれたのは、なぜこの3社？</strong><span>伊勢・香取・鹿島</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><h4>手がかり</h4><p>明治より前に「神宮」の称号で呼ばれたのは、伊勢・香取・鹿島の3社だけ。香取の神さま・経津主大神は、日本書紀の国譲りの話で活躍する武の神さまです。</p><h4>考えてみたい</h4><p>都から遠く離れた東の端に、なぜ伊勢と並ぶ神社が2つもあるのか。利根川の河口に向き合って建つ場所に、どんな意味があったのか。</p></div></details>
+    <details class="tip c1"><summary><span class="tp-t">要石</span><div><strong>地面の下の大ナマズを押さえる石</strong><span>地震の言い伝え</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>要石は、地中の大ナマズを香取と鹿島の大神が石で押さえた、という言い伝えにつながる霊石。地上に見えているのはほんの少しで、その下はずっと深く続いていると語られてきました。見えている部分と見えない部分、どちらが「本体」なのかを話しながら見ると楽しいです。</p></div></details>
+    <details class="tip c2"><summary><span class="tp-t">東国三社</span><div><strong>地図の上の直角三角形</strong><span>香取・鹿島・息栖</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>香取神宮・鹿島神宮・息栖神社を地図の上で結ぶと、直角三角形になるといわれます。三社をめぐる「東国三社参り」は、江戸時代にも人気でした。今回は香取だけ。残りの2社は、また次の楽しみに。</p></div></details>
+    <details class="tip c3"><summary><span class="tp-t">伊能忠敬</span><div><strong>55歳から、歩いて日本地図をつくった人</strong><span>今日もちょっとだけ測量隊</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>伊能忠敬が佐原で暮らしたのは17歳から50歳ごろまで。商家を隠居してから江戸で天文学を学び、55歳を過ぎて測量の旅へ。歩いた距離は約4万kmといわれます。</p><h4>考えてみたい</h4><p>実は、はじめから日本地図をつくりたかったわけではない、という説も。何がきっかけで、人はそんなに歩けるようになるのか。</p></div></details>
+    <details class="tip c3"><summary><span class="tp-t">佐原</span><div><strong>「江戸まさり」と呼ばれた町</strong><span>利根川の水運</span></div><i class="chev"></i></summary>
+      <div class="tip-body"><p>佐原は、江戸と銚子を結ぶ利根川水運の大事な港町として栄え、「江戸まさり」と言われるほどだったそう。1996年に、関東で初めて重要伝統的建造物群保存地区に選ばれました。今も家業を続けている商家が多く、「生きている町並み」と呼ばれています。</p><h4>酒の町</h4><p>明治のはじめには酒蔵が30軒も並んでいたそう。いまも残る東薫酒造の創業者は、伊能家に弟子入りして酒造りを学んだと伝わります。</p></div></details>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="sh"><div><small>1月4日（月）</small><h2>タイムスケジュール</h2></div><p class="aside">電車の時刻はJRの平日ダイヤ</p></div>
+  <div class="tod"><span><i style="background:var(--m1)"></i>昼</span><span><i style="background:var(--m2)"></i>おやつ</span><span><i style="background:var(--m3)"></i>夕方</span><span><i style="background:var(--m4)"></i>夜</span></div>
+  <ol class="tl">
+    <li class="ti c1"><span class="t">10:50</span><span class="ic"><svg><use href="#i-home"/></svg></span><div><span class="w">武蔵小杉駅へ</span><span class="n">午前の予定が10:30に終わったら、すぐ出て歩いて20分。グリーン券（武蔵小杉→成田・1,000円）は歩きながらSuicaのアプリで買っておく。</span></div></li>
+    <li class="ti c1"><span class="t">10:55</span><span class="ic"><svg><use href="#i-train"/></svg></span><div><span class="w">快速のグリーン車に乗る <span class="chip-t">2階席</span></span><span class="n">この電車がそのまま成田まで行く。<strong>4号車の2階</strong>で、2人並びの席に座っておく。混んできたら無理に隣はとっておかない。</span></div></li>
+    <li class="ti c1"><span class="t">11:15</span><span class="ic"><svg><use href="#i-train"/></svg></span><div><span class="w">東京駅でやまむーが乗ってくる <span class="chip-t">車内でお昼</span></span><span class="n">やまむーはお弁当を買って、4号車から乗って2階へ。座っている場所（4号車2階の前のほう、など）をLINEで送る。東京駅は11:15ごろ発（当日アプリで確認）。品川・東京で人が降りるので、並びの席はここで空きやすい。</span></div></li>
+    <li class="ti c1"><span class="t">12:40</span><span class="ic"><svg><use href="#i-train"/></svg></span><div><span class="w">成田発 → 香取 13:16着 <span class="chip-t">銚子行き</span></span><span class="n">成田で乗り換え。佐原で降りずに、そのまま香取まで。</span></div></li>
+    <li class="mv c1"><span class="mvt">歩いて30分・田舎道</span></li>
+    <li class="ti spot c1"><span class="t">13:45</span><span class="ic"><svg><use href="#i-torii"/></svg></span><div><span class="w">香取神宮 <span class="chip-t">2時間ゆっくり</span></span><span class="n">着いたらそのまま神宮へ。朱塗りの大鳥居 → 参道 → 楼門 → 拝殿 → 本殿のまわりを一周 → ご神木 → 奥宮 → 要石。お守りなどは17時まで。順路と見どころは<a href="#zukan">図鑑</a>に。<a class="go" href="https://www.google.com/maps/search/?api=1&query=香取神宮">地図</a></span></div></li>
+    <li class="ti spot c2"><span class="t">15:30</span><span class="ic"><svg><use href="#i-tea"/></svg></span><div><span class="w">寒香亭でお団子 <span class="chip-t">ゆっくり</span></span><span class="n">お参りのあとに。<strong>16:25には出てバス停へ</strong>。明治25年創業、裏山の緑に囲まれた茶店で、手作りのだんごとお茶。17時まで・不定休。<a class="go" href="https://www.google.com/maps/search/?api=1&query=寒香亭%20香取">地図</a></span></div></li>
+    <li class="ti c3"><span class="t">16:36</span><span class="ic"><svg><use href="#i-bus"/></svg></span><div><span class="w">循環バスで佐原の町並みへ <span class="chip-t">絶対乗る</span></span><span class="n">香取市循環バス「佐原市街地（東側）ルート」の右回り。香取神宮16:36発 → <strong>寺宿</strong>で降りる（16:43ごろ）。その先は忠敬橋16:45・佐原駅16:49。平日だけ・1日1本なので乗り遅れ注意。乗り遅れたら、歩いて香取駅へ（30分）→ 17:51発の電車。</span></div></li>
+    <li class="mv c3"><span class="mvt">寺宿から町並みを歩いて15分</span></li>
+    <li class="ti spot c3"><span class="t">17:00</span><span class="ic"><svg><use href="#i-torii"/></svg></span><div><span class="w">諏訪神社と諏訪山 <span class="chip-t">夕暮れ</span></span><span class="n">小野川の西側、丘の上の神社。大鳥居をくぐって坂を上がると伊能忠敬の銅像、石段（120段くらい）で本殿へ。となりは佐原公園（諏訪公園）。本殿から尾根道を進むと町を見わたせる場所があるらしい（地図にはのっていないので、行けたらラッキーくらいで）。暗くなってくるので、足もとはスマホのライトで。<a class="go" href="https://www.google.com/maps/search/?api=1&query=%E8%AB%8F%E8%A8%AA%E7%A5%9E%E7%A4%BE%20%E4%BD%90%E5%8E%9F">地図</a></span></div></li>
+    <li class="ti spot c3"><span class="t">17:35</span><span class="ic"><svg><use href="#i-river"/></svg></span><div><span class="w">小野川沿いを歩いて夕ごはんへ <span class="chip-t">20分</span></span><span class="n">丘を下りて小野川へ。川沿いを北へ：忠敬橋 → 茶屋花冠 → 向日葵 → 香取屋本店。暗くなった川沿いに町家の明かり。時間があれば樋橋や伊能忠敬旧宅のほうへ少し寄り道。<a class="go" href="https://www.google.com/maps/search/?api=1&query=%E5%B0%8F%E9%87%8E%E5%B7%9D%20%E4%BD%90%E5%8E%9F">地図</a></span></div></li>
+    <li class="ti spot c4"><span class="t">18:00</span><span class="ic"><svg><use href="#i-bowl"/></svg></span><div><span class="w">夕ごはん：香取屋本店 <span class="chip-t">乾杯</span></span><span class="n">千葉の魚と地元野菜のお寿司・和食。夜は22時まで。1時間半〜2時間、20時ごろまでゆっくり。ほかの候補は<a href="#omise">お店リスト</a>に。<a class="go" href="https://www.google.com/maps/search/?api=1&query=香取屋本店%20佐原">地図</a></span></div></li>
+    <li class="mv c4"><span class="mvt">20:00ごろ 夜の小野川を少し歩いて駅へ（20:25には駅に）</span></li>
+    <li class="ti c4"><span class="t">20:40</span><span class="ic"><svg><use href="#i-flag"/></svg></span><div><span class="w">佐原発で帰る <span class="chip-t">千葉行き</span></span><span class="n">千葉に21:50ごろ着いて、そこからそれぞれ帰る。早めに帰りたくなったら19:20発。</span></div></li>
+  </ol>
+  <div class="note"><span class="ic">◎</span><p><strong>10:55発に間に合わなかったら</strong>：武蔵小杉11:22か11:36発の横須賀線 → 東京駅の地下ホームでやまむーと合流 → 12:15発の快速グリーン車 → 成田13:40発 → 香取14:16着。神宮は1時間になるけど、バスには間に合う。</p></div>
+  <div class="note"><span class="ic">!</span><p>守るのは<strong>武蔵小杉10:55発の快速</strong>、<strong>成田12:40発</strong>、<strong>香取神宮16:36発の循環バス</strong>の3つ。乗り遅れたら「予定が変わったとき」を見る。</p></div>
+</section>
+
+
+
+<section id="zukan">
+  <div class="sh"><div><small>見どころ</small><h2>見どころ図鑑</h2></div><p class="aside">回る順に・タップで地図</p></div>
+  <div class="zg">
+    <a class="zc c1 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E4%BA%8C%E3%81%AE%E9%B3%A5%E5%B1%85" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dce9e0"/><g fill="#2f6b4f"><path d="M6 110 22 20l16 90z"/><path d="M122 110l16-90 16 90z"/></g><path d="M0 104h160v16H0z" fill="#c9bda9"/><g fill="#c8432b"><rect x="38" y="34" width="84" height="8" rx="2"/><rect x="44" y="46" width="72" height="5"/><rect x="52" y="42" width="7" height="62"/><rect x="101" y="42" width="7" height="62"/></g></svg>
+      <span class="zbadge">1</span>
+      <div class="zb"><span class="zk">鳥居・参道</span><h3>朱塗りの大鳥居と参道<span class="yomi">にのとりい</span></h3>
+      <p class="zx">参道の正面にある、2番目の木造の鳥居。老杉の緑と朱のコントラストがきれい。ここから玉砂利の参道が杜の奥へ続きます。</p>
+      <p class="zm"><b>見方</b>　鳥居の前で一礼して、参道の端を歩く（まん中は神さまの通り道とされる）。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c1 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E6%A5%BC%E9%96%80" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#eef3f4"/><path d="M0 104h160v16H0z" fill="#c9bda9"/><path d="M36 104V60h88v44z" fill="#c8432b"/><path d="M24 62l56-28 56 28z" fill="#3a3f48"/><path d="M30 80h100" stroke="#3a3f48" stroke-width="5"/><path d="M28 82l52-18 52 18z" fill="#3a3f48"/><rect x="66" y="86" width="28" height="18" fill="#1d2a33"/><rect x="72" y="66" width="16" height="8" fill="#f0c547"/></svg>
+      <span class="zbadge">2</span>
+      <div class="zb"><span class="zk">建築・重要文化財</span><h3>楼門<span class="yomi">ろうもん</span></h3>
+      <p class="zx">香取神宮のシンボル、朱色の楼門。元禄13年（1700年）の建物で重要文化財。楼上の額は東郷平八郎の筆。門の中の随身像は、右が竹内宿祢、左が藤原鎌足と伝わります。右手には徳川光圀が植えたとされる黄門桜。</p>
+      <p class="zm"><b>見方</b>　門をくぐる前に、見上げて額の文字を。門の両脇の像の顔も。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c1 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E6%8B%9D%E6%AE%BF" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dce9e0"/><path d="M0 104h160v16H0z" fill="#c9bda9"/><path d="M30 104V66h100v38z" fill="#1d2a33"/><path d="M18 68l62-30 62 30z" fill="#7a5a3a"/><path d="M62 38l-8-14M98 38l8-14" stroke="#7a5a3a" stroke-width="4"/><path d="M58 30l44 0" stroke="#7a5a3a" stroke-width="3" opacity=".5"/><g fill="#f0c547"><rect x="44" y="76" width="10" height="4"/><rect x="106" y="76" width="10" height="4"/><rect x="74" y="76" width="12" height="4"/></g></svg>
+      <span class="zbadge">3</span>
+      <div class="zb"><span class="zk">建築・重要文化財</span><h3>拝殿と本殿<span class="yomi">はいでん・ほんでん</span></h3>
+      <p class="zx">本殿は元禄13年に徳川綱吉が造営。黒漆を基調に、鹿の皮のような色の檜皮葺の屋根。両流造りの社殿としては最大級といわれます。拝殿は昭和の大修築で建てられたもの。</p>
+      <p class="zm"><b>見方</b>　拝殿で参拝したら、瑞垣に沿って本殿のまわりを一周。屋根の千木の先が地面に垂直に切られた「外削ぎ」は、男神をまつる印。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c1 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E4%B8%89%E6%9C%AC%E6%9D%89" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dce9e0"/><path d="M0 108h160v12H0z" fill="#9fbf9f"/><path d="M66 108V20h28v88z" fill="#6b4a33"/><g fill="#2f6b4f"><circle cx="58" cy="26" r="20"/><circle cx="102" cy="22" r="22"/><circle cx="80" cy="10" r="18"/></g><path d="M62 70h36" stroke="#f3e2c4" stroke-width="4"/><g fill="#fff"><path d="M70 72l3 8 3-8M84 72l3 8 3-8"/></g></svg>
+      <span class="zbadge">4</span>
+      <div class="zb"><span class="zk">木</span><h3>ご神木と三本杉<span class="yomi">ごしんぼく</span></h3>
+      <p class="zx">拝殿の前にそびえるご神木は、樹齢1000年以上、幹のまわり約10mの巨杉。境内の杉の巨木の森そのものが、香取の神域です。</p>
+      <p class="zm"><b>見方</b>　幹に近づいてから、ゆっくり見上げる。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c2 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E5%A5%A5%E5%AE%AE" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#cfe3d4"/><g fill="#1b3a2c"><path d="M0 110 14 30l14 80z"/><path d="M130 110l14-84 14 84z"/><path d="M24 110 36 44l12 66z"/></g><path d="M0 104h160v16H0z" fill="#9a8f7c"/><path d="M58 104V70h44v34z" fill="#8a7a60"/><path d="M50 72l30-18 30 18z" fill="#5a4a3a"/><path d="M80 54V44" stroke="#5a4a3a" stroke-width="3"/></svg>
+      <span class="zbadge">5</span>
+      <div class="zb"><span class="zk">お社・静か</span><h3>奥宮<span class="yomi">おくのみや</span></h3>
+      <p class="zx">経津主大神の荒魂（あらみたま）をまつるお社。社殿には伊勢神宮の遷宮のときの古材が使われているそう。本殿のまわりとは違う、木立の静けさがあります。</p>
+      <p class="zm"><b>見方</b>　本殿の華やかさとの違いを比べてみる。ここでは声を小さめに。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c2 zlink" href="https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E5%8F%96%E7%A5%9E%E5%AE%AE%20%E8%A6%81%E7%9F%B3" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dce9e0"/><path d="M0 96h160v24H0z" fill="#c9bda9"/><path d="M40 96h80" stroke="#7a5a3a" stroke-width="3"/><g stroke="#7a5a3a" stroke-width="3"><path d="M44 96V70M116 96V70"/></g><path d="M44 72h72" stroke="#c8432b" stroke-width="3"/><ellipse cx="80" cy="94" rx="14" ry="6" fill="#6b6f76"/><path d="M20 112c20-8 40 8 60 0s40 8 60 0" stroke="#3b4f8f" stroke-width="3" fill="none" opacity=".5"/></svg>
+      <span class="zbadge">6</span>
+      <div class="zb"><span class="zk">言い伝え</span><h3>要石<span class="yomi">かなめいし</span></h3>
+      <p class="zx">地震を起こす大ナマズを、香取と鹿島の大神が石で押さえた、という言い伝えにつながる霊石。見えているのは頭の部分だけ、と語られてきました。</p>
+      <p class="zm"><b>見方</b>　囲いの外からそっと。鹿島神宮にも要石があり、香取は凸形、鹿島は凹形といわれます。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c3 zlink" href="https://www.google.com/maps/search/?api=1&query=%E4%BD%90%E5%8E%9F%20%E5%B0%8F%E9%87%8E%E5%B7%9D%20%E7%94%BA%E4%B8%A6%E3%81%BF" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#f6c58f"/><path d="M0 0h160v50H0z" fill="#3b4f8f" opacity=".55"/><path d="M0 70h160v50H0z" fill="#3f8c86"/><g fill="#e8dcc2"><rect x="4" y="40" width="40" height="30"/><rect x="116" y="38" width="44" height="32"/></g><g fill="#3a3f48"><path d="M0 42l24-14 24 14z"/><path d="M112 40l24-14 24 14z"/></g><g fill="#ffd56a"><rect x="12" y="50" width="10" height="8"/><rect x="126" y="48" width="10" height="8"/></g><path d="M48 70c10-6 54-6 64 0" stroke="#5a4a3a" stroke-width="4" fill="none"/><g stroke="#2f6b4f" stroke-width="2"><path d="M52 40c4 10 2 22 0 30M108 38c-4 10-2 22 0 30"/></g></svg>
+      <span class="zbadge">7</span>
+      <div class="zb"><span class="zk">町並み・重伝建</span><h3>小野川沿いの町並み<span class="yomi">おのがわ</span></h3>
+      <p class="zx">江戸から明治の商家が川沿いに並ぶ、関東で初めての重要伝統的建造物群保存地区。今も家業を続けるお店が多い「生きている町並み」です。</p>
+      <p class="zm"><b>見方</b>　昼とは違う、灯りがともる時間の川面を。柳の下をゆっくり。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c3 zlink" href="https://www.google.com/maps/search/?api=1&query=%E6%A8%8B%E6%A9%8B%20%E3%82%B8%E3%83%A3%E3%83%BC%E3%82%B8%E3%83%A3%E3%83%BC%E6%A9%8B%20%E4%BD%90%E5%8E%9F" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#dbe9f1"/><path d="M0 80h160v40H0z" fill="#3f8c86"/><path d="M20 56h120v10H20z" fill="#7a5a3a"/><g fill="#5a4a3a"><rect x="30" y="66" width="6" height="20"/><rect x="124" y="66" width="6" height="20"/></g><g stroke="#cfeaf2" stroke-width="3" stroke-linecap="round"><path d="M64 66v18M72 66v22M80 66v18M88 66v22M96 66v18"/></g></svg>
+      <span class="zbadge">8</span>
+      <div class="zb"><span class="zk">音の風景</span><h3>樋橋（ジャージャー橋）<span class="yomi">とよはし</span></h3>
+      <p class="zx">昔、小野川をまたいで農業用水を通した大きな樋の上に、人が渡れる板をかけたのが始まり。樋から水があふれ落ちる音から「ジャージャー橋」。「残したい日本の音風景100選」のひとつ。</p>
+      <p class="zm"><b>見方</b>　日中は30分ごとに水が落ちる演出あり（夕方以降は未確認）。橋の目の前が伊能忠敬旧宅。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+    <a class="zc c3 zlink" href="https://www.google.com/maps/search/?api=1&query=%E4%BC%8A%E8%83%BD%E5%BF%A0%E6%95%AC%E6%97%A7%E5%AE%85" target="_blank" rel="noopener">
+      <svg class="sc" viewBox="0 0 160 120" aria-hidden="true"><rect width="160" height="120" fill="#ebe6dc"/><path d="M0 100h160v20H0z" fill="#9a8f7c"/><path d="M26 100V58h108v42z" fill="#5a4a3a"/><path d="M16 60l64-26 64 26z" fill="#3a3f48"/><g fill="#e8dcc2"><rect x="36" y="68" width="26" height="22"/><rect x="98" y="68" width="26" height="22"/></g><path d="M70 100V76h20v24" fill="#3a3f48"/><g stroke="#3a3f48" stroke-width="1.5"><path d="M36 79h26M49 68v22M98 79h26M111 68v22"/></g></svg>
+      <span class="zbadge">9</span>
+      <div class="zb"><span class="zk">史跡</span><h3>伊能忠敬旧宅<span class="yomi">いのうただたかきゅうたく</span></h3>
+      <p class="zx">伊能忠敬が17歳から30年あまり暮らした家。48歳の忠敬が設計したと伝わる主屋が残っていて、国の史跡。</p>
+      <p class="zm"><b>見方</b>　中に入れるのは16:30まで。今回は川沿いから外観を。対岸の伊能忠敬記念館は月曜休みなので、また今度。</p></div>
+    <span class="zgo">地図で見る ↗</span></a>
+  </div>
+
+
+</section>
+
+<section id="junbi">
+  <div class="sh"><div><small>じゅんび</small><h2>持ちものと確認</h2></div></div>
+  <div class="ch"><div><b>決めること・確かめること</b><small>前日までに</small></div>
+    <svg class="ring" viewBox="0 0 46 46" data-ring="pre"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg2" cx="23" cy="23" r="19"/><text x="23" y="27" text-anchor="middle">0/6</text></svg></div>
+  <ul class="check" data-list="pre">
+    <li><label><input type="checkbox" id="p1"><span><span class="ct">グリーン券を乗る前に買う<span class="due">当日</span></span><span class="cd">10:55発の快速（成田空港行き）のグリーン車、区間は「武蔵小杉→成田」（やまむーは東京→成田）。モバイルSuicaのアプリかホームの券売機で、1人1,000円。車内で買うと高くなる。乗ったら座席上のランプにSuicaをタッチ</span></span></label></li>
+    <li><label><input type="checkbox" id="p2"><span><span class="ct">香取屋本店に電話する<span class="due">早めに</span></span><span class="cd">1/4の年始営業の確認と、できれば18:00から2人で予約</span></span></label></li>
+    
+    <li><label><input type="checkbox" id="p3"><span><span class="ct">寒香亭が開いているか</span><span class="cd">不定休なので、当日の朝にでも</span></span></label></li>
+    <li><label><input type="checkbox" id="p4"><span><span class="ct">帰りの電車</span><span class="cd">本命は佐原20:40発（千葉行き）。早めなら19:20発</span></span></label></li>
+    <li><label><input type="checkbox" id="p5"><span><span class="ct">天気と気温<span class="due">前日</span></span><span class="cd">夕方の川沿いは冷える。雨なら「予定が変わったとき」へ</span></span></label></li>
+    <li><label><input type="checkbox" id="p6"><span><span class="ct">香取駅から香取神宮への道</span><span class="cd">Googleマップで徒歩ルートを保存しておく</span></span></label></li>
+  </ul>
+  <div class="ch"><div><b>持ちもの</b><small>当日の朝に</small></div>
+    <svg class="ring" viewBox="0 0 46 46" data-ring="bag"><circle class="bgc" cx="23" cy="23" r="19"/><circle class="fg2" cx="23" cy="23" r="19"/><text x="23" y="27" text-anchor="middle">0/6</text></svg></div>
+  <ul class="check" data-list="bag">
+    <li><label><input type="checkbox" id="b1"><span><span class="ct">歩きやすい靴</span><span class="cd">今日は30分×2回歩く。境内は玉砂利と坂道</span></span></label></li>
+    <li><label><input type="checkbox" id="b2"><span><span class="ct">あったかい上着・手袋・カイロ</span><span class="cd">夕方の川沿いがいちばん冷える</span></span></label></li>
+    <li><label><input type="checkbox" id="b3"><span><span class="ct">御朱印帳</span><span class="cd">授与所は17時まで</span></span></label></li>
+    <li><label><input type="checkbox" id="b4"><span><span class="ct">現金</span><span class="cd">寒香亭・お賽銭・御朱印</span></span></label></li>
+    <li><label><input type="checkbox" id="b5"><span><span class="ct">交通系ICカード</span><span class="cd">チャージ多めに。グリーン券（1,000円）もこれで買う</span></span></label></li>
+    <li><label><input type="checkbox" id="b7"><span><span class="ct">読みたい本</span><span class="cd">グリーン車と成田からの電車で、2人で並んで読む時間</span></span></label></li>
+    <li><label><input type="checkbox" id="b6"><span><span class="ct">モバイルバッテリー</span><span class="cd">地図と写真で電池を使う</span></span></label></li>
+  </ul>
+  <p class="lab">予定が変わったとき</p>
+  <div class="planb">
+    <div class="pb"><i>雨</i><p><b>歩くのを減らす</b>佐原駅から路線バス（千葉交通の小見川行き、香取神宮下まで約15分）かタクシーで香取神宮へ。町並みは軒下を歩けば短くても楽しめる。</p></div>
+    <div class="pb"><i>遅れた</i><p><b>香取へは15:12発で</b>佐原15:12発 → 香取15:17着。香取神宮は楼門・本殿・奥宮にしぼって、寒香亭は16:30までに。</p></div>
+    <div class="pb"><i>早く帰る</i><p><b>佐原18:31発</b>成田行き。成田で乗り換える。</p></div>
+  </div>
+  <div class="foot"><div class="pat-river"></div>2026年12月27日作成。営業時間・電車の時刻は変わることがあるので、行く前に確認を。歩く時間と電車の乗り換えは目安です。</div>
+</section>
+
+</div>
+
+<nav class="bnav" aria-label="ページ内メニュー"><ul>
+  <li><a href="#omise"><span class="bi"><svg class="ill" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3.5c-1 2 1 3 0 5M16 2.5c-1 2 1 3 0 5M22 3.5c-1 2 1 3 0 5" fill="none" stroke="var(--stone)" stroke-width="1.6" stroke-linecap="round"/><path d="M18.5 13 27 4.5M21 13l7.5-6" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"/><rect x="11" y="25" width="10" height="3" rx="1.5" fill="var(--sun)" opacity=".7"/><path d="M3.5 12.5h25a12.5 12.5 0 0 1-25 0z" fill="var(--sun)"/><path d="M3.5 12.5h25v2.2h-25z" fill="#000" opacity=".12"/><path d="M8 17.5c3 1.5 13 1.5 16 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg></span>マップ</a></li>
+  <li><a href="#train"><span class="bi"><svg class="ill" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 27l-3 3M22 27l3 3" stroke="var(--stone)" stroke-width="2" stroke-linecap="round"/><rect x="6" y="3" width="20" height="23" rx="6" fill="var(--m1)"/><rect x="9" y="7" width="14" height="8" rx="2" fill="var(--baysoft)"/><rect x="6" y="17" width="20" height="2.5" fill="var(--gold)"/><circle cx="11" cy="22.5" r="2" fill="var(--paper)"/><circle cx="21" cy="22.5" r="2" fill="var(--paper)"/></svg></span>電車</a></li>
+  <li><a href="#plan"><span class="bi"><svg class="ill" viewBox="0 0 32 32" aria-hidden="true"><path d="M9.5 28l2-3M22.5 28l-2-3" stroke="var(--stone)" stroke-width="2" stroke-linecap="round"/><circle cx="7.5" cy="7" r="3.5" fill="var(--gold)"/><circle cx="24.5" cy="7" r="3.5" fill="var(--gold)"/><circle cx="16" cy="17" r="11" fill="var(--m1)"/><circle cx="16" cy="17" r="8" fill="var(--paper)"/><path d="M16 11.5V17l3.8 2.4" fill="none" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="17" r="1.5" fill="var(--sun)"/></svg></span>予定</a></li>
+  <li><a href="#zukan"><span class="bi"><svg class="ill" viewBox="0 0 32 32" aria-hidden="true"><path d="M4.5 6c4.2-1.6 8.3-1 11.5 1v21c-3.2-2-7.3-2.6-11.5-1z" fill="var(--m1)"/><path d="M27.5 6c-4.2-1.6-8.3-1-11.5 1v21c3.2-2 7.3-2.6 11.5-1z" fill="var(--baysoft)"/><path d="M7 12.2h7M8.3 14v6.2M12.7 14v6.2M7.7 15h5.6" stroke="var(--sun)" stroke-width="1.7" stroke-linecap="round"/><path d="M19 12h5.5M19 15.5h5.5M19 19h4" stroke="var(--m1)" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg></span>図鑑</a></li>
+  <li><a href="#junbi"><span class="bi"><svg class="ill" viewBox="0 0 32 32" aria-hidden="true"><path d="M11 12V8.5a5 5 0 0 1 10 0V12" fill="none" stroke="var(--stone)" stroke-width="2" stroke-linecap="round"/><path d="M5.5 11h21l-2 17h-17z" fill="var(--gold)"/><path d="M6 11h20.5l-.3 3H5.8z" fill="#000" opacity=".1"/><circle cx="21.5" cy="22.5" r="5.5" fill="var(--m1)"/><path d="M19 22.5l1.8 1.8 3.2-3.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>持ちもの</a></li>
+</ul></nav>
+
+<script>
+{
+  const KEY='shiori0104';
+  let st={};
+  try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){st={}}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+  const C=2*Math.PI*19;
+  const rings=()=>{document.querySelectorAll('[data-list]').forEach(ul=>{const k=ul.dataset.list;const all=ul.querySelectorAll('input');const on=[...all].filter(i=>i.checked).length;const r=document.querySelector('[data-ring="'+k+'"]');if(!r)return;const fg=r.querySelector('.fg2');fg.style.strokeDasharray=C;fg.style.strokeDashoffset=C*(1-on/all.length);r.querySelector('text').textContent=on+'/'+all.length;});};
+  document.querySelectorAll('.check input').forEach(b=>{if(st[b.id])b.checked=true;b.addEventListener('change',()=>{st[b.id]=b.checked;save();rings();});});
+  rings();
+  document.querySelectorAll('.fc').forEach(c=>{const id=c.dataset.id;if(st[id])c.classList.add('done');const btn=c.querySelector('.sb');btn.setAttribute('aria-pressed',c.classList.contains('done'));btn.addEventListener('click',()=>{c.classList.toggle('done');st[id]=c.classList.contains('done');btn.setAttribute('aria-pressed',st[id]);save();});});
+  const ids=['omise','train','talk','plan','zukan','junbi'];
+  const secs=ids.map(i=>document.getElementById(i)).filter(Boolean);
+  const mark=id=>{document.querySelectorAll('.topnav a,.bnav a').forEach(a=>{a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false')});const bn=({talk:'plan'})[id]||id;document.querySelectorAll('.bnav a').forEach(a=>{if(a.getAttribute('href')==='#'+bn)a.setAttribute('aria-current','true')});const t=document.querySelector('.topnav a[href="#'+id+'"]');if(t){const n=t.parentElement;n.scrollLeft=t.offsetLeft-n.clientWidth/2+t.clientWidth/2;}};
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)mark(e.target.id)})},{rootMargin:'-45% 0px -50% 0px'});secs.forEach(s=>io.observe(s));}
+  mark('omise');
+}
+</script>
+<script>(function(){var t=document.querySelectorAll('.otabs [role=tab]');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});});});})();</script>
+</body>
+</html>
